@@ -1597,6 +1597,7 @@
                             d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
                     </svg><i id="visit-count" style="font-style:normal">…</i></b><span>زائر للموقع</span></div>
             <div class="stat glass" style="border-radius:16px"><b id="plugCount">0</b><span>بلقن حصري</span></div>
+            <div class="stat glass" style="border-radius:16px"><b id="latestVer">…</b><span id="latestDate">آخر تحديث من GitHub</span></div>
             <div class="stat glass" style="border-radius:16px"><b>Windows</b><span>Linux وmacOS قريباً</span></div>
         </div>
     </header>
@@ -1785,9 +1786,28 @@
 
         /* ===== البيانات (عدّلها بسهولة) ===== */
         const PLUGINS = [
-            { n: 'AIResponder', d: 'يرد على المنشن في ديسكورد تلقائياً بالذكاء الاصطناعي (Gemini).', t: ['ذكاء اصطناعي', 'رسائل'] },
+            { n: 'AIResponder', d: 'يرد تلقائياً على المنشن والرسائل بالذكاء الاصطناعي (Gemini و Groq) مع تبديل تلقائي عند انتهاء الحصة.', t: ['ذكاء اصطناعي', 'رسائل'] },
+            { n: 'ArabicLanguage', d: 'تعريب متكامل لواجهة وإعدادات ديسكورد مع خيار الفصحى الرسمية أو العامية المريحة.', t: ['تخصيص', 'لغة'] },
+            { n: 'AutoGameStatus', d: 'يشغّل ويعرض حالة آخر لعبة تلقائياً أول ما يفتح ديسكورد.', t: ['ألعاب', 'حالة'] },
+            { n: 'BadgeChanger', d: 'يضيف شارات مخصصة ونادرة في بروفايلك داخل ديسكورد.', t: ['مظهر', 'تخصيص'] },
+            { n: 'BetterMicrophone', d: 'محرك صوت استريو 3D عالي الجودة يكسر قفل جودة المايك في الرومات الصوتية.', t: ['صوت', 'أدوات'] },
             { n: 'CustomBackground', d: 'خلفية لديسكورد من رابط صورة، مع ألوان مخصصة للرسائل والقنوات والأسماء وصندوق الكتابة.', t: ['تخصيص', 'مظهر'] },
-            { n: 'TacticalHUD', d: 'لوحة عائمة صغيرة فيها أدوات الرومات الصوتية.', t: ['صوت', 'أدوات'] }
+            { n: 'DeleteMessage', d: 'أداة متكاملة لحذف رسائلك بالعدد أو الفلاتر أو التحديد الذكي مع حماية ضد الحظر.', t: ['رسائل', 'أدوات'] },
+            { n: 'DeviceSpoof', d: 'يغيّر نوع الجهاز الظاهر للآخرين (جوال، ويب، أو كمبيوتر).', t: ['حالة', 'خصوصية'] },
+            { n: 'FakeDeafen', d: 'يظهرك للآخرين كأنك عامل ميوت وديفن بينما تسمع الروم بشكل طبيعي.', t: ['صوت', 'خصوصية'] },
+            { n: 'FollowUser', d: 'يلحق الشخص المحدد تلقائياً لأي روم صوتي يدخله.', t: ['صوت', 'أدوات'] },
+            { n: 'FontCustomizer', d: 'تغيير وتخصيص الخطوط العربية والإنجليزية داخل ديسكورد بسهولة.', t: ['تخصيص', 'مظهر'] },
+            { n: 'LiveVoiceTranslator', d: 'مترجم صوتي فوري للمكالمات عبر Whisper و Llama بلهجات متعددة.', t: ['ذكاء اصطناعي', 'صوت'] },
+            { n: 'MyCustomSidebar', d: 'تخصيص الشريط الجانبي في ديسكورد بصور وخلفيات متحركة.', t: ['تخصيص', 'مظهر'] },
+            { n: 'oAnimals', d: 'حيوانات وشخصيات متحركة لطيفة تتفاعل وتتحرك معك داخل ديسكورد.', t: ['مظهر', 'ترفيه'] },
+            { n: 'PullUser', d: 'أداة سريعة لسحب الأعضاء المحددين إلى رومك الصوتي تلقائياً.', t: ['صوت', 'أدوات'] },
+            { n: 'StealthStream', d: 'مشاهدة البث والشير سكرين بالخفاء عبر كليك يمين.', t: ['صوت', 'خصوصية'] },
+            { n: 'TacticalHUD', d: 'لوحة عائمة صغيرة وسريعة فيها أهم أدوات الرومات الصوتية.', t: ['صوت', 'أدوات'] },
+            { n: 'TranslateButton', d: 'زر ترجمة فوري تحت أي رسالة لترجمتها بضغطة واحدة.', t: ['رسائل', 'أدوات'] },
+            { n: 'UsernameHunter', d: 'يبحث عن يوزرات ديسكورد المتاحة ويرسلها لك حسب قائمتك أو طول معين.', t: ['أدوات'] },
+            { n: 'VoiceChannelBlacklist', d: 'إدارة قائمة حظر صوتية مع ميوت تلقائي للمزعجين في الروم.', t: ['صوت', 'إدارة'] },
+            { n: 'VortBadge', d: 'شارة فخمة ومظلمة تظهر جنب اسمك في الشات.', t: ['مظهر', 'تخصيص'] },
+            { n: 'AutoOrb', d: 'أداة متابعة وإدارة مهام Quests والأورب في ديسكورد.', t: ['ألعاب', 'أدوات'] }
         ];
         const FAQ = [
             { c: 'dl', q: 'المتصفح يحظر الملف أو يقول إنه غير شائع', a: 'كروم وإيدج يحذّرون من ملفات .bat عادةً. اضغط على خيارات التحميل جنب الملف واختر «إبقاء» (Keep) إذا كنت متأكد من مصدره.' },
@@ -1926,6 +1946,21 @@
 
         /* ===== الخلفية ===== */
         (function loadBg(l) { if (!l.length) return; const i = new Image(); i.onload = () => { $('#bg').style.backgroundImage = `url("${l[0]}")`; }; i.onerror = () => loadBg(l.slice(1)); i.src = l[0]; })(['bg.gif']);
+
+        /* ===== آخر تحديث من GitHub ===== */
+        fetch('https://api.github.com/repos/2gb1/vortcord/commits?path=dist&per_page=1')
+            .then(r => r.ok ? r.json() : Promise.reject(0))
+            .then(list => {
+                const c = Array.isArray(list) && list[0];
+                if (!c || !c.sha) return;
+                const elV = $('#latestVer'), elD = $('#latestDate');
+                if (elV) elV.textContent = '#' + c.sha.slice(0, 7);
+                const dt = c.commit && c.commit.committer && c.commit.committer.date;
+                if (elD && dt) {
+                    const d = new Date(dt);
+                    elD.textContent = 'تحديث ' + d.toLocaleDateString('ar-SA', { month: 'short', day: 'numeric' });
+                }
+            }).catch(() => { const elV = $('#latestVer'); if (elV) elV.textContent = 'أحدث نسخة'; });
 
         /* ===== عداد الزوار ===== */
         const countEl = $('#visit-count'), API = 'https://api.counterapi.dev/v1/Vord-v5ot-cord/visits/', fmt = n => Number(n).toLocaleString('en-US');
