@@ -1948,16 +1948,14 @@
         (function loadBg(l) { if (!l.length) return; const i = new Image(); i.onload = () => { $('#bg').style.backgroundImage = `url("${l[0]}")`; }; i.onerror = () => loadBg(l.slice(1)); i.src = l[0]; })(['bg.gif']);
 
         /* ===== آخر تحديث من GitHub ===== */
-        fetch('https://api.github.com/repos/2gb1/vortcord/commits?path=dist&per_page=1')
+        fetch('dist/version.json?t=' + Date.now())
             .then(r => r.ok ? r.json() : Promise.reject(0))
-            .then(list => {
-                const c = Array.isArray(list) && list[0];
-                if (!c || !c.sha) return;
+            .then(meta => {
+                if (!meta || !meta.hash) throw 0;
                 const elV = $('#latestVer'), elD = $('#latestDate');
-                if (elV) elV.textContent = '#' + c.sha.slice(0, 7);
-                const dt = c.commit && c.commit.committer && c.commit.committer.date;
-                if (elD && dt) {
-                    const d = new Date(dt);
+                if (elV) elV.textContent = '#' + String(meta.hash).slice(0, 7);
+                if (elD && meta.updatedAt) {
+                    const d = new Date(meta.updatedAt);
                     elD.textContent = 'تحديث ' + d.toLocaleDateString('ar-SA', { month: 'short', day: 'numeric' });
                 }
             }).catch(() => { const elV = $('#latestVer'); if (elV) elV.textContent = 'أحدث نسخة'; });
