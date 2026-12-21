@@ -1,7 +1,7 @@
 {
-  "version": "xxc9ob2-1797861417806",
-  "hash": "xxc9ob2",
+  "version": "xxch37h-1797861763709",
+  "hash": "xxch37h",
   "author": "2gb1",
-  "message": "Update vortcord (2026-12-21 13:56)",
-  "updatedAt": "2026-12-21T13:56:57.806Z"
+  "message": "Fix broadcast delivery speed and banner z-index",
+  "updatedAt": "2026-12-21T14:02:43.707Z"
 }
