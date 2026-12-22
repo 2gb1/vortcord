@@ -1,7 +1,7 @@
 {
-  "version": "xyn3evk-1797940067600",
-  "hash": "xyn3evk",
+  "version": "xynniq9-1797941005714",
+  "hash": "xynniq9",
   "author": "2gb1",
-  "message": "Prevent Android background restart and fix drawer background bleed-through",
-  "updatedAt": "2026-12-22T11:47:47.600Z"
+  "message": "Official Discord Mobile UX overhaul: hide DM profile panel, SVG nav bar, clean modal titles, call height, downloads",
+  "updatedAt": "2026-12-22T12:03:25.706Z"
 }

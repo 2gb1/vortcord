@@ -206,6 +206,7 @@ class MainActivity : AppCompatActivity() {
     private fun configureWebView() {
         webView.setBackgroundColor(Color.parseColor("#090912"))
         webView.setLayerType(View.LAYER_TYPE_HARDWARE, null)
+        webView.overScrollMode = View.OVER_SCROLL_NEVER
 
         val settings = webView.settings
         settings.javaScriptEnabled = true
@@ -220,8 +221,15 @@ class MainActivity : AppCompatActivity() {
         settings.builtInZoomControls = false
         settings.displayZoomControls = false
         settings.setSupportZoom(false)
+        settings.setSupportMultipleWindows(false)
         settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
         settings.cacheMode = WebSettings.LOAD_DEFAULT
+
+        webView.setDownloadListener { url, _, _, _, _ ->
+            if (!url.isNullOrBlank()) {
+                openExternalUrl(url)
+            }
+        }
 
         // Clean Desktop Chrome UA so Discord enables full WebRTC Voice Channels (Discord blocks voice on Mobile UA)
         settings.userAgentString = CHROME_UA
