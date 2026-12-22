@@ -344,12 +344,12 @@ class MainActivity : AppCompatActivity() {
                 res.headers("Set-Cookie").forEach { cookieMgr.setCookie(url, it) }
 
                 val rawHtml = res.body?.string() ?: return null
-                val injectedHtml = when {
-                    rawHtml.contains("<head>", ignoreCase = true) ->
-                        rawHtml.replaceFirst(Regex("<head>", RegexOption.IGNORE_CASE), "<head>$INJECT_TAG")
-                    rawHtml.contains("<head ", ignoreCase = true) ->
-                        rawHtml.replaceFirst(Regex("<head[^>]*>", RegexOption.IGNORE_CASE)) { "${it.value}$INJECT_TAG" }
-                    else -> "$INJECT_TAG$rawHtml"
+                val headMatch = Regex("<head[^>]*>", RegexOption.IGNORE_CASE).find(rawHtml)
+                val injectedHtml = if (headMatch != null) {
+                    val pos = headMatch.range.last + 1
+                    rawHtml.substring(0, pos) + INJECT_TAG + rawHtml.substring(pos)
+                } else {
+                    "$INJECT_TAG$rawHtml"
                 }
 
                 val cleanHeaders = mutableMapOf<String, String>()
