@@ -1,2175 +1,612 @@
 ﻿<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تحميل vortcord</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>vortcord — Desktop, Mobile & Web</title>
 
-    <meta property="og:site_name" content="vortcord">
-    <meta property="og:title" content="vortcord - النسخة الحصرية">
-    <meta property="og:description"
-        content="اختر نظام التشغيل الخاص بك وأبدأ تثبيت النسخة الحصرية مع كافة الإضافات والأدوات بسلاسة تامة.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://2gb1.github.io/vortcord/">
-    <meta property="og:image" content="https://2gb1.github.io/vortcord/og.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="vortcord - النسخة الحصرية">
-    <meta name="twitter:description"
-        content="اختر نظام التشغيل الخاص بك وأبدأ تثبيت النسخة الحصرية مع كافة الإضافات والأدوات بسلاسة تامة.">
-    <meta name="twitter:image" content="https://2gb1.github.io/vortcord/og.png">
-    <meta name="theme-color" content="#5865f2">
+    <meta property="og:site_name" content="vortcord" />
+    <meta property="og:title" content="vortcord — Next-Gen Discord Client & Mod Suite" />
+    <meta property="og:description" content="Download vortcord for Windows Desktop, Android APK, and Web Browsers. Fast, lightweight, 10 Studio themes, custom plugins, and live AI assistant." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://2gb1.github.io/vortcord/" />
+    <meta property="og:image" content="https://2gb1.github.io/vortcord/og.png" />
+    <meta name="theme-color" content="#8b5cf6" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
     <style>
         :root {
-            --a: #5865f2;
-            --a2: #8ea1ff;
-            --dim: .65;
-            --blur: 14px;
-            --ink: #f2f3f5;
-            --mut: #aab0bb;
-            --line: rgba(255, 255, 255, .1);
-            --card: rgba(14, 15, 20, .58)
+            --accent: #8b5cf6;
+            --accent2: #5865f2;
+            --accent3: #ef4444;
+            --bg: #07070e;
+            --surface: rgba(16, 16, 28, 0.78);
+            --surface-strong: rgba(18, 18, 32, 0.94);
+            --border: rgba(255, 255, 255, 0.09);
+            --ink: #f4f4f5;
+            --muted: #a1a1aa;
+            --radius: 18px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Readex Pro', 'Segoe UI', Tahoma, sans-serif
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         html {
-            background: #0b0c10;
-            scroll-behavior: smooth
-        }
-
-        body {
+            background: var(--bg);
             color: var(--ink);
+            font-family: "Inter", "Readex Pro", system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth;
+        }
+        html[lang="ar"] {
+            font-family: "Readex Pro", "Inter", "Segoe UI", Tahoma, sans-serif;
+        }
+        body {
             min-height: 100vh;
-            overflow-x: hidden
+            overflow-x: hidden;
+            background:
+                radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 46%),
+                radial-gradient(circle at 88% 82%, color-mix(in srgb, var(--accent2) 20%, transparent), transparent 48%),
+                radial-gradient(circle at 50% 45%, rgba(239, 68, 68, 0.06), transparent 55%),
+                var(--bg);
         }
+        a { color: inherit; text-decoration: none; }
 
-        #bg {
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            background: #0b0c10 radial-gradient(circle at 15% 10%, color-mix(in srgb, var(--a) 40%, transparent), transparent 55%), radial-gradient(circle at 85% 90%, rgba(0, 229, 255, .16), transparent 50%);
-            background-size: cover;
-            background-position: center
-        }
-
-        #bg::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: rgba(11, 12, 16, var(--dim))
-        }
-
-        #fx {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none
-        }
-
-        #cursor {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 45px;
-            height: 45px;
-            background: url('https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExeHRlZWFhMzNxMngxZms4NHlibG8wa3hraXAxc3M2eTdkZTAwYWQ2YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/J69voU8oBZmJaxEHbh/giphy.gif') center/contain no-repeat;
-            pointer-events: none;
-            opacity: 0;
-            z-index: 2147483647;
-            filter: drop-shadow(0 0 8px var(--a))
-        }
-
-        @media(hover:hover) and (pointer:fine) {
-
-            html:not(.nocur) body,
-            html:not(.nocur) a,
-            html:not(.nocur) button,
-            html:not(.nocur) summary,
-            html:not(.nocur) input {
-                cursor: none
-            }
-        }
-
-        @media(hover:none), (pointer:coarse) {
-            #cursor {
-                display: none
-            }
-        }
-
-        .glass {
-            background: var(--card);
-            backdrop-filter: blur(var(--blur));
-            -webkit-backdrop-filter: blur(var(--blur));
-            border: 1px solid var(--line)
-        }
-
-        a {
-            color: inherit
-        }
-
-        :focus-visible {
-            outline: 2px solid var(--a2);
-            outline-offset: 2px
-        }
-
-        /* الشريط العلوي */
-        .nav {
+        /* Top Navigation Bar */
+        .nav-wrap {
             position: sticky;
-            top: 12px;
-            z-index: 50;
+            top: 14px;
+            z-index: 80;
+            width: min(1080px, calc(100% - 24px));
+            margin: 14px auto 0;
+        }
+        .nav {
             display: flex;
             align-items: center;
-            gap: 8px;
-            width: min(920px, calc(100% - 24px));
-            margin: 12px auto 0;
-            padding: 6px;
-            border-radius: 40px
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 999px;
+            background: rgba(12, 12, 22, 0.84);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
         }
-
         .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 0 10px 0 6px;
+            font-weight: 900;
+            font-size: 16px;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .brand span {
+            background: linear-gradient(90deg, #fff 0%, #ddd6fe 60%, #fca5a5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-tabs {
             display: flex;
             align-items: center;
-            gap: 8px;
-            padding: 0 12px;
-            font-weight: 700;
-            white-space: nowrap
-        }
-
-        .brand img {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            object-fit: contain
-        }
-
-        .tabs {
-            display: flex;
             gap: 4px;
-            flex: 1;
             overflow-x: auto;
             scrollbar-width: none;
-            justify-content: center
         }
-
-        .tabs::-webkit-scrollbar {
-            display: none
-        }
-
-        .tab,
-        .iconbtn {
-            background: none;
-            border: 0;
-            color: var(--mut);
-            font-size: .95rem;
-            font-weight: 500;
-            padding: 9px 18px;
-            border-radius: 30px;
-            white-space: nowrap;
-            transition: .2s
-        }
-
-        .tab:hover,
-        .iconbtn:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, .08)
-        }
-
-        .tab.active {
-            color: #fff;
-            background: var(--a);
-            box-shadow: 0 4px 18px color-mix(in srgb, var(--a) 55%, transparent)
-        }
-
-        .iconbtn {
-            font-size: 1.15rem;
-            padding: 8px 12px
-        }
-
-        /* الهيرو */
-        .hero {
-            text-align: center;
-            padding: 64px 20px 36px;
-            max-width: 820px;
-            margin: 0 auto
-        }
-
-        .hero>* {
-            animation: rise .8s cubic-bezier(.16, 1, .3, 1) both
-        }
-
-        .hero>:nth-child(2) {
-            animation-delay: .1s
-        }
-
-        .hero>:nth-child(3) {
-            animation-delay: .2s
-        }
-
-        .hero>:nth-child(4) {
-            animation-delay: .3s
-        }
-
-        .hero>:nth-child(5) {
-            animation-delay: .4s
-        }
-
-        @keyframes rise {
-            from {
-                opacity: 0;
-                transform: translateY(26px)
-            }
-
-            to {
-                opacity: 1;
-                transform: none
-            }
-        }
-
-        .orb {
-            position: relative;
-            width: 112px;
-            height: 112px;
-            margin: 0 auto 22px;
-            display: grid;
-            place-items: center
-        }
-
-        .orb::before,
-        .orb::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: 50%;
-            border: 2px solid var(--a);
-            opacity: .6;
-            animation: ring 3.2s ease-out infinite
-        }
-
-        .orb::after {
-            animation-delay: 1.6s
-        }
-
-        @keyframes ring {
-            from {
-                transform: scale(.75);
-                opacity: .8
-            }
-
-            to {
-                transform: scale(1.55);
-                opacity: 0
-            }
-        }
-
-        .orb img {
-            width: 84px;
-            height: 84px;
-            object-fit: contain;
-            border-radius: 20px;
-            filter: drop-shadow(0 0 18px var(--a));
-            position: relative
-        }
-
-        .hero h1 {
-            font-size: clamp(2.6rem, 9vw, 5.2rem);
+        .nav-tabs::-webkit-scrollbar { display: none; }
+        .nav-tab {
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 13px;
             font-weight: 700;
-            line-height: 1.1;
-            letter-spacing: -1px;
-            background: linear-gradient(100deg, #fff 20%, var(--a2) 55%, var(--a));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent
+            padding: 9px 15px;
+            border-radius: 999px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
         }
-
-        .hero p.sub {
-            margin: 16px auto 28px;
-            max-width: 560px;
-            color: #c8ccd4;
-            font-size: 1.1rem;
-            line-height: 1.9;
-            font-weight: 300
+        .nav-tab:hover { color: #fff; background: rgba(255, 255, 255, 0.07); }
+        .nav-tab.active {
+            color: #fff;
+            background: linear-gradient(135deg, var(--accent2), var(--accent));
+            box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 45%, transparent);
         }
-
-        .cta {
+        .nav-right {
             display: flex;
-            gap: 12px;
-            justify-content: center;
-            flex-wrap: wrap
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
         }
+        .lang-btn {
+            height: 36px;
+            padding: 0 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(168, 85, 247, 0.45);
+            background: rgba(168, 85, 247, 0.14);
+            color: #e9d5ff;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.15s ease, transform 0.12s ease;
+        }
+        .lang-btn:hover { background: rgba(168, 85, 247, 0.28); color: #fff; }
+        .lang-btn:active { transform: scale(0.96); }
 
+        /* Hero */
+        .hero {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 54px 20px 28px;
+            text-align: center;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(168, 85, 247, 0.14);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            color: #ddd6fe;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+        .hero-badge i {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 10px #22c55e;
+        }
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 58px);
+            font-weight: 900;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ffffff 0%, #e9d5ff 55%, #fca5a5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 14px;
+        }
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto 26px;
+            color: var(--muted);
+            font-size: 15.5px;
+            line-height: 1.7;
+        }
+        .hero-cta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
         .btn {
-            background: rgba(30, 31, 38, .65);
-            color: var(--ink);
-            border: 1px solid var(--line);
-            padding: 13px 22px;
-            border-radius: 14px;
-            font-size: .98rem;
-            font-weight: 600;
-            text-decoration: none;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            transition: .25s
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 13px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
         }
-
         .btn:hover {
-            border-color: var(--a);
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, .35)
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
         }
-
         .btn.primary {
-            background: var(--a);
             border-color: transparent;
-            box-shadow: 0 6px 24px color-mix(in srgb, var(--a) 45%, transparent)
+            background: linear-gradient(135deg, var(--accent2), var(--accent));
+            box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 40%, transparent);
         }
-
         .btn.primary:hover {
-            filter: brightness(1.12)
+            box-shadow: 0 14px 36px color-mix(in srgb, var(--accent) 55%, transparent);
+        }
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 12px;
+            backdrop-filter: blur(12px);
+        }
+        .stat-card b {
+            display: block;
+            font-size: 20px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 3px;
+        }
+        .stat-card span {
+            font-size: 12px;
+            color: var(--muted);
         }
 
-        .btn.off {
-            opacity: .45;
-            pointer-events: none
+        /* Main Container & Rooms */
+        main {
+            max-width: 1080px;
+            margin: 18px auto 90px;
+            padding: 0 20px;
         }
-
-        .stats {
+        .room {
+            display: none;
+            animation: roomIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .room.active { display: block; }
+        @keyframes roomIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .room-hdr {
             display: flex;
-            justify-content: center;
+            align-items: flex-end;
+            justify-content: space-between;
             gap: 14px;
             flex-wrap: wrap;
-            margin-top: 34px
+            margin-bottom: 20px;
         }
-
-        .stat {
-            padding: 12px 22px;
-            border-radius: 16px;
-            min-width: 130px
-        }
-
-        .stat b {
-            display: block;
-            font-size: 1.5rem;
-            font-weight: 700
-        }
-
-        .stat span {
-            color: var(--mut);
-            font-size: .85rem
-        }
-
-        .stat svg {
-            width: 20px;
-            height: 20px;
-            fill: #00e5ff;
-            vertical-align: -3px;
-            margin-inline-end: 6px
-        }
-
-        /* اللوحات */
-        main {
-            width: min(1100px, 100% - 32px);
-            margin: 0 auto;
-            padding-bottom: 30px
-        }
-
-        .panel {
-            display: none
-        }
-
-        .panel.active {
-            display: block;
-            animation: rise .5s ease-out
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px
-        }
-
-        .card {
-            border-radius: 20px;
-            padding: 28px 22px;
-            text-align: center;
-            position: relative;
-            transition: .3s cubic-bezier(.16, 1, .3, 1);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, .4)
-        }
-
-        .card:hover {
-            border-color: var(--a);
-            transform: translateY(-6px);
-            box-shadow: 0 16px 40px color-mix(in srgb, var(--a) 28%, transparent)
-        }
-
-        .card.featured {
-            border: 1.5px solid var(--a);
-            box-shadow: 0 0 30px color-mix(in srgb, var(--a) 25%, transparent)
-        }
-
-        .badge {
-            position: absolute;
-            top: -13px;
-            right: 50%;
-            transform: translateX(50%);
-            background: var(--a);
+        .room-hdr h2 {
+            font-size: 24px;
+            font-weight: 900;
             color: #fff;
-            font-size: .78rem;
-            font-weight: 600;
-            padding: 4px 14px;
-            border-radius: 30px;
-            white-space: nowrap;
-            display: none
+        }
+        .room-hdr p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 4px;
         }
 
-        .card.featured .badge {
-            display: block
-        }
-
-        .ico {
-            font-size: 2.8rem;
-            margin-bottom: 12px
-        }
-
-        .card h3 {
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin-bottom: 6px
-        }
-
-        .card p {
-            color: var(--mut);
-            font-size: .93rem;
-            line-height: 1.85
-        }
-
-        .card .btn {
-            margin-top: 18px;
-            width: 100%
-        }
-
-        h2 {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin: 46px 0 18px
-        }
-
-        .steps {
+        /* Cards & Grids */
+        .grid-2 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 16px;
-            counter-reset: s
         }
-
-        .step {
-            border-radius: 18px;
-            padding: 20px 18px;
-            counter-increment: s
+        .card {
+            position: relative;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            backdrop-filter: blur(16px);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
         }
-
-        .step::before {
-            content: counter(s);
+        .card:hover {
+            border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+            transform: translateY(-2px);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+        }
+        .card.featured {
+            background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, rgba(16,16,28,0.92)), rgba(12, 12, 22, 0.94));
+            border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+        }
+        .pill-tag {
+            align-self: flex-start;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            background: color-mix(in srgb, var(--accent) 22%, transparent);
+            border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+            color: #e9d5ff;
+        }
+        .card-ico {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
             display: grid;
             place-items: center;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: var(--a);
-            font-weight: 700;
-            margin-bottom: 10px
+            font-size: 24px;
         }
-
-        .step b {
-            display: block;
-            margin-bottom: 4px
-        }
-
-        .step span {
-            color: var(--mut);
-            font-size: .9rem;
-            line-height: 1.8
-        }
-
-        .row {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 20px
-        }
-
-        /* بحث */
-        .search {
-            width: 100%;
-            padding: 14px 18px;
-            border-radius: 14px;
-            border: 1px solid var(--line);
-            background: rgba(14, 15, 20, .7);
-            color: var(--ink);
-            font-size: 1rem;
-            margin-bottom: 14px
-        }
-
-        .search:focus {
-            border-color: var(--a);
-            outline: 0
-        }
-
-        .chips {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 20px
-        }
-
-        .chip {
-            background: rgba(255, 255, 255, .06);
-            border: 1px solid var(--line);
-            color: var(--mut);
-            padding: 7px 16px;
-            border-radius: 30px;
-            font-size: .88rem;
-            transition: .2s
-        }
-
-        .chip.on,
-        .chip:hover {
-            background: var(--a);
-            border-color: transparent;
-            color: #fff
-        }
-
-        .plug {
-            text-align: right
-        }
-
-        .plug .tag {
-            display: inline-block;
-            margin: 10px 4px 0 0;
-            padding: 3px 11px;
-            border-radius: 20px;
-            font-size: .78rem;
-            background: color-mix(in srgb, var(--a) 22%, transparent);
-            color: var(--a2)
-        }
-
-        .plug h3 {
-            direction: ltr;
-            text-align: right
-        }
-
-        .empty {
-            text-align: center;
-            color: var(--mut);
-            padding: 30px;
-            display: none
-        }
-
-        /* الأسئلة */
-        .faq {
-            border-radius: 16px;
-            padding: 4px 20px;
-            margin-bottom: 10px;
-            transition: .2s
-        }
-
-        .faq[open] {
-            border-color: var(--a)
-        }
-
-        .faq summary {
-            padding: 14px 0;
-            font-weight: 500;
+        .card h3 { font-size: 19px; font-weight: 800; color: #fff; }
+        .card p { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+        .feat-list {
             list-style: none;
             display: flex;
-            justify-content: space-between;
-            gap: 12px
+            flex-direction: column;
+            gap: 7px;
+            font-size: 13px;
+            color: #d4d4d8;
         }
-
-        .faq summary::after {
-            content: "+";
-            color: var(--a2);
-            font-size: 1.3rem;
-            line-height: 1;
-            transition: .2s
+        .feat-list li::before {
+            content: "✓ ";
+            color: #4ade80;
+            font-weight: 900;
         }
-
-        .faq[open] summary::after {
-            transform: rotate(45deg)
-        }
-
-        .faq p {
-            padding: 0 0 16px;
-            color: var(--mut);
-            line-height: 1.9;
-            font-size: .94rem
-        }
-
-        .note {
-            text-align: center;
-            color: var(--mut);
-            margin-top: 22px;
-            font-size: .92rem
-        }
-
-        .footer {
-            text-align: center;
-            color: var(--mut);
-            font-size: .88rem;
-            padding: 20px 0 40px
-        }
-
-        /* الإعدادات */
-        #drawer {
-            position: fixed;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            width: min(340px, 100%);
-            z-index: 100;
-            padding: 24px 22px;
-            overflow-y: auto;
-            transform: translateX(-105%);
-            transition: transform .35s cubic-bezier(.16, 1, .3, 1);
-            border-radius: 0 22px 22px 0;
-            background: rgba(12, 13, 18, .92)
-        }
-
-        #drawer.open {
-            transform: none
-        }
-
-        #drawer h3 {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px
-        }
-
-        .opt {
-            margin-bottom: 22px
-        }
-
-        .opt>label,
-        .opt>b {
-            display: block;
-            margin-bottom: 10px;
-            font-size: .92rem;
-            font-weight: 500
-        }
-
-        .sw {
+        .btn-row {
             display: flex;
             gap: 10px;
-            flex-wrap: wrap
-        }
-
-        .sw button {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            border: 2px solid transparent;
-            transition: .2s
-        }
-
-        .sw button.on {
-            border-color: #fff;
-            transform: scale(1.15)
-        }
-
-        .opt input[type=range] {
-            width: 100%;
-            accent-color: var(--a)
-        }
-
-        .tg {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px solid var(--line);
-            font-size: .92rem
-        }
-
-        .tg input {
-            appearance: none;
-            width: 42px;
-            height: 24px;
-            border-radius: 20px;
-            background: #3a3d48;
-            position: relative;
-            transition: .2s
-        }
-
-        .tg input::after {
-            content: "";
-            position: absolute;
-            top: 3px;
-            right: 3px;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: #fff;
-            transition: .2s
-        }
-
-        .tg input:checked {
-            background: var(--a)
-        }
-
-        .tg input:checked::after {
-            right: 21px
-        }
-
-        #veil {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, .5);
-            z-index: 90;
-            display: none
-        }
-
-        #veil.on {
-            display: block
-        }
-
-        /* نافذة الكود */
-        #modal {
-            position: fixed;
-            inset: 0;
-            z-index: 110;
-            display: none;
-            place-items: center;
-            padding: 16px;
-            background: rgba(0, 0, 0, .65)
-        }
-
-        #modal.on {
-            display: grid
-        }
-
-        .mbox {
-            width: min(760px, 100%);
-            max-height: 85vh;
-            display: flex;
-            flex-direction: column;
-            border-radius: 20px;
-            padding: 20px;
-            background: rgba(12, 13, 18, .96)
-        }
-
-        .mbox header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-            gap: 10px
-        }
-
-        .mbox pre {
-            overflow: auto;
-            direction: ltr;
-            text-align: left;
-            background: #07080b;
-            border-radius: 12px;
-            padding: 16px;
-            font: .82rem/1.7 Consolas, monospace;
-            color: #cfd3dc;
-            white-space: pre-wrap;
-            word-break: break-all;
-            flex: 1
-        }
-
-        #toast {
-            position: fixed;
-            bottom: 24px;
-            right: 50%;
-            transform: translate(50%, 30px);
-            z-index: 200;
-            padding: 12px 22px;
-            border-radius: 30px;
-            background: var(--a);
-            color: #fff;
-            font-weight: 500;
-            opacity: 0;
-            pointer-events: none;
-            transition: .3s;
-            max-width: 90%;
-            text-align: center
-        }
-
-        #toast.on {
-            opacity: 1;
-            transform: translate(50%, 0)
-        }
-
-        @media(max-width:620px) {
-            .brand span {
-                display: none
-            }
-
-            .hero {
-                padding-top: 44px
-            }
-
-            .tab {
-                padding: 9px 14px;
-                font-size: .88rem
-            }
-        }
-
-        @media(prefers-reduced-motion:reduce) {
-            * {
-                animation: none !important;
-                transition: none !important
-            }
-        }
-
-        html.still * {
-            animation: none !important
-        }
-
-        html:not(.in) .hero>* {
-            animation-play-state: paused
-        }
-
-        @keyframes blink {
-            50% {
-                opacity: .25
-            }
-        }
-
-        /* شاشة الدخول */
-        #gate {
-            position: fixed;
-            inset: 0;
-            z-index: 3000;
-            border: 0;
-            display: grid;
-            place-content: center;
-            text-align: center;
-            color: #fff;
-            background: #07080c;
-            --x: 50%;
-            --y: 50%;
-            clip-path: circle(150% at var(--x) var(--y));
-            transition: clip-path .9s cubic-bezier(.7, 0, .2, 1)
-        }
-
-        #gate.go {
-            clip-path: circle(0 at var(--x) var(--y));
-            pointer-events: none
-        }
-
-        #gate::before {
-            content: "";
-            position: absolute;
-            inset: -20%;
-            background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--a) 45%, transparent), transparent 45%), radial-gradient(circle at 72% 70%, rgba(0, 229, 255, .25), transparent 45%);
-            animation: drift 8s ease-in-out infinite alternate
-        }
-
-        @keyframes drift {
-            to {
-                transform: translate(6%, -6%) scale(1.15)
-            }
-        }
-
-        #gate>* {
-            position: relative
-        }
-
-        .g-t {
-            font-size: clamp(2.2rem, 8vw, 4.2rem);
-            font-weight: 700;
-            letter-spacing: -1px
-        }
-
-        .g-h {
-            margin-top: 16px;
-            color: #c8ccd4;
-            font-weight: 300;
-            animation: blink 1.8s ease-in-out infinite
-        }
-
-        /* شريط التقدم + الدوك اليمين */
-        #prog {
-            position: fixed;
-            top: 0;
-            right: 0;
-            height: 3px;
-            width: 0;
-            background: linear-gradient(270deg, var(--a), #00e5ff);
-            z-index: 2000
-        }
-
-        #dock {
-            position: fixed;
-            right: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 60;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            padding: 8px;
-            border-radius: 30px;
-            animation: bob 4s ease-in-out infinite;
-            transition: opacity .6s .5s
-        }
-
-        html:not(.in) #dock {
-            opacity: 0
-        }
-
-        @keyframes bob {
-            50% {
-                transform: translateY(calc(-50% - 8px))
-            }
-        }
-
-        #dock button {
-            position: relative;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: 0;
-            background: rgba(255, 255, 255, .07);
-            color: #fff;
-            font-size: 1.1rem;
-            transition: .2s
-        }
-
-        #dock button:hover {
-            background: var(--a);
-            transform: scale(1.12)
-        }
-
-        #dock .ring {
-            position: absolute;
-            inset: 0;
-            transform: rotate(-90deg);
-            pointer-events: none
-        }
-
-        /* مؤثرات */
-        .spark,
-        .conf {
-            position: fixed;
-            pointer-events: none;
-            z-index: 2147483646
-        }
-
-        .spark {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--a2);
-            box-shadow: 0 0 10px var(--a);
-            animation: spark .7s forwards
-        }
-
-        @keyframes spark {
-            to {
-                opacity: 0;
-                transform: translate(var(--dx), var(--dy)) scale(0)
-            }
-        }
-
-        .conf {
-            width: 9px;
-            height: 14px;
-            animation: pop 1s cubic-bezier(.2, .8, .3, 1) forwards
-        }
-
-        @keyframes pop {
-            to {
-                opacity: 0;
-                transform: translate(var(--dx), var(--dy)) rotate(var(--r))
-            }
-        }
-
-        .card.tilt {
-            transition: transform .08s, border-color .3s
-        }
-
-        .caret {
-            display: inline-block;
-            width: 2px;
-            height: 1.1em;
-            background: var(--a2);
-            margin-inline-start: 4px;
-            vertical-align: -3px;
-            animation: blink 1s steps(1) infinite
-        }
-
-        .hero p.sub {
-            min-height: 3.4em
-        }
-
-        /* بوابة الدوامة */
-        #gate {
-            background: radial-gradient(circle at center, #14163a, #07080c 70%)
-        }
-
-        #gate::before {
-            content: none
-        }
-
-        #gate #gc {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%
-        }
-
-        .g-core {
-            position: relative;
-            z-index: 1;
-            display: grid;
-            justify-items: center;
-            transition: transform .9s cubic-bezier(.6, 0, .9, .4), opacity .9s
-        }
-
-        #gate.suck .g-core {
-            transform: scale(.04) rotate(540deg);
-            opacity: 0
-        }
-
-        .g-t {
-            font-size: clamp(2.8rem, 12vw, 6rem);
-            letter-spacing: 2px;
-            direction: ltr
-        }
-
-        .glitch {
-            position: relative
-        }
-
-        .glitch::before,
-        .glitch::after {
-            content: attr(data-text);
-            position: absolute;
-            inset: 0;
-            opacity: 0
-        }
-
-        .glitch::before {
-            color: #00e5ff;
-            clip-path: inset(0 0 55% 0);
-            animation: gl1 2.6s infinite steps(1)
-        }
-
-        .glitch::after {
-            color: #ff3d8b;
-            clip-path: inset(55% 0 0 0);
-            animation: gl2 2.1s infinite steps(1)
-        }
-
-        @keyframes gl1 {
-
-            0%,
-            86%,
-            100% {
-                opacity: 0;
-                transform: none
-            }
-
-            88% {
-                opacity: .9;
-                transform: translateX(-6px)
-            }
-
-            93% {
-                opacity: .9;
-                transform: translateX(5px)
-            }
-        }
-
-        @keyframes gl2 {
-
-            0%,
-            80%,
-            100% {
-                opacity: 0;
-                transform: none
-            }
-
-            82% {
-                opacity: .9;
-                transform: translateX(6px)
-            }
-
-            90% {
-                opacity: .9;
-                transform: translateX(-4px)
-            }
-        }
-
-        .g-bar {
-            width: min(260px, 70vw);
-            height: 4px;
-            border-radius: 4px;
-            background: rgba(255, 255, 255, .12);
-            overflow: hidden;
-            margin-top: 22px
-        }
-
-        .g-bar i {
-            display: block;
-            height: 100%;
-            width: 0;
-            background: linear-gradient(270deg, var(--a), #00e5ff);
-            box-shadow: 0 0 12px var(--a)
-        }
-
-        .g-h {
-            animation: none;
-            margin-top: 14px;
-            font-size: .95rem
-        }
-
-        .g-h.rdy {
-            animation: blink 1.8s ease-in-out infinite;
-            color: #fff;
-            font-weight: 500
-        }
-
-        .wave {
-            position: fixed;
-            left: 50%;
-            top: 50%;
-            width: 20px;
-            height: 20px;
-            margin: -10px;
-            border-radius: 50%;
-            border: 3px solid var(--a2);
-            box-shadow: 0 0 40px var(--a);
-            z-index: 3100;
-            pointer-events: none;
-            animation: wave .9s ease-out forwards
-        }
-
-        @keyframes wave {
-            to {
-                transform: scale(160);
-                opacity: 0
-            }
-        }
-
-        .card::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            pointer-events: none;
-            opacity: 0;
-            transition: .3s;
-            background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--a) 28%, transparent), transparent 70%)
-        }
-
-        .card:hover::after {
-            opacity: 1
-        }
-
-        #bg {
-            transform: scale(1.08) translate(calc(var(--px, 0)*-14px), calc(var(--py, 0)*-14px));
-            transition: transform .25s ease-out
-        }
-
-        .sys {
-            margin-top: 26px;
-            border-radius: 18px;
-            padding: 16px 20px;
-            display: flex;
-            gap: 10px 26px;
             flex-wrap: wrap;
+            margin-top: auto;
+            padding-top: 6px;
+        }
+        .btn-row .btn { flex: 1; min-width: 150px; }
+
+        /* Steps */
+        .steps-box {
+            margin-top: 22px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 22px;
+        }
+        .steps-box h4 {
+            font-size: 15px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 14px;
+        }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .step {
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 14px;
+            padding: 14px;
+        }
+        .step b {
+            display: block;
+            font-size: 13px;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+        .step span {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        /* Plugins Room */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+        .search-in {
+            flex: 1;
+            min-width: 240px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: var(--surface-strong);
+            color: #fff;
+            font-family: inherit;
+            font-size: 13.5px;
+            outline: none;
+        }
+        .search-in:focus { border-color: var(--accent); }
+        .chips {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .chip {
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+        .chip:hover { color: #fff; }
+        .chip.active {
+            background: color-mix(in srgb, var(--accent) 26%, transparent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+        .plug-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: border-color 0.15s ease, transform 0.15s ease;
+        }
+        .plug-card:hover {
+            border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+            transform: translateY(-2px);
+        }
+        .plug-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .plug-name { font-size: 14.5px; font-weight: 800; color: #fff; direction: ltr; }
+        .plug-cat {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.07);
+            color: #cbd5e1;
+        }
+        .plug-desc { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+        /* Interactive Studio Theme Picker */
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .theme-btn {
+            padding: 12px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.03);
+            color: #fff;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            transition: all 0.14s ease;
+        }
+        .theme-btn:hover, .theme-btn.active {
+            border-color: var(--accent);
+            background: color-mix(in srgb, var(--accent) 16%, transparent);
+        }
+        .swatches { display: flex; gap: 5px; }
+        .swatches i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); display: inline-block; }
+
+        /* FAQ */
+        .faq-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin-bottom: 10px;
+        }
+        .faq-item summary {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .faq-item summary::after { content: "+"; font-size: 18px; color: var(--accent); }
+        .faq-item[open] summary::after { content: "−"; }
+        .faq-item p {
+            margin-top: 10px;
+            font-size: 13.5px;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        /* Code Modal */
+        #codeModal {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(4, 4, 10, 0.78);
+            backdrop-filter: blur(8px);
+            display: none;
             align-items: center;
             justify-content: center;
-            color: var(--mut);
-            font-size: .92rem
+            padding: 20px;
         }
-
-        .sys b {
-            color: var(--ink)
-        }
-
-        .sys .ok {
-            color: #5be39a
-        }
-
-        .sys .no {
-            color: #ffb35c
-        }
-
-        /* دخول هادي: تلاشي وتكبير خفيف بدل الدائرة */
-        #gate {
-            clip-path: none;
-            transition: opacity .8s ease
-        }
-
-        #gate.go {
-            clip-path: none;
-            opacity: 0;
-            pointer-events: none
-        }
-
-        #gate.suck .g-core {
-            transform: scale(1.12);
-            opacity: 0;
-            filter: blur(10px);
-            transition: transform .7s ease, opacity .7s ease, filter .7s ease
-        }
-
-        /* أفكار بلاقنات */
-        .ideas {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 22px;
-            align-items: start
-        }
-
-        .form {
-            border-radius: 20px;
-            padding: 24px 22px
-        }
-
-        .form h3 {
-            margin-bottom: 6px;
-            font-size: 1.25rem
-        }
-
-        .form p.hint {
-            color: var(--mut);
-            font-size: .9rem;
-            line-height: 1.8;
-            margin-bottom: 16px
-        }
-
-        .f {
-            display: block;
-            margin-bottom: 14px;
-            font-size: .9rem;
-            font-weight: 500
-        }
-
-        .f input,
-        .f textarea,
-        .f select {
-            width: 100%;
-            margin-top: 6px;
-            padding: 12px 14px;
-            border-radius: 12px;
-            border: 1px solid var(--line);
-            background: rgba(8, 9, 13, .7);
-            color: var(--ink);
-            font-size: .95rem;
-            resize: vertical
-        }
-
-        .f input:focus,
-        .f textarea:focus,
-        .f select:focus {
-            border-color: var(--a);
-            outline: 0
-        }
-
-        .cnt {
-            float: left;
-            color: var(--mut);
-            font-size: .8rem;
-            font-weight: 400
-        }
-
-        .idea {
+        #codeModal.open { display: flex; }
+        .code-box {
+            width: min(760px, 100%);
+            max-height: 82vh;
+            background: #0d0d18;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
             display: flex;
-            gap: 14px;
+            flex-direction: column;
+        }
+        .code-hdr {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
             align-items: center;
-            border-radius: 16px;
-            padding: 14px 16px;
-            margin-bottom: 12px
+            justify-content: space-between;
+        }
+        .code-pre {
+            padding: 16px;
+            overflow: auto;
+            font-family: monospace;
+            font-size: 12px;
+            color: #cbd5e1;
+            direction: ltr;
+            text-align: left;
+            white-space: pre-wrap;
         }
 
-        .vote {
-            flex: none;
-            display: grid;
-            place-items: center;
-            width: 58px;
-            padding: 8px 0;
-            border-radius: 14px;
-            border: 1px solid var(--line);
-            background: rgba(255, 255, 255, .05);
-            color: var(--ink);
-            font-size: .8rem;
-            transition: .2s
+        footer {
+            text-align: center;
+            padding: 28px 20px 90px;
+            color: #71717a;
+            font-size: 12.5px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        .vote b {
-            font-size: 1.15rem
-        }
-
-        .vote:hover,
-        .vote.on {
-            background: var(--a);
-            border-color: transparent
-        }
-
-        .idea h4 {
-            font-size: 1rem;
-            font-weight: 600
-        }
-
-        .idea p {
-            color: var(--mut);
-            font-size: .88rem;
-            line-height: 1.7;
-            margin-top: 2px
-        }
-
-        .st {
-            display: inline-block;
-            margin-top: 6px;
-            padding: 2px 10px;
-            border-radius: 20px;
-            font-size: .75rem;
-            background: rgba(255, 255, 255, .08);
-            color: var(--mut)
-        }
-
-        @media(max-width:620px) {
-            #dock {
-                right: 6px;
-                gap: 6px;
-                padding: 5px
-            }
-
-            #dock button {
-                width: 38px;
-                height: 38px
-            }
-        }
-
-        /* بداية: الاسم فقط */
-        .g-t {
-            text-shadow: 0 0 34px color-mix(in srgb, var(--a) 60%, transparent);
-            animation: nameIn 1.3s cubic-bezier(.16, 1, .3, 1) both
-        }
-
-        @keyframes nameIn {
-            from {
-                letter-spacing: .35em;
-                opacity: 0;
-                filter: blur(12px)
-            }
-
-            to {
-                letter-spacing: 2px;
-                opacity: 1;
-                filter: none
-            }
-        }
-
-        #gH.rdy {
-            opacity: 0;
-            animation: hintIn .8s 1.3s forwards, blink 1.8s 2.1s ease-in-out infinite
-        }
-
-        @keyframes hintIn {
-            to {
-                opacity: 1
-            }
-        }
-
-        /* أشكال */
-        .shapes {
+        /* Toast */
+        #vtoast {
             position: fixed;
-            inset: 0;
-            z-index: -1;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            z-index: 9999;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: rgba(18, 18, 32, 0.96);
+            border: 1px solid var(--accent);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            opacity: 0;
             pointer-events: none;
-            overflow: hidden
+            transition: opacity 0.18s ease, transform 0.18s ease;
+        }
+        #vtoast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        /* Responsive */
+        @media (max-width: 880px) {
+            .grid-2, .grid-3, .steps-grid { grid-template-columns: 1fr; }
+            .stats-bar { grid-template-columns: repeat(2, 1fr); }
+            .theme-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav { border-radius: 20px; flex-wrap: wrap; }
+            .nav-tabs { order: 3; width: 100%; justify-content: flex-start; padding-top: 4px; }
         }
 
-        .shapes i {
-            position: absolute;
-            display: block;
-            opacity: .16;
-            animation: fl 16s ease-in-out infinite
-        }
-
-        @keyframes fl {
-            50% {
-                translate: 0 -26px
-            }
-        }
-
-        .shapes i:nth-child(1) {
-            top: 14%;
-            right: 6%;
-            width: 90px;
-            height: 90px;
-            border: 2px solid var(--a2);
-            transform: rotate(45deg);
-            border-radius: 14px
-        }
-
-        .shapes i:nth-child(2) {
-            top: 60%;
-            left: 5%;
-            width: 110px;
-            height: 110px;
-            background: linear-gradient(135deg, var(--a), transparent);
-            clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%);
-            animation-delay: -4s
-        }
-
-        .shapes i:nth-child(3) {
-            top: 32%;
-            left: 12%;
-            width: 60px;
-            height: 60px;
-            border: 2px solid #00e5ff;
-            border-radius: 50%;
-            animation-delay: -8s
-        }
-
-        .shapes i:nth-child(4) {
-            top: 78%;
-            right: 14%;
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(160deg, #00e5ff, transparent);
-            clip-path: polygon(50% 0, 100% 100%, 0 100%);
-            animation-delay: -2s
-        }
-
-        .shapes i:nth-child(5) {
-            top: 8%;
-            left: 34%;
-            width: 34px;
-            height: 34px;
-            background: var(--a2);
-            transform: rotate(45deg);
-            opacity: .12;
-            animation-delay: -11s
-        }
-
-        .shapes i:nth-child(6) {
-            top: 48%;
-            right: 3%;
-            width: 140px;
-            height: 4px;
-            background: linear-gradient(90deg, transparent, var(--a));
-            border-radius: 4px;
-            animation-delay: -6s
-        }
-
-        .card {
-            border-radius: 30px 8px 30px 8px
-        }
-
-        .ico {
-            display: grid;
-            place-items: center;
-            width: 68px;
-            height: 68px;
-            margin: 0 auto 14px;
-            border-radius: 22px 8px 22px 8px;
-            background: linear-gradient(135deg, color-mix(in srgb, var(--a) 38%, transparent), rgba(255, 255, 255, .04));
-            border: 1px solid var(--line);
-            font-size: 2rem;
-            box-shadow: 0 8px 22px color-mix(in srgb, var(--a) 22%, transparent)
-        }
-
-        .btn {
-            border-radius: 14px 5px 14px 5px
-        }
-
-        .step {
-            border-radius: 6px 24px 6px 24px;
-            border-inline-start: 3px solid var(--a)
-        }
-
-        .stat {
-            border-radius: 26px 8px 26px 8px !important
-        }
-
-        .form {
-            border-radius: 28px 8px 28px 8px
-        }
-
-        .idea {
-            border-radius: 22px 6px 22px 6px
-        }
-
-        .faq,
-        .sys {
-            border-radius: 20px 6px 20px 6px
-        }
-
-        .chip {
-            border-radius: 12px 4px 12px 4px
-        }
-
-        .search {
-            border-radius: 16px 5px 16px 5px
-        }
-
-        h2::before {
-            content: "";
-            display: inline-block;
-            width: 9px;
-            height: 22px;
-            margin-inline-end: 10px;
-            vertical-align: -4px;
-            background: linear-gradient(var(--a2), var(--a));
-            border-radius: 3px;
-            transform: skewX(-14deg)
-        }
-
-        a.st {
-            text-decoration: none;
-            margin-inline-start: 6px
-        }
-
-        a.st:hover {
-            background: var(--a);
-            color: #fff
-        }
-
-        .idea .st {
-            margin-inline-end: 6px
-        }
-    </style>
-</head>
-
-<body>
-    <div id="bg"></div>
-    <canvas id="fx"></canvas>
-    <div class="shapes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div id="cursor"></div>
-    <div id="prog"></div>
-    <button id="gate" aria-label="ادخل الموقع">
-        <div class="g-core">
-            <div class="g-t glitch" data-text="vortcord">vortcord</div>
-            <div class="g-h rdy" id="gH">اضغط في أي مكان للدخول</div>
-        </div>
-    </button>
-
-    <nav class="nav glass" aria-label="أقسام الموقع">
-        <div class="brand"><img src="banner.gif" onerror="this.style.display='none'" alt=""><span>vortcord</span></div>
-        <div class="tabs" role="tablist">
-            <button class="tab active" role="tab" data-tab="download">📥 التحميل</button>
-            <button class="tab" role="tab" data-tab="plugins">🔌 البلقنات</button>
-            <button class="tab" role="tab" data-tab="ideas">💡 أفكار بلاقنات</button>
-            <button class="tab" role="tab" data-tab="features">✨ المميزات</button>
-            <button class="tab" role="tab" data-tab="help">🛠️ حل المشاكل</button>
-        </div>
-        <button class="iconbtn" id="openSet" aria-label="الإعدادات" title="إعدادات الموقع">⚙️</button>
-    </nav>
-
-    <header class="hero">
-        <div class="orb"><img src="banner.gif" onerror="this.style.display='none'" alt="vortcord"></div>
-        <h1>vortcord</h1>
-        <p class="sub"><span id="typed"></span><i class="caret"></i></p>
-        <div class="cta">
-            <a id="heroAppDl" class="btn primary" href="https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Setup.exe">⚡ حمّل تطبيق vortcord</a>
-            <a id="heroDl" class="btn" href="vortcord-installer.bat" download>📥 مثبّت ديسكورد الأصلي</a>
-            <a class="btn" href="#features" data-go="features">شوف المميزات</a>
-            <a class="btn" href="#ideas" data-go="ideas">💡 شارك فكرة بلقن</a>
-        </div>
-        <div class="stats">
-            <div class="stat glass" style="border-radius:16px"><b><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path
-                            d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
-                    </svg><i id="visit-count" style="font-style:normal">…</i></b><span>زائر للموقع</span></div>
-            <div class="stat glass" style="border-radius:16px"><b id="plugCount">0</b><span>بلقن حصري</span></div>
-            <div class="stat glass" style="border-radius:16px"><b id="latestVer">…</b><span id="latestDate">آخر تحديث من GitHub</span></div>
-            <div class="stat glass" style="border-radius:16px"><b>Windows</b><span>Linux وmacOS قريباً</span></div>
-        </div>
-    </header>
-
-    <main>
-        <!-- التحميل -->
-        <section id="download" class="panel active" role="tabpanel">
-            <div class="grid">
-                <div class="card glass featured" data-os="win">
-                    <div class="badge">جديد • الأفضل والأخف 🔥</div>
-                    <div class="ico">⚡</div>
-                    <h3>تطبيق vortcord المستقل</h3>
-                    <p>تطبيق كامل لحاله (بدون ديسكورد أصلي) • سريع، خفيف على الرام، شريط علوي ذكي، و10 ثيمات Studio.</p>
-                    <div style="display:flex;flex-direction:column;gap:8px;width:100%">
-                        <a href="https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Setup.exe" class="btn primary dl">⚡ تحميل المثبّت (Setup.exe)</a>
-                        <a href="https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Portable.exe" class="btn dl">📦 نسخة محمولة (Portable.exe)</a>
-                    </div>
-                </div>
-                <div class="card glass featured" data-os="none">
-                    <div class="badge">جوال • Android 📱</div>
-                    <div class="ico">📱</div>
-                    <h3>تطبيق vortcord للأندرويد</h3>
-                    <p>تطبيق أندرويد كامل بشعار vortcord فيه كل بلقناتك، Studio، VIP، صوت ومكالمات، وتحديث تلقائي.</p>
-                    <a href="https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Android.apk" class="btn primary dl">📱 تحميل للأندرويد (APK)</a>
-                </div>
-                <div class="card glass featured" data-os="none">
-                    <div class="badge">بدون تحميل برنامج 🌐</div>
-                    <div class="ico">🌐</div>
-                    <h3>نسخة الويب (المتصفح)</h3>
-                    <p>شغّل vortcord مباشرة داخل Chrome / Edge / Brave / Opera على أي جهاز (ويندوز، ماك، لينكس).</p>
-                    <div style="display:flex;flex-direction:column;gap:8px;width:100%">
-                        <a href="vortcord-Extension.zip" download="vortcord-Extension.zip" class="btn primary dl">🧩 إضافة كروم / إيدج (Extension)</a>
-                        <a href="vortcord.user.js" class="btn dl">⚡ تثبيت فوري (Tampermonkey)</a>
-                    </div>
-                </div>
-                <div class="card glass" data-os="win">
-                    <div class="badge">لديسكورد الرسمي ✓</div>
-                    <div class="ico">🪟</div>
-                    <h3>إضافات ديسكورد (Windows)</h3>
-                    <p>يثبّت إضافات vortcord داخل ديسكورد الرسمي المثبّت على جهازك (Windows 10/11).</p>
-                    <a href="vortcord-installer.bat" download="vortcord-installer.bat" class="btn primary dl">📥 تحميل
-                        المثبّت (.bat)</a>
-                </div>
-                <div class="card glass" data-os="none">
-                    <div class="ico">🗑️</div>
-                    <h3>إزالة التعديل</h3>
-                    <p>تشيل التعديلات وترجع ديسكورد الأصلي نظيف.</p>
-                    <a href="uninstall.bat" download="uninstall.bat" class="btn dl">📥 تحميل المُزيل</a>
-                </div>
-            </div>
-
-            <div class="sys glass" id="sys"></div>
-            <h2>طريقة التثبيت</h2>
-            <div class="steps">
-                <div class="step glass"><b>تطبيق vortcord (الأسهل)</b><span>حمّل Setup.exe وشغّله مباشرة، أو حمّل Portable.exe يشتغل فوراً بدون تثبيت!</span></div>
-                <div class="step glass"><b>مثبّت ديسكورد الأصلي</b><span>حمّل vortcord-installer.bat، سكّر ديسكورد بالكامل، ثم شغّله.</span></div>
-                <div class="step glass"><b>تحديثات تلقائية</b><span>التحديثات والإضافات الجديدة توصلك مباشرة من تبويب Updates داخل التطبيق.</span></div>
-                <div class="step glass"><b>ملاحظة Windows SmartScreen</b><span>لو ظهر تنبيه حماية ويندوز، اضغط «More info» ثم «Run anyway».</span></div>
-            </div>
-            <div class="row">
-                <button class="btn" id="viewCode">🔍 عرض كود المثبّت</button>
-                <button class="btn" id="viewUn">🔍 عرض كود المُزيل</button>
-            </div>
-        </section>
-
-        <!-- البلقنات -->
-        <section id="plugins" class="panel" role="tabpanel">
-            <input class="search" id="plugSearch" type="search" placeholder="🔎 ابحث عن بلقن…"
-                aria-label="بحث في البلقنات">
-            <div class="chips" id="plugChips"></div>
-            <div class="grid" id="plugGrid"></div>
-            <p class="empty" id="plugEmpty">ما لقينا بلقن بهذا الاسم.</p>
-        </section>
-
-        <!-- أفكار بلاقنات -->
-        <section id="ideas" class="panel" role="tabpanel">
-            <div class="ideas">
-                <form class="form glass" id="ideaForm" novalidate>
-                    <h3>✍️ اقترح فكرة بلقن</h3>
-                    <p class="hint">اكتب فكرتك وأرسلها، وبعد ما تنرسل تظهر مع باقي الأفكار في القائمة وتقدر الناس تصوّت
-                        عليها.</p>
-                    <label class="f">اسم الفكرة <input id="iName" maxlength="60"
-                            placeholder="مثلاً: ترجمة الرسائل"></label>
-                    <label class="f">وصف الفكرة <span class="cnt" id="iCnt">0/500</span><textarea id="iDesc" rows="5"
-                            maxlength="500" placeholder="وش يسوي البلقن؟ ومتى تستخدمه؟"></textarea></label>
-                    <label class="f">النوع <select id="iCat">
-                            <option>أدوات</option>
-                            <option>مظهر وتخصيص</option>
-                            <option>صوت</option>
-                            <option>رسائل</option>
-                            <option>ألعاب وترفيه</option>
-                            <option>أخرى</option>
-                        </select></label>
-                    <label class="f">اسمك أو يوزرك في ديسكورد (اختياري) <input id="iWho" maxlength="40"></label>
-                    <div class="cta" style="justify-content:flex-start"><button class="btn primary" type="submit">📨
-                            أرسل الفكرة</button><button class="btn" type="button" id="iCopy">📋 نسخ الفكرة</button>
-                    </div>
-                    <p class="note" id="iMsg" style="text-align:right"></p>
-                </form>
-                <div>
-                    <h3 style="margin-bottom:14px">💡 أفكار بلاقنات <span class="st" id="ideaCount">0</span></h3>
-                    <div id="ideaList"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- المميزات -->
-        <section id="features" class="panel" role="tabpanel">
-            <div class="grid">
-                <div class="card glass">
-                    <div class="ico">🔌</div>
-                    <h3>بلقنات حصرية</h3>
-                    <p>إضافات خاصة بنسختنا بس، ما تلقاها في غيرها.</p>
-                </div>
-                <div class="card glass">
-                    <div class="ico">🛡️</div>
-                    <h3>آمن وواضح</h3>
-                    <p>المثبّت ملف نصي عادي، تقدر تفتحه وتقراه قبل ما تشغّله.</p>
-                </div>
-                <div class="card glass">
-                    <div class="ico">⚡</div>
-                    <h3>تثبيت سريع</h3>
-                    <p>حمّل، شغّل، وخلاص. بدون تعقيد ولا خطوات كثيرة.</p>
-                </div>
-                <div class="card glass">
-                    <div class="ico">🎛️</div>
-                    <h3>التحكم بيدك</h3>
-                    <p>فعّل البلقنات اللي تحتاجها وعطّل الباقي على كيفك.</p>
-                </div>
-                <div class="card glass">
-                    <div class="ico">🗑️</div>
-                    <h3>إزالة بضغطة</h3>
-                    <p>مُزيل جاهز يرجع لك ديسكورد الأصلي في ثواني.</p>
-                </div>
-                <div class="card glass">
-                    <div class="ico">🎨</div>
-                    <h3>تخصيص كامل</h3>
-                    <p>خلفيات وألوان للرسائل والقنوات والأسماء على ذوقك.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- حل المشاكل -->
-        <section id="help" class="panel" role="tabpanel">
-            <input class="search" id="faqSearch" type="search" placeholder="🔎 اكتب مشكلتك… مثلاً: البلقنات ما ظهرت"
-                aria-label="بحث في الأسئلة">
-            <div class="chips" id="faqChips">
-                <button class="chip on" data-c="all">الكل</button>
-                <button class="chip" data-c="dl">📥 التحميل والتشغيل</button>
-                <button class="chip" data-c="after">🔧 بعد التثبيت</button>
-            </div>
-            <div id="faqList"></div>
-            <p class="empty" id="faqEmpty">ما لقينا نتيجة، جرّب كلمات ثانية.</p>
-            <p class="note">لو المشكلة باقية، ارسل لنا وصفها مع صورة للخطأ.</p>
-        </section>
-    </main>
-
-    <div class="footer">&copy; 2026 vortcord. All rights reserved.</div>
-
-    <!-- الإعدادات -->
-    <div id="veil"></div>
-    <aside id="drawer" class="glass" aria-label="إعدادات الموقع" aria-hidden="true">
-        <h3>⚙️ إعدادات الموقع <button class="iconbtn" id="closeSet" aria-label="إغلاق">✕</button></h3>
-        <div class="opt"><b>لون الموقع</b>
-            <div class="sw" id="sw"></div>
-        </div>
-        <div class="opt"><label for="rDim">تعتيم الخلفية</label><input type="range" id="rDim" min="0" max="95"></div>
-        <div class="opt"><label for="rBlur">قوة الضباب على الكروت</label><input type="range" id="rBlur" min="0"
-                max="30"></div>
-        <label class="tg">مؤشر الماوس المخصص <input type="checkbox" id="tCur"></label>
-        <label class="tg">جزيئات متحركة <input type="checkbox" id="tFx"></label>
-        <label class="tg">الحركات والأنيميشن <input type="checkbox" id="tMo"></label>
-        <label class="tg">شرارات تتبع الماوس <input type="checkbox" id="tTr"></label>
-        <label class="tg">ميلان الكروت ثلاثي الأبعاد <input type="checkbox" id="tTl"></label>
-        <label class="tg">أصوات الواجهة <input type="checkbox" id="tSn"></label>
-        <button class="btn" id="reset" style="width:100%;margin-top:22px">↺ إرجاع الافتراضي</button>
-    </aside>
-
-    <div id="modal" role="dialog" aria-modal="true" aria-label="عرض الكود">
-        <div class="mbox glass">
-            <header><b id="mTitle"></b><span><button class="btn" id="mCopy">📋 نسخ</button> <button class="btn"
-                        id="mClose">✕</button></span></header>
-            <pre id="mCode"></pre>
-        </div>
-    </div>
-    <div id="dock" class="glass" aria-label="اختصارات سريعة">
-        <button id="dUp" aria-label="للأعلى" title="للأعلى"><svg class="ring" viewBox="0 0 44 44">
-                <circle id="ringC" cx="22" cy="22" r="20" fill="none" stroke="var(--a2)" stroke-width="2.5"
-                    stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66" />
-            </svg>⬆</button>
-        <button id="dDl" aria-label="تحميل" title="تحميل سريع">📥</button>
-        <button id="dSh" aria-label="مشاركة الموقع" title="مشاركة الموقع">🔗</button>
-        <button id="dSet" aria-label="الإعدادات" title="الإعدادات">⚙️</button>
-    </div>
-    <div id="toast" role="status"></div>
-
-    <script>
-        const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-
-        /* ===== البيانات (عدّلها بسهولة) ===== */
-        const PLUGINS = [
-            { n: 'AIResponder', d: 'يرد تلقائياً على المنشن والرسائل بالذكاء الاصطناعي (Gemini و Groq) مع تبديل تلقائي عند انتهاء الحصة.', t: ['ذكاء اصطناعي', 'رسائل'] },
-            { n: 'ArabicLanguage', d: 'تعريب متكامل لواجهة وإعدادات ديسكورد مع خيار الفصحى الرسمية أو العامية المريحة.', t: ['تخصيص', 'لغة'] },
-            { n: 'AutoGameStatus', d: 'يشغّل ويعرض حالة آخر لعبة تلقائياً أول ما يفتح ديسكورد.', t: ['ألعاب', 'حالة'] },
-            { n: 'BadgeChanger', d: 'يضيف شارات مخصصة ونادرة في بروفايلك داخل ديسكورد.', t: ['مظهر', 'تخصيص'] },
-            { n: 'BetterMicrophone', d: 'محرك صوت استريو 3D عالي الجودة يكسر قفل جودة المايك في الرومات الصوتية.', t: ['صوت', 'أدوات'] },
-            { n: 'CustomBackground', d: 'خلفية لديسكورد من رابط صورة، مع ألوان مخصصة للرسائل والقنوات والأسماء وصندوق الكتابة.', t: ['تخصيص', 'مظهر'] },
-            { n: 'DeleteMessage', d: 'أداة متكاملة لحذف رسائلك بالعدد أو الفلاتر أو التحديد الذكي مع حماية ضد الحظر.', t: ['رسائل', 'أدوات'] },
-            { n: 'DeviceSpoof', d: 'يغيّر نوع الجهاز الظاهر للآخرين (جوال، ويب، أو كمبيوتر).', t: ['حالة', 'خصوصية'] },
-            { n: 'FakeDeafen', d: 'يظهرك للآخرين كأنك عامل ميوت وديفن بينما تسمع الروم بشكل طبيعي.', t: ['صوت', 'خصوصية'] },
-            { n: 'FollowUser', d: 'يلحق الشخص المحدد تلقائياً لأي روم صوتي يدخله.', t: ['صوت', 'أدوات'] },
-            { n: 'FontCustomizer', d: 'تغيير وتخصيص الخطوط العربية والإنجليزية داخل ديسكورد بسهولة.', t: ['تخصيص', 'مظهر'] },
-            { n: 'LiveVoiceTranslator', d: 'مترجم صوتي فوري للمكالمات عبر Whisper و Llama بلهجات متعددة.', t: ['ذكاء اصطناعي', 'صوت'] },
-            { n: 'MyCustomSidebar', d: 'تخصيص الشريط الجانبي في ديسكورد بصور وخلفيات متحركة.', t: ['تخصيص', 'مظهر'] },
-            { n: 'oAnimals', d: 'حيوانات وشخصيات متحركة لطيفة تتفاعل وتتحرك معك داخل ديسكورد.', t: ['مظهر', 'ترفيه'] },
-            { n: 'PullUser', d: 'أداة سريعة لسحب الأعضاء المحددين إلى رومك الصوتي تلقائياً.', t: ['صوت', 'أدوات'] },
-            { n: 'StealthStream', d: 'مشاهدة البث والشير سكرين بالخفاء عبر كليك يمين.', t: ['صوت', 'خصوصية'] },
-            { n: 'TacticalHUD', d: 'لوحة عائمة صغيرة وسريعة فيها أهم أدوات الرومات الصوتية.', t: ['صوت', 'أدوات'] },
-            { n: 'TranslateButton', d: 'زر ترجمة فوري تحت أي رسالة لترجمتها بضغطة واحدة.', t: ['رسائل', 'أدوات'] },
-            { n: 'UsernameHunter', d: 'يبحث عن يوزرات ديسكورد المتاحة ويرسلها لك حسب قائمتك أو طول معين.', t: ['أدوات'] },
-            { n: 'VoiceChannelBlacklist', d: 'إدارة قائمة حظر صوتية مع ميوت تلقائي للمزعجين في الروم.', t: ['صوت', 'إدارة'] },
-            { n: 'VortBadge', d: 'شارة فخمة ومظلمة تظهر جنب اسمك في الشات.', t: ['مظهر', 'تخصيص'] },
-            { n: 'AutoOrb', d: 'أداة متابعة وإدارة مهام Quests والأورب في ديسكورد.', t: ['ألعاب', 'أدوات'] }
-        ];
-        const FAQ = [
-            { c: 'dl', q: 'المتصفح يحظر الملف أو يقول إنه غير شائع', a: 'كروم وإيدج يحذّرون من ملفات .bat عادةً. اضغط على خيارات التحميل جنب الملف واختر «إبقاء» (Keep) إذا كنت متأكد من مصدره.' },
-            { c: 'dl', q: 'ويندوز يطلع شاشة «حماية جهازك» (SmartScreen)', a: 'اضغط «معلومات إضافية» ثم «تشغيل على أي حال». قبل لا تشغّله افتح الملف بالمفكرة (Notepad) وتأكد من محتواه.' },
-            { c: 'dl', q: 'برنامج الحماية حذف الملف', a: 'لا تعطّل الحماية. حمّل الملف من جديد وافتحه بالمفكرة وتأكد منه، وإذا ما كنت متأكد لا تشغّله.' },
-            { c: 'dl', q: 'الملف يفتح ويتسكر على طول', a: 'تأكد إنه مو داخل ملف مضغوط (فك الضغط أول)، وانقله لسطح المكتب، وسكّر Discord قبل ما تشغّله.' },
-            { c: 'dl', q: 'كيف أتأكد إن المثبّت سليم؟', a: 'اضغط «عرض كود المثبّت» في تبويب التحميل وراجع محتواه، أو افتح الملف بالمفكرة قبل التشغيل.' },
-            { c: 'dl', q: 'هل يشتغل على الجوال أو لينكس أو ماك؟', a: 'حالياً المثبّت لويندوز فقط. لينكس وماك قريباً.' },
-            { c: 'after', q: 'البلقنات ما ظهرت', a: 'سكّر Discord بالكامل حتى من أيقونته جنب الساعة، وافتحه من جديد. إذا ما اشتغلت شغّل المثبّت مرة ثانية.' },
-            { c: 'after', q: 'راحت الإضافات بعد تحديث Discord', a: 'تحديثات Discord ممكن تمسح التعديلات. شغّل المثبّت مرة ثانية وترجع.' },
-            { c: 'after', q: 'Discord يعلّق أو فيه خلل بعد تفعيل بلقن', a: 'عطّل البلقنات اللي فعلتها آخر شي وحدة وحدة لين تعرف أيها السبب.' },
-            { c: 'after', q: 'أبي أحذف النسخة وأرجع Discord الأصلي', a: 'حمّل المُزيل من تبويب التحميل وشغّله، وهو يشيل التعديلات. بعدها أعد تشغيل Discord.' }
-        ];
-        const COLORS = [['#5865f2', '#8ea1ff'], ['#00b8d9', '#7ee7ff'], ['#e0457b', '#ff9bc0'], ['#2ecc71', '#9af0bd'], ['#f39c12', '#ffd27a'], ['#9b59ff', '#cba8ff']];
-
-        /* ===== التخزين ===== */
-        const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (_) { } };
-        const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.id); toast.id = setTimeout(() => t.classList.remove('on'), 3200); };
-
-        /* ===== الإعدادات ===== */
-        const DEF = { i: 0, dim: 65, blur: 14, cur: 1, fx: 1, mo: 1, tr: 1, tl: 1, sn: 1 };
-        let S = { ...DEF };
-        try { Object.assign(S, JSON.parse(store('Vord_set') || '{}')); } catch (_) { }
-        function apply() {
-            const [a, a2] = COLORS[S.i] || COLORS[0], r = document.documentElement;
-            r.style.setProperty('--a', a); r.style.setProperty('--a2', a2);
-            r.style.setProperty('--dim', S.dim / 100); r.style.setProperty('--blur', S.blur + 'px');
-            r.classList.toggle('nocur', !S.cur); r.classList.toggle('still', !S.mo);
-            $('meta[name=theme-color]').content = a;
-            $$('#sw button').forEach((b, i) => b.classList.toggle('on', i === S.i));
-            $('#rDim').value = S.dim; $('#rBlur').value = S.blur;
-            $('#tCur').checked = !!S.cur; $('#tFx').checked = !!S.fx; $('#tMo').checked = !!S.mo;
-            $('#tTr').checked = !!S.tr; $('#tTl').checked = !!S.tl; $('#tSn').checked = !!S.sn;
-            fxToggle(); store('Vord_set', JSON.stringify(S));
-        }
-        COLORS.forEach((c, i) => { const b = document.createElement('button'); b.style.background = c[0]; b.setAttribute('aria-label', 'لون ' + (i + 1)); b.onclick = () => { S.i = i; apply(); }; $('#sw').append(b); });
-        $('#rDim').oninput = e => { S.dim = +e.target.value; apply(); };
-        $('#rBlur').oninput = e => { S.blur = +e.target.value; apply(); };
-        $('#tCur').onchange = e => { S.cur = +e.target.checked; apply(); };
-        $('#tFx').onchange = e => { S.fx = +e.target.checked; apply(); };
-        $('#tMo').onchange = e => { S.mo = +e.target.checked; apply(); };
-        $('#reset').onclick = () => { S = { ...DEF }; apply(); toast('رجعت الإعدادات للافتراضي'); };
-        const drawer = (on) => { $('#drawer').classList.toggle('open', on); $('#veil').classList.toggle('on', on); $('#drawer').setAttribute('aria-hidden', !on); };
-        $('#openSet').onclick = () => drawer(true); $('#closeSet').onclick = () => drawer(false); $('#veil').onclick = () => drawer(false);
-
-        /* ===== مؤشر الماوس ===== */
-        const cur = $('#cursor');
-        addEventListener('mousemove', e => { cur.style.opacity = S.cur ? 1 : 0; cur.style.transform = `translate3d(${e.clientX - 7}px,${e.clientY - 7}px,0)`; });
-        document.addEventListener('mouseleave', () => cur.style.opacity = 0);
-
-        /* ===== جزيئات الخلفية ===== */
-        const cv = $('#fx'), cx = cv.getContext('2d'); let P = [], run = false;
-        function size() { cv.width = innerWidth; cv.height = innerHeight; }
-        addEventListener('resize', size); size();
-        for (let i = 0; i < 55; i++)P.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 2 + .5, vx: (Math.random() - .5) * .35, vy: -Math.random() * .45 - .1 });
-        function loop() {
-            if (!run) return;
-            cx.clearRect(0, 0, cv.width, cv.height);
-            cx.fillStyle = COLORS[S.i][1];
-            P.forEach(p => {
-                p.x += p.vx; p.y += p.vy; if (p.y < -5) { p.y = cv.height + 5; p.x = Math.random() * cv.width; }
-                cx.globalAlpha = .5; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill();
-            });
-            requestAnimationFrame(loop);
-        }
-        function fxToggle() {
-            const want = S.fx && !matchMedia('(prefers-reduced-motion:reduce)').matches;
-            if (want && !run) { run = true; loop(); } else if (!want) { run = false; cx.clearRect(0, 0, cv.width, cv.height); }
-        }
-
-        /* ===== التابات ===== */
-        const tabs = $$('.tab'), panels = $$('.panel');
-        function show(id, push) {
-            if (!panels.some(p => p.id === id)) id = 'download';
-            if (id === 'ideas') initIdeas();
-            tabs.forEach(t => { const on = t.dataset.tab === id; t.classList.toggle('active', on); t.setAttribute('aria-selected', on); });
-            panels.forEach(p => p.classList.toggle('active', p.id === id));
-            if (push) history.replaceState(null, '', '#' + id);
-        }
-        tabs.forEach(t => t.onclick = () => show(t.dataset.tab, 1));
-        $$('[data-go]').forEach(a => a.onclick = e => { e.preventDefault(); show(a.dataset.go, 1); $('main').scrollIntoView(); });
-        addEventListener('hashchange', () => show(location.hash.slice(1)));
-        addEventListener('keydown', e => {
-            if (e.key === 'Escape') { drawer(false); $('#modal').classList.remove('on'); }
-        });
-
-        /* ===== نظام الزائر ===== */
-        const ua = navigator.userAgent;
-        const os = /Android|iPhone|iPad/.test(ua) ? 'none' : /Mac/.test(ua) ? 'mac' : /Linux|X11/.test(ua) ? 'linux' : 'win';
-        $$('.card[data-os]').forEach(c => { if (c.dataset.os !== 'none') c.classList.toggle('featured', c.dataset.os === os); });
-        const hd = $('#heroDl');
-        if (os !== 'win') {
-            hd.removeAttribute('download'); hd.href = '#download';
-            hd.textContent = os === 'none' ? '💻 افتح الموقع من كمبيوتر ويندوز' : '⏳ نظامك قريباً';
-            hd.onclick = e => { e.preventDefault(); show('download', 1); };
-        }
-        $$('.dl').forEach(a => a.addEventListener('click', () => toast('بدأ التحميل. سكّر Discord قبل ما تشغّله.')));
-
-        /* ===== البلقنات ===== */
-        const tagsAll = [...new Set(PLUGINS.flatMap(p => p.t))];
-        $('#plugCount').textContent = PLUGINS.length;
-        let pTag = 'all';
-        const chipsEl = $('#plugChips');
-        ['all', ...tagsAll].forEach(t => { const b = document.createElement('button'); b.className = 'chip' + (t === 'all' ? ' on' : ''); b.dataset.t = t; b.textContent = t === 'all' ? 'الكل' : t; chipsEl.append(b); });
-        chipsEl.onclick = e => { const b = e.target.closest('.chip'); if (!b) return; pTag = b.dataset.t; $$('#plugChips .chip').forEach(c => c.classList.toggle('on', c === b)); drawPlug(); };
-        function drawPlug() {
-            const q = $('#plugSearch').value.trim().toLowerCase();
-            const list = PLUGINS.filter(p => (pTag === 'all' || p.t.includes(pTag)) && (p.n + p.d + p.t.join(' ')).toLowerCase().includes(q));
-            $('#plugGrid').innerHTML = list.map(p => `<div class="card glass plug"><div class="ico">🔌</div><h3>${p.n}</h3><p>${p.d}</p>${p.t.map(t => `<span class="tag">${t}</span>`).join('')}</div>`).join('');
-            $('#plugEmpty').style.display = list.length ? 'none' : 'block';
-        }
-        $('#plugSearch').oninput = drawPlug; drawPlug();
-
-        /* ===== حل المشاكل ===== */
-        let fCat = 'all';
-        function drawFaq() {
-            const q = $('#faqSearch').value.trim().toLowerCase();
-            const list = FAQ.filter(f => (fCat === 'all' || f.c === fCat) && (f.q + f.a).toLowerCase().includes(q));
-            $('#faqList').innerHTML = list.map(f => `<details class="faq glass"><summary>${f.q}</summary><p>${f.a}</p></details>`).join('');
-            $('#faqEmpty').style.display = list.length ? 'none' : 'block';
-        }
-        $('#faqChips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; fCat = b.dataset.c; $$('#faqChips .chip').forEach(c => c.classList.toggle('on', c === b)); drawFaq(); };
-        $('#faqSearch').oninput = drawFaq; drawFaq();
-
-        /* ===== عرض كود الملفات ===== */
-        async function viewFile(name, title) {
-            $('#mTitle').textContent = title; $('#mCode').textContent = 'جارِ التحميل…'; $('#modal').classList.add('on');
-            try { const r = await fetch(name, { cache: 'no-store' }); if (!r.ok) throw 0; $('#mCode').textContent = await r.text(); }
-            catch (_) { $('#mCode').textContent = 'ما قدرنا نفتح الملف. حمّله وافتحه بالمفكرة.'; }
-        }
-        $('#viewCode').onclick = () => viewFile('vortcord-installer.bat', 'كود المثبّت');
-        $('#viewUn').onclick = () => viewFile('uninstall.bat', 'كود المُزيل');
-        $('#mClose').onclick = () => $('#modal').classList.remove('on');
-        $('#modal').onclick = e => { if (e.target.id === 'modal') e.target.classList.remove('on'); };
-        $('#mCopy').onclick = async () => { try { await navigator.clipboard.writeText($('#mCode').textContent); toast('انسخ الكود ✓'); } catch (_) { toast('تعذّر النسخ'); } };
-
-        /* ===== الخلفية ===== */
-        (function loadBg(l) { if (!l.length) return; const i = new Image(); i.onload = () => { $('#bg').style.backgroundImage = `url("${l[0]}")`; }; i.onerror = () => loadBg(l.slice(1)); i.src = l[0]; })(['bg.gif']);
-
-        /* ===== آخر تحديث من GitHub ===== */
-        fetch('dist/version.json?t=' + Date.now())
-            .then(r => r.ok ? r.json() : Promise.reject(0))
-            .then(meta => {
-                if (!meta || !meta.hash) throw 0;
-                const elV = $('#latestVer'), elD = $('#latestDate');
-                if (elV) elV.textContent = '#' + String(meta.hash).slice(0, 7);
-                if (elD && meta.updatedAt) {
-                    const d = new Date(meta.updatedAt);
-                    elD.textContent = 'تحديث ' + d.toLocaleDateString('ar-SA', { month: 'short', day: 'numeric' });
-                }
-            }).catch(() => { const elV = $('#latestVer'); if (elV) elV.textContent = 'أحدث نسخة'; });
-
-        /* ===== عداد الزوار ===== */
-        const countEl = $('#visit-count'), API = 'https://api.counterapi.dev/v1/Vord-v5ot-cord/visits/', fmt = n => Number(n).toLocaleString('en-US');
-        function paint(n) { const t0 = performance.now(); (function step(t) { const p = Math.min((t - t0) / 900, 1); countEl.textContent = fmt(Math.round(n * p)); if (p < 1) requestAnimationFrame(step); })(t0); }
-        const counted = store('Vord_counted') === '1';
-        fetch(API + (counted ? '' : 'up')).then(r => r.json()).then(d => {
-            const n = d.count ?? d.up_count ?? (d.data && d.data.up_count); if (n === undefined) throw 0;
-            paint(n); store('Vord_counted', '1'); store('Vord_last', String(n));
-        }).catch(() => { const l = store('Vord_last'); countEl.textContent = l ? fmt(l) : '—'; });
-
-        /* ===== الإعدادات الجديدة ===== */
-        $('#tTr').onchange = e => { S.tr = +e.target.checked; apply(); };
-        $('#tTl').onchange = e => { S.tl = +e.target.checked; apply(); };
-
-        /* ===== احتفال (كونفيتي) ===== */
-        function boom(x, y) {
-            if (!S.mo) return; x = x || innerWidth / 2; y = y || innerHeight / 2;
-            const cs = [COLORS[S.i][0], COLORS[S.i][1], '#00e5ff', '#fff', '#ffd27a'];
-            for (let i = 0; i < 34; i++) {
-                const c = document.createElement('i'), a = Math.random() * 6.28, d = 80 + Math.random() * 160;
-                c.className = 'conf';
-                c.style.cssText = `left:${x}px;top:${y}px;background:${cs[i % 5]};--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d + 90}px;--r:${Math.random() * 720 - 360}deg`;
-                document.body.append(c); setTimeout(() => c.remove(), 1000);
-            }
-        }
-        $$('.dl,#heroDl').forEach(a => a.addEventListener('click', e => boom(e.clientX, e.clientY)));
-
-        /* ===== شاشة الدخول ===== */
-        const gate = $('#gate'), root = document.documentElement;
-        let seen = null; try { seen = sessionStorage.getItem('Vord_in'); } catch (_) { }
-        let ready = false, entering = false, gRun = false, mx = 0, my = 0, suckT = 0;
-
-        /* صوت بسيط بدون ملفات */
-        let AC = null;
-        function snd(f1, f2, d, v = .05) {
-            if (!S.sn) return;
-            try {
-                AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-                const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
-                o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + d);
-                g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
-                o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d);
-            } catch (_) { }
-        }
-
-        gate.addEventListener('mousemove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
-
-        function enter() {
-            if (!ready || entering || root.classList.contains('in')) return;
-            entering = true; suckT = performance.now();
-            gate.classList.add('suck'); snd(220, 520, .5, .03);
-            setTimeout(() => {
-                gate.classList.add('go'); root.classList.add('in');
-                try { sessionStorage.setItem('Vord_in', '1'); } catch (_) { }
-                setTimeout(() => { gRun = false; gate.remove(); }, 900);
-            }, S.mo ? 500 : 0);
-        }
-        if (seen) { gate.remove(); root.classList.add('in'); } else { ready = true; gate.addEventListener('click', enter); }
-
-        /* ===== كتابة متحركة ===== */
-        const PH = ['النسخة الحصرية من ديسكورد', 'بلقنات خاصة وتحكم كامل', 'تثبيت بضغطة وحدة'];
-        let pi = 0, ci = 0, del = false;
-        (function ty() {
-            const w = PH[pi], el = $('#typed');
-            if (!S.mo) { el.textContent = w; ci = w.length; del = false; return setTimeout(ty, 1000); }
-            el.textContent = w.slice(0, ci);
-            if (!del && ci === w.length) { del = true; return setTimeout(ty, 1600); }
-            if (del && ci === 0) { del = false; pi = (pi + 1) % PH.length; }
-            ci += del ? -1 : 1; setTimeout(ty, del ? 35 : 70);
-        })();
-
-        /* ===== شرارات الماوس + ميلان الكروت ===== */
-        let lastT = 0;
-        addEventListener('mousemove', e => {
-            if (S.tr && S.mo && e.timeStamp - lastT > 35) {
-                lastT = e.timeStamp;
-                const s = document.createElement('i'); s.className = 'spark';
-                s.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;--dx:${(Math.random() - .5) * 50}px;--dy:${Math.random() * 40 + 10}px`;
-                document.body.append(s); setTimeout(() => s.remove(), 700);
-            }
-            const c = e.target.closest && e.target.closest('.card');
-            $$('.card.tilt').forEach(x => { if (x !== c) { x.classList.remove('tilt'); x.style.transform = ''; } });
-            if (!c) return;
-            const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
-            c.style.setProperty('--mx', (px + .5) * 100 + '%'); c.style.setProperty('--my', (py + .5) * 100 + '%');
-            if (!S.tl || !S.mo) return;
-            c.classList.add('tilt');
-            c.style.transform = `perspective(800px) rotateX(${-py * 10}deg) rotateY(${px * 10}deg) translateY(-6px)`;
-        });
-
-        /* ===== شريط التقدم + الدوك اليمين ===== */
-        addEventListener('scroll', () => {
-            const h = document.documentElement.scrollHeight - innerHeight, p = h > 0 ? scrollY / h : 0;
-            $('#prog').style.width = p * 100 + '%'; $('#ringC').style.strokeDashoffset = 125.66 * (1 - p);
-        }, { passive: true });
-        $('#dUp').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
-        $('#dDl').onclick = () => hd.click();
-        $('#dSet').onclick = () => drawer(true);
-        $('#dSh').onclick = async () => {
-            const u = location.origin + location.pathname;
-            try { if (navigator.share) { await navigator.share({ title: document.title, url: u }); return; } } catch (_) { return; }
-            try { await navigator.clipboard.writeText(u); toast('انسخ رابط الموقع ✓'); } catch (_) { toast(u); }
-        };
-
-        /* ===== اختصارات الكيبورد: 1-4 للتابات ===== */
-        addEventListener('keydown', e => {
-            if (/^[1-5]$/.test(e.key) && !/INPUT|TEXTAREA/.test(document.activeElement.tagName) && root.classList.contains('in')) show(tabs[e.key - 1].dataset.tab, 1);
-        });
-
-        /* ===== إضافات: أصوات، بارالاكس الخلفية، فحص الجهاز ===== */
-        $('#tSn').onchange = e => { S.sn = +e.target.checked; apply(); snd(500, 900, .12, .05); };
-        tabs.forEach(t => t.addEventListener('click', () => snd(600, 900, .08, .03)));
-        $$('.dl,#heroDl').forEach(a => a.addEventListener('click', () => snd(400, 1000, .2, .05)));
-        addEventListener('mousemove', e => {
-            if (!S.mo) return;
-            root.style.setProperty('--px', e.clientX / innerWidth - .5); root.style.setProperty('--py', e.clientY / innerHeight - .5);
-        });
-        const OSN = { win: 'Windows', mac: 'macOS', linux: 'Linux', none: 'جوال' };
-        const br = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'متصفح';
-        $('#sys').innerHTML = `<span>💻 نظامك: <b>${OSN[os]}</b></span><span>🌐 المتصفح: <b>${br}</b></span><span>🖥️ الشاشة: <b>${screen.width}×${screen.height}</b></span><span class="${os === 'win' ? 'ok' : 'no'}">${os === 'win' ? '✅ جهازك متوافق مع المثبّت' : '⚠️ المثبّت لويندوز فقط حالياً'}</span>`;
-
-        /* ===== أفكار بلاقنات ===== */
-        const IDEAS_REPO = '2gb1/vortcord'; // مستودع GitHub: لازم يكون عام وفيه Issues مفعّلة
-        const CA = 'https://api.counterapi.dev/v1/Vord-v5ot-cord/';
-        const IDEAS = [ // أفكار تضيفها أنت بنفسك، عدّلها على كيفك
-            { id: 'fake-device', t: 'تغيير الجهاز اللي يشوفونك عليه', d: 'يظهرك للناس كأنك على جوال أو VR أو بلايستيشن وإنت على الكمبيوتر.', s: 'قيد التخطيط' },
-            { id: 'translate', t: 'ترجمة الرسائل بضغطة', d: 'زر صغير تحت أي رسالة يترجمها لك.', s: 'مفتوحة للتصويت' },
-            { id: 'quick-notes', t: 'ملاحظات سريعة', d: 'دفتر ملاحظات عائم داخل ديسكورد.', s: 'مفتوحة للتصويت' }
-        ];
-        const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-        let voted = {}; try { voted = JSON.parse(store('Vord_votes') || '{}'); } catch (_) { }
-        const votes = {};
-        const ALL = IDEAS.slice();
-        let ghState = 'idle', inited = false;
-
-        function drawIdeas() {
-            const sorted = [...ALL].sort((a, b) => (votes[b.id] || 0) - (votes[a.id] || 0));
-            $('#ideaCount').textContent = ALL.length;
-            let h = sorted.map(i => `<div class="idea glass"><button class="vote${voted[i.id] ? ' on' : ''}" data-id="${esc(i.id)}" aria-label="تصويت"><span>👍</span><b>${votes[i.id] ?? 0}</b></button><div><h4>${esc(i.t)}</h4><p>${esc(i.d)}</p><span class="st">${esc(i.s)}</span>${i.cat ? `<span class="st">${esc(i.cat)}</span>` : ''}${i.who ? `<span class="st">👤 ${esc(i.who)}</span>` : ''}${i.u && i.u.startsWith('https://github.com/') ? `<a class="st" href="${esc(i.u)}" target="_blank" rel="noopener">فتح على GitHub</a>` : ''}</div></div>`).join('');
-            if (ghState === 'loading') h += '<p class="note">جارِ تحميل أفكار الزوار…</p>';
-            if (ghState === 'fail') h += '<p class="note">تعذّر تحميل أفكار الزوار حالياً، جرّب بعد شوي.</p>';
-            if (ghState === 'ok' && ALL.length === IDEAS.length) h += '<p class="note">ما وصلتنا أفكار من الزوار بعد، كن أول واحد 💡</p>';
-            $('#ideaList').innerHTML = h;
-        }
-
-        async function initIdeas() {
-            if (inited) return; inited = true; ghState = 'loading'; drawIdeas();
-            try {
-                let list = null;
-                try { const c = JSON.parse(sessionStorage.getItem('Vord_gh') || 'null'); if (c && Date.now() - c.t < 300000) list = c.d; } catch (_) { }
-                if (!list) {
-                    const r = await fetch(`https://api.github.com/repos/${IDEAS_REPO}/issues?state=open&per_page=100`);
-                    if (!r.ok) throw 0;
-                    list = (await r.json()).filter(i => !i.pull_request && /^💡/.test(i.title)).map(i => {
-                        const b = i.body || '', g = k => (b.match(new RegExp('^' + k + ':\\s*(.+)$', 'm')) || [])[1];
-                        return { id: 'gh' + i.number, t: i.title.replace(/^💡\s*/, ''), d: (b.split(/الوصف:\s*/)[1] || b).trim().slice(0, 300), s: (i.labels[0] && i.labels[0].name) || 'جديدة', cat: g('النوع'), who: g('من'), u: i.html_url };
-                    });
-                    try { sessionStorage.setItem('Vord_gh', JSON.stringify({ t: Date.now(), d: list })); } catch (_) { }
-                }
-                ALL.push(...list); ghState = 'ok';
-            } catch (_) { ghState = 'fail'; }
-            drawIdeas();
-            for (let k = 0; k < ALL.length; k += 10)
-                await Promise.all(ALL.slice(k, k + 10).map(async i => { try { const j = await (await fetch(CA + 'idea-' + i.id + '/')).json(); if (j.count !== undefined) votes[i.id] = j.count; } catch (_) { } }));
-            drawIdeas();
-        }
-
-        $('#ideaList').onclick = async e => {
-            const b = e.target.closest('.vote'); if (!b) return; const id = b.dataset.id;
-            if (voted[id]) return toast('صوّتّ على هالفكرة من قبل');
-            voted[id] = 1; store('Vord_votes', JSON.stringify(voted)); votes[id] = (votes[id] || 0) + 1; drawIdeas(); snd(500, 900, .1, .04);
-            try { const j = await (await fetch(CA + 'idea-' + id + '/up')).json(); if (j.count !== undefined) { votes[id] = j.count; drawIdeas(); } } catch (_) { }
-        };
-        drawIdeas();
-        const iDesc = $('#iDesc');
-        iDesc.oninput = () => $('#iCnt').textContent = iDesc.value.length + '/500';
-        const ideaText = () => `الفكرة: ${$('#iName').value.trim()}\nالنوع: ${$('#iCat').value}\nمن: ${$('#iWho').value.trim() || 'مجهول'}\n\nالوصف:\n${iDesc.value.trim()}`;
-        function ideaOk() {
-            const m = $('#iMsg');
-            if ($('#iName').value.trim().length < 3) { m.textContent = 'اكتب اسم للفكرة (3 أحرف على الأقل).'; return false; }
-            if (iDesc.value.trim().length < 20) { m.textContent = 'الوصف قصير، اشرح الفكرة أكثر (20 حرف على الأقل).'; return false; }
-            m.textContent = ''; return true;
-        }
-        $('#ideaForm').onsubmit = e => {
-            e.preventDefault(); if (!ideaOk()) return;
-            if (Date.now() - (+store('Vord_idea_t') || 0) < 60000) return toast('انتظر دقيقة قبل إرسال فكرة ثانية');
-            store('Vord_idea_t', String(Date.now()));
-            window.open(`https://github.com/${IDEAS_REPO}/issues/new?title=${encodeURIComponent('💡 ' + $('#iName').value.trim())}&body=${encodeURIComponent(ideaText())}`, '_blank', 'noopener');
-            $('#iMsg').textContent = 'انفتحت صفحة GitHub، اضغط «Submit new issue» عشان تنرسل الفكرة. ما عندك حساب؟ اضغط «نسخ الفكرة» وأرسلها لنا.';
-        };
-        $('#iCopy').onclick = async () => { if (!ideaOk()) return; try { await navigator.clipboard.writeText(ideaText()); toast('انسخت الفكرة ✓'); } catch (_) { toast('تعذّر النسخ'); } };
-
-        apply(); show(location.hash.slice(1));
-    </script>
-
-    <!-- vortcord ai Assistant Widget -->
-    <style>
+        /* vortcord ai Assistant Widget */
         @keyframes vaiPulse {
             0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
             60% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
@@ -2193,24 +630,20 @@
             padding: 9px 18px 9px 11px;
             border-radius: 999px;
             border: 1px solid rgba(168, 85, 247, 0.55);
-            background: linear-gradient(135deg, rgba(14, 14, 26, 0.94) 0%, rgba(28, 16, 46, 0.96) 100%);
+            background: linear-gradient(135deg, rgba(14, 14, 26, 0.95) 0%, rgba(28, 16, 46, 0.96) 100%);
             backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
             color: #fff;
             font-weight: 800;
             font-size: 14px;
-            letter-spacing: 0.3px;
             cursor: pointer;
-            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.62), 0 0 24px rgba(139, 92, 246, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.62), 0 0 24px rgba(139, 92, 246, 0.32);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
             direction: ltr;
         }
         #vai-fab:hover {
             transform: translateY(-3px) scale(1.03);
-            border-color: rgba(192, 132, 252, 0.85);
-            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 32px rgba(168, 85, 247, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 32px rgba(168, 85, 247, 0.52);
         }
-        #vai-fab:active { transform: scale(0.97); }
         #vai-fab .vai-fab-txt {
             background: linear-gradient(90deg, #ffffff 0%, #e9d5ff 60%, #fca5a5 100%);
             -webkit-background-clip: text;
@@ -2238,15 +671,13 @@
                         radial-gradient(circle at 15% 100%, rgba(88, 101, 242, 0.14), transparent 50%),
                         rgba(10, 10, 19, 0.97);
             border: 1px solid rgba(168, 85, 247, 0.36);
-            box-shadow: 0 28px 72px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            box-shadow: 0 28px 72px rgba(0, 0, 0, 0.82);
             backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            direction: rtl;
         }
         #vai-box.open { display: flex; animation: vaiPop 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
         .vai-hdr {
             padding: 14px 16px;
-            background: linear-gradient(135deg, rgba(88, 101, 242, 0.18), rgba(168, 85, 247, 0.15) 60%, rgba(239, 68, 68, 0.08));
+            background: linear-gradient(135deg, rgba(88, 101, 242, 0.18), rgba(168, 85, 247, 0.15));
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             display: flex;
             align-items: center;
@@ -2262,15 +693,12 @@
             border: 1px solid rgba(168, 85, 247, 0.45);
             display: grid;
             place-items: center;
-            box-shadow: 0 4px 14px rgba(168, 85, 247, 0.25);
-            flex-shrink: 0;
         }
         .vai-brand b {
             font-size: 15.5px;
             font-weight: 800;
             display: block;
             direction: ltr;
-            text-align: right;
             background: linear-gradient(90deg, #fff 0%, #ddd6fe 65%, #fca5a5 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -2284,14 +712,8 @@
             font-weight: 600;
             margin-top: 2px;
         }
-        .vai-status i {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #22c55e;
-            display: inline-block;
-        }
-        .vai-hdr-btns { display: flex; align-items: center; gap: 6px; }
+        .vai-status i { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; display: inline-block; }
+        .vai-hdr-btns { display: flex; gap: 6px; }
         .vai-icon-btn {
             width: 32px;
             height: 32px;
@@ -2303,7 +725,6 @@
             font-size: 13px;
             display: grid;
             place-items: center;
-            transition: background 0.14s ease, color 0.14s ease;
         }
         .vai-icon-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
         .vai-msgs {
@@ -2314,13 +735,7 @@
             flex-direction: column;
             gap: 12px;
         }
-        .vai-msgs::-webkit-scrollbar { width: 5px; }
-        .vai-msgs::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, 0.3); border-radius: 999px; }
-        .vai-row {
-            display: flex;
-            align-items: flex-end;
-            gap: 8px;
-        }
+        .vai-row { display: flex; align-items: flex-end; gap: 8px; }
         .vai-row.usr { justify-content: flex-end; }
         .vai-bot-av {
             width: 24px;
@@ -2344,28 +759,13 @@
             background: rgba(255, 255, 255, 0.055);
             border: 1px solid rgba(255, 255, 255, 0.09);
             color: #f4f4f5;
-            border-bottom-right-radius: 5px;
         }
         .vai-msg.usr {
             background: linear-gradient(135deg, #5865f2 0%, #8b5cf6 100%);
             color: #fff;
-            border-bottom-left-radius: 5px;
-            box-shadow: 0 6px 18px rgba(88, 101, 242, 0.28);
         }
-        .vai-msg a {
-            color: #93c5fd;
-            text-decoration: none;
-            border-bottom: 1px dashed rgba(147, 197, 253, 0.55);
-            font-weight: 600;
-        }
-        .vai-msg a:hover { color: #bfdbfe; border-bottom-color: #bfdbfe; }
-        .vai-msg .vai-h {
-            font-size: 13.5px;
-            font-weight: 800;
-            color: #ddd6fe;
-            margin: 8px 0 4px;
-            display: block;
-        }
+        .vai-msg a { color: #93c5fd; border-bottom: 1px dashed rgba(147, 197, 253, 0.55); font-weight: 600; }
+        .vai-msg .vai-h { font-size: 13.5px; font-weight: 800; color: #ddd6fe; margin: 8px 0 4px; display: block; }
         .vai-msg code {
             background: rgba(0, 0, 0, 0.38);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -2377,19 +777,8 @@
             direction: ltr;
             display: inline-block;
         }
-        .vai-typing {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 4px 2px;
-        }
-        .vai-typing span {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #c084fc;
-            animation: vaiBounce 1.1s infinite ease-in-out;
-        }
+        .vai-typing { display: inline-flex; align-items: center; gap: 5px; padding: 4px 2px; }
+        .vai-typing span { width: 7px; height: 7px; border-radius: 50%; background: #c084fc; animation: vaiBounce 1.1s infinite ease-in-out; }
         .vai-typing span:nth-child(2) { animation-delay: 0.15s; }
         .vai-typing span:nth-child(3) { animation-delay: 0.3s; }
         .vai-chips {
@@ -2407,6 +796,7 @@
             border: 1px solid rgba(168, 85, 247, 0.28);
             background: rgba(168, 85, 247, 0.09);
             color: #e9d5ff;
+            font-family: inherit;
             font-size: 11.5px;
             font-weight: 600;
             text-align: center;
@@ -2414,17 +804,15 @@
             overflow: hidden;
             text-overflow: ellipsis;
             cursor: pointer;
-            transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
         }
-        .vai-chip:hover { background: rgba(168, 85, 247, 0.24); border-color: rgba(192, 132, 252, 0.65); color: #fff; }
-        .vai-chip:active { transform: scale(0.97); }
+        .vai-chip:hover { background: rgba(168, 85, 247, 0.24); color: #fff; }
         .vai-form {
             display: flex;
             align-items: center;
             gap: 8px;
             padding: 10px 12px 12px;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
-            background: rgba(7, 7, 14, 0.8);
+            background: rgba(7, 7, 14, 0.85);
         }
         .vai-form input {
             flex: 1;
@@ -2433,14 +821,11 @@
             border: 1px solid rgba(255, 255, 255, 0.12);
             background: rgba(255, 255, 255, 0.05);
             color: #fff;
+            font-family: inherit;
             font-size: 13px;
             outline: none;
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
-        .vai-form input:focus {
-            border-color: rgba(168, 85, 247, 0.75);
-            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.16);
-        }
+        .vai-form input:focus { border-color: rgba(168, 85, 247, 0.75); }
         .vai-form button {
             width: 40px;
             height: 40px;
@@ -2448,30 +833,304 @@
             border: none;
             background: linear-gradient(135deg, #5865f2, #a855f7);
             color: #fff;
-            font-weight: 800;
             font-size: 16px;
             cursor: pointer;
             display: grid;
             place-items: center;
             flex-shrink: 0;
-            box-shadow: 0 6px 16px rgba(139, 92, 246, 0.35);
-            transition: transform 0.12s ease, opacity 0.14s ease;
         }
-        .vai-form button:hover:not(:disabled) { transform: scale(1.05); }
-        .vai-form button:disabled { opacity: 0.45; cursor: not-allowed; }
     </style>
+</head>
+<body>
+    <!-- Sticky Navbar with Dedicated Rooms + EN/AR Language Switcher -->
+    <div class="nav-wrap">
+        <nav class="nav" aria-label="Main navigation">
+            <div class="brand" id="brandHome">
+                <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="vg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#5865f2"/>
+                            <stop offset="50%" stop-color="#a855f7"/>
+                            <stop offset="100%" stop-color="#ef4444"/>
+                        </linearGradient>
+                    </defs>
+                    <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#090910" stroke="url(#vg)" stroke-width="4"/>
+                    <ellipse cx="32" cy="34" rx="20" ry="8" fill="none" stroke="url(#vg)" stroke-width="3" transform="rotate(-18 32 34)"/>
+                    <path d="M19 18 L32 47 L45 18 L38.5 18 L32 33.5 L25.5 18 Z" fill="#fff"/>
+                    <circle cx="49" cy="24" r="3" fill="#ef4444"/>
+                </svg>
+                <span>vortcord</span>
+            </div>
 
+            <div class="nav-tabs" role="tablist">
+                <button class="nav-tab active" data-room="desktop" data-i18n="nav.desktop">⚡ Desktop</button>
+                <button class="nav-tab" data-room="mobile" data-i18n="nav.mobile">📱 Mobile</button>
+                <button class="nav-tab" data-room="web" data-i18n="nav.web">🌐 Web</button>
+                <button class="nav-tab" data-room="plugins" data-i18n="nav.plugins">🧩 Plugins</button>
+                <button class="nav-tab" data-room="studio" data-i18n="nav.studio">✨ Studio</button>
+                <button class="nav-tab" data-room="help" data-i18n="nav.help">🛠️ Help</button>
+            </div>
+
+            <div class="nav-right">
+                <button id="langToggle" class="lang-btn" type="button" title="Switch Language">🌐 العربية</button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero-badge"><i></i><span data-i18n="hero.badge">All-in-One Suite • Windows, Android & Web</span></div>
+        <h1>vortcord</h1>
+        <p data-i18n="hero.sub">Ultra-fast, lightweight Discord experience with 10 Studio themes, built-in Privacy Blur, Gaming Mode, and exclusive plugins — across Desktop, Android, and Browser.</p>
+        <div class="hero-cta">
+            <a class="btn primary dl" href="https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Setup.exe" data-i18n="hero.ctaWin">⚡ Download for Windows</a>
+            <button class="btn" type="button" data-go="mobile" data-i18n="hero.ctaMob">📱 Android APK</button>
+            <button class="btn" type="button" data-go="web" data-i18n="hero.ctaWeb">🌐 Browser Extension</button>
+            <button class="btn" type="button" data-go="plugins" data-i18n="hero.ctaPlug">🧩 Explore Plugins</button>
+        </div>
+        <div class="stats-bar">
+            <div class="stat-card"><b id="statPlugins">21+</b><span data-i18n="stat.plugins">Custom Plugins</span></div>
+            <div class="stat-card"><b>4</b><span data-i18n="stat.platforms">Platforms Ready</span></div>
+            <div class="stat-card"><b id="statVer">v1.0</b><span id="statDate" data-i18n="stat.updated">Latest Release</span></div>
+            <div class="stat-card"><b>10</b><span data-i18n="stat.themes">Studio Themes</span></div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ROOM 1: DESKTOP -->
+        <section id="room-desktop" class="room active">
+            <div class="room-hdr">
+                <div>
+                    <h2 data-i18n="desk.title">⚡ Windows Desktop</h2>
+                    <p data-i18n="desk.sub">Choose the standalone vortcord app (recommended) or inject into Official Discord.</p>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card featured">
+                    <span class="pill-tag" data-i18n="desk.appTag">Recommended • Fastest & Lightest</span>
+                    <div class="card-ico">⚡</div>
+                    <h3 data-i18n="desk.appTitle">vortcord Standalone App</h3>
+                    <p data-i18n="desk.appDesc">Complete standalone Windows client — no official Discord required. Ultra-low RAM, instant Alt-Tab, top Quick Command Bar, and native Screen Share.</p>
+                    <ul class="feat-list">
+                        <li data-i18n="desk.f1">Quick Top Bar (Studio, Plugins, Gaming Mode, Blur, RAM Trimmer)</li>
+                        <li data-i18n="desk.f2">Built-in arRPC Game Activity & Telemetry Blocker</li>
+                        <li data-i18n="desk.f3">Zero Alt-Tab freeze & smooth native Screen Share with Audio</li>
+                    </ul>
+                    <div class="btn-row">
+                        <a class="btn primary dl" href="https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Setup.exe" data-i18n="desk.btnSetup">⚡ Download Setup (.exe)</a>
+                        <a class="btn dl" href="https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Portable.exe" data-i18n="desk.btnPort">📦 Portable (.exe)</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <span class="pill-tag" data-i18n="desk.modTag">Official Discord Add-on</span>
+                    <div class="card-ico">🪟</div>
+                    <h3 data-i18n="desk.modTitle">Official Discord Mod Installer</h3>
+                    <p data-i18n="desk.modDesc">Prefer keeping Official Discord? Run our 1-click installer to add all vortcord plugins, Studio themes, and auto-updater directly inside Discord.</p>
+                    <ul class="feat-list">
+                        <li data-i18n="desk.m1">Works on Discord Stable, PTB & Canary (Windows 10/11)</li>
+                        <li data-i18n="desk.m2">100% reversible anytime with uninstall.bat</li>
+                        <li data-i18n="desk.m3">Inspect full installer source code before running</li>
+                    </ul>
+                    <div class="btn-row">
+                        <a class="btn primary dl" href="vortcord-installer.bat" download="vortcord-installer.bat" data-i18n="desk.btnBat">📥 Download Installer (.bat)</a>
+                        <a class="btn dl" href="uninstall.bat" download="uninstall.bat" data-i18n="desk.btnUn">🗑️ Uninstaller</a>
+                    </div>
+                    <div class="btn-row" style="padding-top:0">
+                        <button class="btn" type="button" id="viewInstallerBtn" data-i18n="desk.btnCode">🔍 View Installer Code</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="steps-box">
+                <h4 data-i18n="desk.stepsTitle">Quick Install Guide</h4>
+                <div class="steps-grid">
+                    <div class="step"><b data-i18n="desk.s1t">1. Download</b><span data-i18n="desk.s1d">Grab Setup.exe (or Portable.exe for zero installation).</span></div>
+                    <div class="step"><b data-i18n="desk.s2t">2. SmartScreen</b><span data-i18n="desk.s2d">If Windows warns you, click "More info" → "Run anyway".</span></div>
+                    <div class="step"><b data-i18n="desk.s3t">3. Sign In</b><span data-i18n="desk.s3d">Log into Discord normally — all plugins & themes are ready.</span></div>
+                    <div class="step"><b data-i18n="desk.s4t">4. Stay Updated</b><span data-i18n="desk.s4d">Use the top "Updates" button anytime for instant updates.</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROOM 2: MOBILE -->
+        <section id="room-mobile" class="room">
+            <div class="room-hdr">
+                <div>
+                    <h2 data-i18n="mob.title">📱 Mobile Edition (Android & iOS)</h2>
+                    <p data-i18n="mob.sub">Carry vortcord, all your plugins, Voice Channels, and Studio themes on your phone.</p>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card featured">
+                    <span class="pill-tag" data-i18n="mob.andTag">Android 7.0+ • Only 3.5 MB</span>
+                    <div class="card-ico">📱</div>
+                    <h3 data-i18n="mob.andTitle">vortcord Android App (.apk)</h3>
+                    <p data-i18n="mob.andDesc">Native Kotlin Android app with full WebRTC Voice Channels, draggable vortcord quick pill, Full-Width Chat mode, and automatic OTA plugin updates.</p>
+                    <ul class="feat-list">
+                        <li data-i18n="mob.f1">Full Voice Channels & background audio service</li>
+                        <li data-i18n="mob.f2">Draggable vortcord pill with Studio, Plugins, Gaming & Blur</li>
+                        <li data-i18n="mob.f3">OTA Auto-Updates — new plugins arrive without reinstalling APK</li>
+                    </ul>
+                    <div class="btn-row">
+                        <a class="btn primary dl" href="https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Android.apk" data-i18n="mob.btnApk">📱 Download Android APK</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <span class="pill-tag" data-i18n="mob.iosTag">iPhone / iPad (Safari)</span>
+                    <div class="card-ico">🍎</div>
+                    <h3 data-i18n="mob.iosTitle">iPhone via Safari Userscripts</h3>
+                    <p data-i18n="mob.iosDesc">Run vortcord on iOS directly inside Safari without jailbreak or sideloading.</p>
+                    <ul class="feat-list">
+                        <li data-i18n="mob.i1">Install the free "Userscripts" extension from the App Store</li>
+                        <li data-i18n="mob.i2">Add vortcord.user.js and enable it for discord.com</li>
+                        <li data-i18n="mob.i3">Open discord.com/app in Safari and enjoy all plugins</li>
+                    </ul>
+                    <div class="btn-row">
+                        <a class="btn primary dl" href="vortcord.user.js" data-i18n="mob.btnIos">⚡ Get vortcord.user.js</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROOM 3: WEB -->
+        <section id="room-web" class="room">
+            <div class="room-hdr">
+                <div>
+                    <h2 data-i18n="web.title">🌐 Web & Browser Edition</h2>
+                    <p data-i18n="web.sub">Run vortcord directly inside Chrome, Brave, Edge, Opera, or Firefox on Windows, Mac & Linux.</p>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card featured">
+                    <span class="pill-tag" data-i18n="web.extTag">Manifest V3 • Full CSP Support</span>
+                    <div class="card-ico">🧩</div>
+                    <h3 data-i18n="web.extTitle">Chrome / Brave / Edge Extension</h3>
+                    <p data-i18n="web.extDesc">Full-featured browser extension with automatic CSP bypass for custom themes, wallpapers, VIP sync, and all vortcord plugins.</p>
+                    <div class="btn-row">
+                        <a class="btn primary dl" href="vortcord-Extension.zip" download="vortcord-Extension.zip" data-i18n="web.btnExt">🧩 Download Extension (.zip)</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <span class="pill-tag" data-i18n="web.tmTag">1-Click • Auto-Updating</span>
+                    <div class="card-ico">⚡</div>
+                    <h3 data-i18n="web.tmTitle">Tampermonkey Userscript</h3>
+                    <p data-i18n="web.tmDesc">Already use Tampermonkey or Violentmonkey? Click once to install vortcord Web — it updates itself automatically whenever we ship new features.</p>
+                    <div class="btn-row">
+                        <a class="btn primary dl" href="vortcord.user.js" data-i18n="web.btnTm">⚡ Install Userscript</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="steps-box">
+                <h4 data-i18n="web.stepsTitle">How to Load the Browser Extension (20 Seconds)</h4>
+                <div class="steps-grid">
+                    <div class="step"><b data-i18n="web.s1t">1. Extract ZIP</b><span data-i18n="web.s1d">Unzip vortcord-Extension.zip into a clean folder.</span></div>
+                    <div class="step"><b data-i18n="web.s2t">2. Extensions Page</b><span data-i18n="web.s2d">Open chrome://extensions (or brave://extensions) & enable Developer mode.</span></div>
+                    <div class="step"><b data-i18n="web.s3t">3. Load Unpacked</b><span data-i18n="web.s3d">Disable old Vencord Web if present, click Load unpacked → pick the folder.</span></div>
+                    <div class="step"><b data-i18n="web.s4t">4. Open Discord</b><span data-i18n="web.s4d">Go to discord.com/app (press F5) and enjoy vortcord!</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROOM 4: PLUGINS -->
+        <section id="room-plugins" class="room">
+            <div class="room-hdr">
+                <div>
+                    <h2 data-i18n="plug.title">🧩 Built-In Exclusive Plugins</h2>
+                    <p data-i18n="plug.sub">Search and explore all custom plugins shipped inside vortcord.</p>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <input id="plugSearch" class="search-in" type="search" data-i18n-ph="plug.search" placeholder="Search plugins..." />
+                <div id="plugCats" class="chips"></div>
+            </div>
+
+            <div id="plugGrid" class="grid-3"></div>
+        </section>
+
+        <!-- ROOM 5: STUDIO & FEATURES -->
+        <section id="room-studio" class="room">
+            <div class="room-hdr">
+                <div>
+                    <h2 data-i18n="stu.title">✨ vortcord Studio & Features</h2>
+                    <p data-i18n="stu.sub">Click any preset below to preview its live accent palette right on this website!</p>
+                </div>
+            </div>
+
+            <div class="card featured" style="margin-bottom:18px">
+                <h3 data-i18n="stu.themeTitle">🎨 10 Hand-Crafted Studio Presets</h3>
+                <p data-i18n="stu.themeSub">Switch themes, accent colors, wallpapers, and corner radius live inside vortcord with zero restart.</p>
+                <div id="themeGrid" class="theme-grid"></div>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-ico">🎮</div>
+                    <h3 data-i18n="stu.gTitle">Gaming Mode</h3>
+                    <p data-i18n="stu.gDesc">One click drops RAM usage and pauses heavy animations while gaming, then restores everything seamlessly.</p>
+                </div>
+                <div class="card">
+                    <div class="card-ico">👁️</div>
+                    <h3 data-i18n="stu.bTitle">Privacy Blur</h3>
+                    <p data-i18n="stu.bDesc">Press Ctrl+Shift+B or click Blur in the top bar to hide DMs, names, and media during screen share — hover to reveal.</p>
+                </div>
+                <div class="card">
+                    <div class="card-ico">⚡</div>
+                    <h3 data-i18n="stu.cTitle">Quick Command Bar</h3>
+                    <p data-i18n="stu.cDesc">Instant top-bar access to Studio, Plugins, Updates, Gaming Mode, Blur, live RAM Trimmer, and Clock.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROOM 6: HELP & IDEAS -->
+        <section id="room-help" class="room">
+            <div class="room-hdr">
+                <div>
+                    <h2 data-i18n="help.title">🛠️ Help, FAQ & Ideas</h2>
+                    <p data-i18n="help.sub">Quick fixes for common questions, or ask vortcord ai in the bottom-right corner anytime.</p>
+                </div>
+            </div>
+
+            <div id="faqList"></div>
+
+            <div class="card" style="margin-top:20px">
+                <h3 data-i18n="help.ideaTitle">💡 Have a Plugin Idea or Feedback?</h3>
+                <p data-i18n="help.ideaDesc">Submit your idea directly on GitHub or ask vortcord ai below for instant help.</p>
+                <div class="btn-row">
+                    <a class="btn primary" href="https://github.com/2gb1/vortcord/issues/new" target="_blank" rel="noopener" data-i18n="help.btnGitHub">💡 Submit on GitHub</a>
+                    <button class="btn" type="button" id="openAiFromHelp" data-i18n="help.btnAi">🤖 Ask vortcord ai</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>&copy; 2026 vortcord • Built by 2gb1 • Unofficial Discord Customization Suite</footer>
+
+    <!-- Code Viewer Modal -->
+    <div id="codeModal">
+        <div class="code-box">
+            <div class="code-hdr">
+                <b id="codeTitle">vortcord-installer.bat</b>
+                <button class="vai-icon-btn" id="closeCode" type="button">✕</button>
+            </div>
+            <pre id="codePre" class="code-pre">Loading...</pre>
+        </div>
+    </div>
+
+    <div id="vtoast"></div>
+
+    <!-- vortcord ai Assistant Widget -->
     <button id="vai-fab" type="button" aria-label="vortcord ai">
         <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true">
-            <defs>
-                <linearGradient id="vaig" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#5865f2"/>
-                    <stop offset="50%" stop-color="#a855f7"/>
-                    <stop offset="100%" stop-color="#ef4444"/>
-                </linearGradient>
-            </defs>
-            <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#090910" stroke="url(#vaig)" stroke-width="4"/>
-            <ellipse cx="32" cy="34" rx="20" ry="8" fill="none" stroke="url(#vaig)" stroke-width="3" transform="rotate(-18 32 34)"/>
+            <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#090910" stroke="url(#vg)" stroke-width="4"/>
+            <ellipse cx="32" cy="34" rx="20" ry="8" fill="none" stroke="url(#vg)" stroke-width="3" transform="rotate(-18 32 34)"/>
             <path d="M19 18 L32 47 L45 18 L38.5 18 L32 33.5 L25.5 18 Z" fill="#fff"/>
             <circle cx="49" cy="24" r="3" fill="#ef4444"/>
         </svg>
@@ -2484,196 +1143,583 @@
             <div class="vai-brand">
                 <div class="vai-ico-wrap">
                     <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true">
-                        <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#090910" stroke="url(#vaig)" stroke-width="4"/>
-                        <ellipse cx="32" cy="34" rx="20" ry="8" fill="none" stroke="url(#vaig)" stroke-width="3" transform="rotate(-18 32 34)"/>
+                        <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#090910" stroke="url(#vg)" stroke-width="4"/>
+                        <ellipse cx="32" cy="34" rx="20" ry="8" fill="none" stroke="url(#vg)" stroke-width="3" transform="rotate(-18 32 34)"/>
                         <path d="M19 18 L32 47 L45 18 L38.5 18 L32 33.5 L25.5 18 Z" fill="#fff"/>
                     </svg>
                 </div>
                 <div>
                     <b>vortcord ai</b>
-                    <div class="vai-status"><i></i><span>متصل الآن • مساعد vortcord الذكي</span></div>
+                    <div class="vai-status"><i></i><span data-i18n="ai.status">Online • Live vortcord Assistant</span></div>
                 </div>
             </div>
             <div class="vai-hdr-btns">
-                <button id="vai-clear" class="vai-icon-btn" type="button" title="محادثة جديدة" aria-label="محادثة جديدة">↺</button>
-                <button id="vai-close" class="vai-icon-btn" type="button" title="إغلاق" aria-label="إغلاق">✕</button>
+                <button id="vai-clear" class="vai-icon-btn" type="button" title="New Chat">↺</button>
+                <button id="vai-close" class="vai-icon-btn" type="button" title="Close">✕</button>
             </div>
         </div>
 
         <div id="vai-msgs" class="vai-msgs"></div>
-
-        <div id="vai-chips" class="vai-chips">
-            <button type="button" class="vai-chip" data-q="كيف أحمّل تطبيق vortcord على ويندوز؟">⚡ تحميل ويندوز</button>
-            <button type="button" class="vai-chip" data-q="كيف أحمّل على الأندرويد؟">📱 أندرويد APK</button>
-            <button type="button" class="vai-chip" data-q="كيف أثبّت إضافة المتصفح على كروم أو بريف؟">🌐 نسخة المتصفح</button>
-            <button type="button" class="vai-chip" data-q="طلع لي تحذير Windows SmartScreen أو مشكلة بالتثبيت">🛠️ حل المشاكل</button>
-        </div>
+        <div id="vai-chips" class="vai-chips"></div>
 
         <form id="vai-form" class="vai-form">
-            <input id="vai-in" type="text" placeholder="اكتب سؤالك لـ vortcord ai..." autocomplete="off" />
-            <button id="vai-send" type="submit" aria-label="إرسال">➤</button>
+            <input id="vai-in" type="text" data-i18n-ph="ai.ph" placeholder="Ask vortcord ai anything..." autocomplete="off" />
+            <button id="vai-send" type="submit" aria-label="Send">➤</button>
         </form>
     </div>
 
     <script>
         (function () {
-            const VORTCORD_AI_ENDPOINT = "https://vortcord.mv2611523921.workers.dev";
+            const I18N = {
+                en: {
+                    langBtn: "🌐 العربية",
+                    "nav.desktop": "⚡ Desktop",
+                    "nav.mobile": "📱 Mobile",
+                    "nav.web": "🌐 Web",
+                    "nav.plugins": "🧩 Plugins",
+                    "nav.studio": "✨ Studio",
+                    "nav.help": "🛠️ Help",
+                    "hero.badge": "All-in-One Suite • Windows, Android & Web",
+                    "hero.sub": "Ultra-fast, lightweight Discord experience with 10 Studio themes, built-in Privacy Blur, Gaming Mode, and exclusive plugins — across Desktop, Android, and Browser.",
+                    "hero.ctaWin": "⚡ Download for Windows",
+                    "hero.ctaMob": "📱 Android APK",
+                    "hero.ctaWeb": "🌐 Browser Extension",
+                    "hero.ctaPlug": "🧩 Explore Plugins",
+                    "stat.plugins": "Custom Plugins",
+                    "stat.platforms": "Platforms Ready",
+                    "stat.updated": "Latest Release",
+                    "stat.themes": "Studio Themes",
+                    "desk.title": "⚡ Windows Desktop",
+                    "desk.sub": "Choose the standalone vortcord app (recommended) or inject into Official Discord.",
+                    "desk.appTag": "Recommended • Fastest & Lightest",
+                    "desk.appTitle": "vortcord Standalone App",
+                    "desk.appDesc": "Complete standalone Windows client — no official Discord required. Ultra-low RAM, instant Alt-Tab, top Quick Command Bar, and native Screen Share.",
+                    "desk.f1": "Quick Top Bar (Studio, Plugins, Gaming Mode, Blur, RAM Trimmer)",
+                    "desk.f2": "Built-in arRPC Game Activity & Telemetry Blocker",
+                    "desk.f3": "Zero Alt-Tab freeze & smooth native Screen Share with Audio",
+                    "desk.btnSetup": "⚡ Download Setup (.exe)",
+                    "desk.btnPort": "📦 Portable (.exe)",
+                    "desk.modTag": "Official Discord Add-on",
+                    "desk.modTitle": "Official Discord Mod Installer",
+                    "desk.modDesc": "Prefer keeping Official Discord? Run our 1-click installer to add all vortcord plugins, Studio themes, and auto-updater directly inside Discord.",
+                    "desk.m1": "Works on Discord Stable, PTB & Canary (Windows 10/11)",
+                    "desk.m2": "100% reversible anytime with uninstall.bat",
+                    "desk.m3": "Inspect full installer source code before running",
+                    "desk.btnBat": "📥 Download Installer (.bat)",
+                    "desk.btnUn": "🗑️ Uninstaller",
+                    "desk.btnCode": "🔍 View Installer Code",
+                    "desk.stepsTitle": "Quick Install Guide",
+                    "desk.s1t": "1. Download",
+                    "desk.s1d": "Grab Setup.exe (or Portable.exe for zero installation).",
+                    "desk.s2t": "2. SmartScreen",
+                    "desk.s2d": "If Windows warns you, click \"More info\" → \"Run anyway\".",
+                    "desk.s3t": "3. Sign In",
+                    "desk.s3d": "Log into Discord normally — all plugins & themes are ready.",
+                    "desk.s4t": "4. Stay Updated",
+                    "desk.s4d": "Use the top \"Updates\" button anytime for instant updates.",
+                    "mob.title": "📱 Mobile Edition (Android & iOS)",
+                    "mob.sub": "Carry vortcord, all your plugins, Voice Channels, and Studio themes on your phone.",
+                    "mob.andTag": "Android 7.0+ • Only 3.5 MB",
+                    "mob.andTitle": "vortcord Android App (.apk)",
+                    "mob.andDesc": "Native Kotlin Android app with full WebRTC Voice Channels, draggable vortcord quick pill, Full-Width Chat mode, and automatic OTA plugin updates.",
+                    "mob.f1": "Full Voice Channels & background audio service",
+                    "mob.f2": "Draggable vortcord pill with Studio, Plugins, Gaming & Blur",
+                    "mob.f3": "OTA Auto-Updates — new plugins arrive without reinstalling APK",
+                    "mob.btnApk": "📱 Download Android APK",
+                    "mob.iosTag": "iPhone / iPad (Safari)",
+                    "mob.iosTitle": "iPhone via Safari Userscripts",
+                    "mob.iosDesc": "Run vortcord on iOS directly inside Safari without jailbreak or sideloading.",
+                    "mob.i1": "Install the free \"Userscripts\" extension from the App Store",
+                    "mob.i2": "Add vortcord.user.js and enable it for discord.com",
+                    "mob.i3": "Open discord.com/app in Safari and enjoy all plugins",
+                    "mob.btnIos": "⚡ Get vortcord.user.js",
+                    "web.title": "🌐 Web & Browser Edition",
+                    "web.sub": "Run vortcord directly inside Chrome, Brave, Edge, Opera, or Firefox on Windows, Mac & Linux.",
+                    "web.extTag": "Manifest V3 • Full CSP Support",
+                    "web.extTitle": "Chrome / Brave / Edge Extension",
+                    "web.extDesc": "Full-featured browser extension with automatic CSP bypass for custom themes, wallpapers, VIP sync, and all vortcord plugins.",
+                    "web.btnExt": "🧩 Download Extension (.zip)",
+                    "web.tmTag": "1-Click • Auto-Updating",
+                    "web.tmTitle": "Tampermonkey Userscript",
+                    "web.tmDesc": "Already use Tampermonkey or Violentmonkey? Click once to install vortcord Web — it updates itself automatically whenever we ship new features.",
+                    "web.btnTm": "⚡ Install Userscript",
+                    "web.stepsTitle": "How to Load the Browser Extension (20 Seconds)",
+                    "web.s1t": "1. Extract ZIP",
+                    "web.s1d": "Unzip vortcord-Extension.zip into a clean folder.",
+                    "web.s2t": "2. Extensions Page",
+                    "web.s2d": "Open chrome://extensions (or brave://extensions) & enable Developer mode.",
+                    "web.s3t": "3. Load Unpacked",
+                    "web.s3d": "Disable old Vencord Web if present, click Load unpacked → pick the folder.",
+                    "web.s4t": "4. Open Discord",
+                    "web.s4d": "Go to discord.com/app (press F5) and enjoy vortcord!",
+                    "plug.title": "🧩 Built-In Exclusive Plugins",
+                    "plug.sub": "Search and explore all custom plugins shipped inside vortcord.",
+                    "plug.search": "Search plugins...",
+                    "stu.title": "✨ vortcord Studio & Features",
+                    "stu.sub": "Click any preset below to preview its live accent palette right on this website!",
+                    "stu.themeTitle": "🎨 10 Hand-Crafted Studio Presets",
+                    "stu.themeSub": "Switch themes, accent colors, wallpapers, and corner radius live inside vortcord with zero restart.",
+                    "stu.gTitle": "Gaming Mode",
+                    "stu.gDesc": "One click drops RAM usage and pauses heavy animations while gaming, then restores everything seamlessly.",
+                    "stu.bTitle": "Privacy Blur",
+                    "stu.bDesc": "Press Ctrl+Shift+B or click Blur in the top bar to hide DMs, names, and media during screen share — hover to reveal.",
+                    "stu.cTitle": "Quick Command Bar",
+                    "stu.cDesc": "Instant top-bar access to Studio, Plugins, Updates, Gaming Mode, Blur, live RAM Trimmer, and Clock.",
+                    "help.title": "🛠️ Help, FAQ & Ideas",
+                    "help.sub": "Quick fixes for common questions, or ask vortcord ai in the bottom-right corner anytime.",
+                    "help.ideaTitle": "💡 Have a Plugin Idea or Feedback?",
+                    "help.ideaDesc": "Submit your idea directly on GitHub or ask vortcord ai below for instant help.",
+                    "help.btnGitHub": "💡 Submit on GitHub",
+                    "help.btnAi": "🤖 Ask vortcord ai",
+                    "ai.status": "Online • Live vortcord Assistant",
+                    "ai.ph": "Ask vortcord ai anything...",
+                    "ai.greet": "Welcome to **vortcord**! ⚡\nI'm **vortcord ai** — ask me anything about Windows, Android, Browser installation, plugins, or troubleshooting.",
+                    "toast.dl": "Download started!",
+                },
+                ar: {
+                    langBtn: "🌐 English",
+                    "nav.desktop": "⚡ الكمبيوتر",
+                    "nav.mobile": "📱 الجوال",
+                    "nav.web": "🌐 المتصفح",
+                    "nav.plugins": "🧩 البلقنات",
+                    "nav.studio": "✨ Studio",
+                    "nav.help": "🛠️ المساعدة",
+                    "hero.badge": "منظومة متكاملة • ويندوز، أندرويد والمتصفح",
+                    "hero.sub": "تجربة ديسكورد فائقة السرعة والخفة مع 10 ثيمات Studio، درع الخصوصية Blur، وضع الألعاب، وبلقناتك الحصرية على الكمبيوتر والأندرويد والمتصفح.",
+                    "hero.ctaWin": "⚡ تحميل للويندوز",
+                    "hero.ctaMob": "📱 أندرويد APK",
+                    "hero.ctaWeb": "🌐 إضافة المتصفح",
+                    "hero.ctaPlug": "🧩 تصفّح البلقنات",
+                    "stat.plugins": "بلقن حصري",
+                    "stat.platforms": "منصات جاهزة",
+                    "stat.updated": "آخر إصدار",
+                    "stat.themes": "ثيمات Studio",
+                    "desk.title": "⚡ نسخة الكمبيوتر (Windows)",
+                    "desk.sub": "اختر تطبيق vortcord المستقل (الأفضل والأسرع) أو ثبّت الإضافات داخل ديسكورد الرسمي.",
+                    "desk.appTag": "الأفضل • الأسرع والأخف 🔥",
+                    "desk.appTitle": "تطبيق vortcord المستقل",
+                    "desk.appDesc": "تطبيق ويندوز كامل لحاله بدون الحاجة لديسكورد الأصلي — رام منخفض، رجوع فوري من كروم، شريط أوامر علوي، ونافذة شير أصلية.",
+                    "desk.f1": "شريط علوي سريع (Studio، Plugins، Gaming، Blur، وتنظيف الرام)",
+                    "desk.f2": "arRPC مدمج لإظهار ألعابك + حظر التتبع",
+                    "desk.f3": "صفر تعليق عند التبديل + شير شاشة سلس مع الصوت",
+                    "desk.btnSetup": "⚡ تحميل المثبّت (Setup.exe)",
+                    "desk.btnPort": "📦 نسخة محمولة (Portable.exe)",
+                    "desk.modTag": "لديسكورد الرسمي",
+                    "desk.modTitle": "مثبّت إضافات ديسكورد الرسمي",
+                    "desk.modDesc": "تفضل تبقى على ديسكورد الرسمي؟ شغّل المثبّت بضغطة زر ويضيف لك كل بلقنات vortcord وثيمات Studio والتحديثات.",
+                    "desk.m1": "يشتغل على Discord Stable و PTB و Canary (ويندوز 10/11)",
+                    "desk.m2": "تقدر ترجع لديسكورد الأصلي بأي وقت عبر uninstall.bat",
+                    "desk.m3": "تقدر تشوف كامل كود المثبّت قبل التشغيل",
+                    "desk.btnBat": "📥 تحميل المثبّت (.bat)",
+                    "desk.btnUn": "🗑️ المُزيل",
+                    "desk.btnCode": "🔍 عرض كود المثبّت",
+                    "desk.stepsTitle": "طريقة التثبيت السريعة",
+                    "desk.s1t": "1. التحميل",
+                    "desk.s1d": "حمّل Setup.exe (أو Portable.exe لتشغيل فوري بدون تثبيت).",
+                    "desk.s2t": "2. حماية ويندوز",
+                    "desk.s2d": "لو طلع تنبيه SmartScreen اضغط «More info» ثم «Run anyway».",
+                    "desk.s3t": "3. تسجيل الدخول",
+                    "desk.s3d": "سجّل دخولك بديسكورد طبيعي — كل بلقناتك وثيماتك جاهزة.",
+                    "desk.s4t": "4. التحديثات",
+                    "desk.s4d": "اضغط زر «Updates» فوق بأي وقت لتحديث النسخة فوراً.",
+                    "mob.title": "📱 نسخة الجوال (Android و iOS)",
+                    "mob.sub": "استخدم vortcord بكل بلقناتك والفويس وثيمات Studio مباشرة على جوالك.",
+                    "mob.andTag": "أندرويد 7+ • الحجم 3.5 MB فقط",
+                    "mob.andTitle": "تطبيق vortcord للأندرويد (.apk)",
+                    "mob.andDesc": "تطبيق أندرويد نقي بـ Kotlin يدعم الفويس بالكامل، زر عائم قابل للسحب، وضع الشات الكامل، وتحديث تلقائي (OTA).",
+                    "mob.f1": "دخول الفويس والمكالمات مع خدمة الحفاظ على الصوت بالخلفية",
+                    "mob.f2": "زر vortcord عائم يفتح Studio و Plugins و Gaming و Blur",
+                    "mob.f3": "تحديثات OTA تلقائية — توصلك الإضافات بدون تحميل APK جديد",
+                    "mob.btnApk": "📱 تحميل تطبيق الأندرويد (APK)",
+                    "mob.iosTag": "آيفون / آيباد (Safari)",
+                    "mob.iosTitle": "تشغيل vortcord على الآيفون",
+                    "mob.iosDesc": "شغّل vortcord على الآيفون مباشرة داخل Safari بدون جلبريك.",
+                    "mob.i1": "حمّل تطبيق Userscripts المجاني من App Store",
+                    "mob.i2": "أضف ملف vortcord.user.js وفعّله لموقع discord.com",
+                    "mob.i3": "افتح discord.com/app في Safari واستمتع بكل البلقنات",
+                    "mob.btnIos": "⚡ تحميل vortcord.user.js",
+                    "web.title": "🌐 نسخة الويب والمتصفح",
+                    "web.sub": "شغّل vortcord مباشرة داخل Chrome و Brave و Edge و Opera و Firefox على أي نظام.",
+                    "web.extTag": "Manifest V3 • دعم كامل للثيمات",
+                    "web.extTitle": "إضافة كروم / بريف / إيدج",
+                    "web.extDesc": "إضافة متصفح كاملة تتجاوز قيود CSP تلقائياً لتشغيل الثيمات والخلفيات و VIP وكل بلقنات vortcord.",
+                    "web.btnExt": "🧩 تحميل الإضافة (.zip)",
+                    "web.tmTag": "ضغطة زر • تتحدث تلقائياً",
+                    "web.tmTitle": "سكربت Tampermonkey",
+                    "web.tmDesc": "عندك إضافة Tampermonkey أو Violentmonkey؟ اضغط مرة وحدة للتثبيت وبتتحدث لحالها أوتوماتيكياً.",
+                    "web.btnTm": "⚡ تثبيت فوري (Tampermonkey)",
+                    "web.stepsTitle": "طريقة تركيب الإضافة في المتصفح (20 ثانية)",
+                    "web.s1t": "1. فك الضغط",
+                    "web.s1d": "فك ضغط vortcord-Extension.zip داخل مجلد لحاله.",
+                    "web.s2t": "2. صفحة الإضافات",
+                    "web.s2d": "افتح chrome://extensions (أو brave://extensions) وفعّل Developer mode.",
+                    "web.s3t": "3. تحميل المجلد",
+                    "web.s3d": "طفّي Vencord Web لو موجودة، اضغط Load unpacked واختر المجلد.",
+                    "web.s4t": "4. افتح ديسكورد",
+                    "web.s4d": "ادخل discord.com/app (وسوّي F5) واستمتع بـ vortcord!",
+                    "plug.title": "🧩 البلقنات الحصرية المدمجة",
+                    "plug.sub": "ابحث وتصفّح كل البلقنات المدمجة داخل vortcord.",
+                    "plug.search": "ابحث عن بلقن...",
+                    "stu.title": "✨ vortcord Studio والمميزات",
+                    "stu.sub": "اضغط على أي ثيم تحت عشان تعاين ألوانه مباشرة على الموقع!",
+                    "stu.themeTitle": "🎨 10 ثيمات Studio مصممة بعناية",
+                    "stu.themeSub": "غيّر الثيم واللون الأساسي والخلفيات وحواف النوافذ فوراً داخل vortcord بدون ريستارت.",
+                    "stu.gTitle": "وضع الألعاب (Gaming Mode)",
+                    "stu.gDesc": "بضغطة زر يخفف استخدام الرام ويوقف الحركات الثقيلة وقت اللعب ويرجّع كل شي بس تطفيه.",
+                    "stu.bTitle": "درع الخصوصية (Privacy Blur)",
+                    "stu.bDesc": "اختصار Ctrl+Shift+B أو زر Blur فوق يغبّش الشات والخاص والصور وقت البث والشير — ويوضح عند الماوس.",
+                    "stu.cTitle": "الشريط العلوي السريع",
+                    "stu.cDesc": "وصول فوري لـ Studio، البلقنات، التحديثات، وضع الألعاب، البلور، وتنظيف الرام بضغطة زر.",
+                    "help.title": "🛠️ المساعدة والأسئلة الشائعة",
+                    "help.sub": "حلول سريعة لأشهر الأسئلة، أو اسأل vortcord ai بالأسفل بأي وقت.",
+                    "help.ideaTitle": "💡 عندك فكرة بلقن أو اقتراح؟",
+                    "help.ideaDesc": "أرسل فكرتك على GitHub أو اسأل vortcord ai للمساعدة الفورية.",
+                    "help.btnGitHub": "💡 أرسل فكرة على GitHub",
+                    "help.btnAi": "🤖 اسأل vortcord ai",
+                    "ai.status": "متصل الآن • مساعد vortcord الذكي",
+                    "ai.ph": "اكتب سؤالك لـ vortcord ai...",
+                    "ai.greet": "أهلاً بك في **vortcord**! ⚡\nأنا **vortcord ai** — اسألني أي شي عن التحميل للويندوز، الأندرويد، المتصفح، البلقنات، أو حل أي مشكلة وبساعدك فوراً.",
+                    "toast.dl": "بدأ التحميل ✓",
+                },
+            };
 
+            const PLUGINS = [
+                { name: "VortPrivacyBlur", cat: "Privacy", en: "Blur DMs, chat, names & media (hover to reveal) with Ctrl+Shift+B.", ar: "تغبيش الشات والخاص والأسماء والصور وقت البث (يوضح عند الماوس) باختصار Ctrl+Shift+B." },
+                { name: "VortVoiceRing", cat: "Voice", en: "Hide the green speaking ring around your avatar, with custom VIP glow colors.", ar: "إخفاء الدائرة الخضراء عند التكلم في الفويس مع ألوان VIP مخصصة." },
+                { name: "FollowUser", cat: "Voice", en: "Automatically follow any user across voice channels and servers.", ar: "متابعة أي مستخدم تلقائياً والتنقل معه بين الرومات الصوتية والسيرفرات." },
+                { name: "PullUser", cat: "Voice", en: "Auto-pull selected users into your voice channel seamlessly.", ar: "سحب المستخدمين المختارين تلقائياً لرومك الصوتي." },
+                { name: "TranslateButton", cat: "Chat", en: "One-click instant translation for any message in chat.", ar: "زر ترجمة فورية لأي رسالة في الشات بضغطة واحدة." },
+                { name: "LiveVoiceTranslator", cat: "Voice", en: "Real-time AI voice transcription & dialect translation powered by Groq.", ar: "ترجمة صوتية فورية للمحادثات في الفويس بالذكاء الاصطناعي." },
+                { name: "AIResponder", cat: "Chat", en: "Smart AI reply assistant right inside Discord chat.", ar: "مساعد ردود ذكي بالذكاء الاصطناعي داخل شات ديسكورد." },
+                { name: "ArabicLanguage", cat: "Core", en: "Full Arabic interface pack with Formal or Casual dialect modes.", ar: "تعريب كامل لواجهة ديسكورد بالفصحى أو العامية المريحة." },
+                { name: "BetterMicrophone", cat: "Voice", en: "Studio 3D Voice & Stereo microphone audio engine.", ar: "محرك صوت ستوديو 3D وستيريو حقيقي للمايكروفون." },
+                { name: "FakeDeafen", cat: "Voice", en: "Appear deafened while still hearing your voice channel.", ar: "الظهور بحالة ديفن مع الاستمرار بسماع الروم الصوتي." },
+                { name: "StealthStream", cat: "Privacy", en: "Watch screen shares discreetly via right-click menu.", ar: "مشاهدة الشير بالخفاء عبر كليك يمين." },
+                { name: "DeleteMessage", cat: "Chat", en: "Bulk & smart message cleaner with rate-limit protection.", ar: "أداة حذف رسائل بالعدد أو الفلاتر مع حماية ضد الحظر." },
+                { name: "DeviceSpoof", cat: "Privacy", en: "Customize your displayed online device icon (Mobile / Desktop / Web).", ar: "تغيير أيقونة جهازك الظاهرة (جوال / كمبيوتر / ويب)." },
+                { name: "FontCustomizer", cat: "Visuals", en: "Customize English and Arabic fonts across Discord.", ar: "تغيير وتخصيص الخطوط العربية والإنجليزية داخل ديسكورد." },
+                { name: "TacticalHUD", cat: "Visuals", en: "Toggleable tactical voice & status HUD overlay.", ar: "واجهة HUD تكتيكية قابلة للإظهار والإخفاء." },
+                { name: "AutoGameStatus", cat: "Visuals", en: "Automatically set your custom playing game status on startup.", ar: "تشغيل حالة اللعبة المخصصة تلقائياً أول ما يفتح ديسكورد." },
+                { name: "BadgeAndAgeChanger", cat: "Visuals", en: "Customize profile badges and account age display.", ar: "تخصيص شارات البروفايل وعرض عمر الحساب." },
+                { name: "UsernameHunter", cat: "Core", en: "Check available Discord usernames cleanly.", ar: "البحث وفحص يوزرات ديسكورد المتاحة." },
+                { name: "VoiceChannelBlacklist", cat: "Voice", en: "Automatically mute or manage blacklisted voice users.", ar: "إدارة وكتم المستخدمين في القائمة السوداء بالفويس." },
+                { name: "VortBadge", cat: "Visuals", en: "Sleek dark VortBadge next to your name in chat.", ar: "شارة VortBadge فخمة ومظلمة تظهر جنب اسمك." },
+                { name: "VortMessageTools", cat: "Chat", en: "VIP quick message copy, hide, edit & bookmark tools.", ar: "أدوات رسائل متقدمة للـ VIP (نسخ، إخفاء، تعديل، وحفظ)." },
+            ];
+
+            const THEMES = [
+                { name: "Signature", accent: "#8b5cf6", accent2: "#5865f2", sw: ["#0d0d16", "#8b5cf6", "#ef4444"] },
+                { name: "AMOLED", accent: "#6366f1", accent2: "#4f46e5", sw: ["#000000", "#111118", "#6366f1"] },
+                { name: "Midnight", accent: "#38bdf8", accent2: "#0284c7", sw: ["#081120", "#0d1a30", "#38bdf8"] },
+                { name: "Crimson", accent: "#ef4444", accent2: "#b91c1c", sw: ["#0e090c", "#190f14", "#ef4444"] },
+                { name: "Cyber Neon", accent: "#ec4899", accent2: "#a855f7", sw: ["#0d0a1c", "#171130", "#ec4899"] },
+                { name: "Emerald", accent: "#10b981", accent2: "#059669", sw: ["#08120e", "#0f211a", "#10b981"] },
+                { name: "Royal Gold", accent: "#f59e0b", accent2: "#d97706", sw: ["#0e0c08", "#1a150c", "#f59e0b"] },
+                { name: "Arctic", accent: "#06b6d4", accent2: "#0891b2", sw: ["#091218", "#10202b", "#06b6d4"] },
+                { name: "Sakura", accent: "#f472b6", accent2: "#db2777", sw: ["#120a13", "#1f1121", "#f472b6"] },
+                { name: "Classic", accent: "#5865f2", accent2: "#4752c4", sw: ["#313338", "#2b2d31", "#5865f2"] },
+            ];
+
+            const FAQS = [
+                {
+                    qEn: "Windows SmartScreen says \"Windows protected your PC\" — is it safe?",
+                    aEn: "Yes! Because vortcord is a free indie app without an expensive paid Microsoft certificate, SmartScreen shows a standard warning on new releases. Click \"More info\" → \"Run anyway\".",
+                    qAr: "يطلع لي تنبيه حماية ويندوز (Windows SmartScreen) — هل التطبيق آمن؟",
+                    aAr: "إيه آمن 100%! لأن التطبيق مجاني وبدون شهادة توقيع مدفوعة من مايكروسوفت، ويندوز يطلع تحذير تلقائي. اضغط «More info» ثم «Run anyway»."
+                },
+                {
+                    qEn: "How do I update vortcord when new features drop?",
+                    aEn: "In the Desktop app click \"Updates\" in the top bar → \"Check for Updates\". On Android tap the floating vortcord pill → \"OTA Update\". On Tampermonkey updates happen automatically!",
+                    qAr: "كيف أحدّث vortcord لما ينزل تحديث جديد؟",
+                    aAr: "في تطبيق الويندوز اضغط «Updates» من الشريط العلوي. في الأندرويد اضغط الزر العائم «vortcord» ثم «OTA Update». وفي Tampermonkey يتحدث لحاله!"
+                },
+                {
+                    qEn: "Can I test the Android APK on BlueStacks on PC?",
+                    aEn: "Yes — make sure you create an Android 11 (64-bit) instance in BlueStacks Multi-Instance Manager (not N32 Android 7, which has an outdated WebView).",
+                    qAr: "أقدر أجرب تطبيق الأندرويد على BlueStacks في الكمبيوتر؟",
+                    aAr: "إيه، بس استخدم نسخة Android 11 (64-bit) في بلوستاكس لأن نسخة N32 (أندرويد 7) قديمة جداً."
+                },
+                {
+                    qEn: "How do I uninstall the Official Discord mod?",
+                    aEn: "Close Discord completely (including system tray), download uninstall.bat from the Desktop room, and run it. Your Official Discord returns to stock immediately.",
+                    qAr: "كيف أحذف التعديل وأرجع ديسكورد الأصلي؟",
+                    aAr: "سكّر ديسكورد بالكامل حتى من جنب الساعة، وحمّل ملف uninstall.bat من قسم الكمبيوتر وشغّله — يرجع كل شي أصلي فوراً."
+                },
+            ];
+
+            let lang = localStorage.getItem("vortcord_site_lang") === "ar" ? "ar" : "en";
+            let activeRoom = "desktop";
+            let activeCat = "All";
+
+            function t(key) {
+                return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+            }
+
+            function toast(msg) {
+                const el = document.getElementById("vtoast");
+                el.textContent = msg;
+                el.classList.add("on");
+                clearTimeout(window.__vtTimer);
+                window.__vtTimer = setTimeout(() => el.classList.remove("on"), 2600);
+            }
+
+            function showRoom(id) {
+                const valid = ["desktop", "mobile", "web", "plugins", "studio", "help"];
+                if (!valid.includes(id)) id = "desktop";
+                activeRoom = id;
+                document.querySelectorAll(".room").forEach(r => r.classList.toggle("active", r.id === "room-" + id));
+                document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.room === id));
+                history.replaceState(null, "", "#" + id);
+            }
+
+            function renderPlugins() {
+                const q = (document.getElementById("plugSearch").value || "").trim().toLowerCase();
+                const cats = ["All", "Chat", "Voice", "Privacy", "Visuals", "Core"];
+                const catWrap = document.getElementById("plugCats");
+                catWrap.innerHTML = cats.map(c => `<button type="button" class="chip ${activeCat === c ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+                catWrap.querySelectorAll(".chip").forEach(btn => {
+                    btn.onclick = () => { activeCat = btn.dataset.cat; renderPlugins(); };
+                });
+
+                const list = PLUGINS.filter(p => {
+                    if (activeCat !== "All" && p.cat !== activeCat) return false;
+                    if (!q) return true;
+                    return p.name.toLowerCase().includes(q) || p.en.toLowerCase().includes(q) || p.ar.includes(q);
+                });
+
+                document.getElementById("plugGrid").innerHTML = list.map(p => `
+                    <div class="plug-card">
+                        <div class="plug-top">
+                            <span class="plug-name">${p.name}</span>
+                            <span class="plug-cat">${p.cat}</span>
+                        </div>
+                        <p class="plug-desc">${lang === "ar" ? p.ar : p.en}</p>
+                    </div>
+                `).join("");
+                document.getElementById("statPlugins").textContent = PLUGINS.length + "+";
+            }
+
+            function renderThemes() {
+                const grid = document.getElementById("themeGrid");
+                grid.innerHTML = THEMES.map((th, idx) => `
+                    <button type="button" class="theme-btn ${idx === 0 ? "active" : ""}" data-idx="${idx}">
+                        <div class="swatches">${th.sw.map(c => `<i style="background:${c}"></i>`).join("")}</div>
+                        <span>${th.name}</span>
+                    </button>
+                `).join("");
+                grid.querySelectorAll(".theme-btn").forEach(btn => {
+                    btn.onclick = () => {
+                        const th = THEMES[Number(btn.dataset.idx)];
+                        document.documentElement.style.setProperty("--accent", th.accent);
+                        document.documentElement.style.setProperty("--accent2", th.accent2);
+                        grid.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b === btn));
+                        toast(lang === "ar" ? `تم تطبيق معاينة ثيم ${th.name}` : `Previewing ${th.name} palette`);
+                    };
+                });
+            }
+
+            function renderFaq() {
+                document.getElementById("faqList").innerHTML = FAQS.map(f => `
+                    <details class="faq-item">
+                        <summary>${lang === "ar" ? f.qAr : f.qEn}</summary>
+                        <p>${lang === "ar" ? f.aAr : f.aEn}</p>
+                    </details>
+                `).join("");
+            }
+
+            function renderAiChips() {
+                const chipsEl = document.getElementById("vai-chips");
+                const items = lang === "ar"
+                    ? [
+                        { l: "⚡ تحميل ويندوز", q: "كيف أحمّل تطبيق vortcord على ويندوز؟" },
+                        { l: "📱 أندرويد APK", q: "كيف أحمّل على الأندرويد؟" },
+                        { l: "🌐 نسخة المتصفح", q: "كيف أثبّت إضافة المتصفح على كروم أو بريف؟" },
+                        { l: "🛠️ حل المشاكل", q: "طلع لي تحذير Windows SmartScreen أو مشكلة بالتثبيت" },
+                    ]
+                    : [
+                        { l: "⚡ Windows App", q: "How do I download vortcord on Windows?" },
+                        { l: "📱 Android APK", q: "How do I install vortcord on Android?" },
+                        { l: "🌐 Web Extension", q: "How do I install the Chrome / Brave extension?" },
+                        { l: "🛠️ Troubleshooting", q: "Windows SmartScreen warning or install issue" },
+                    ];
+                chipsEl.innerHTML = items.map(i => `<button type="button" class="vai-chip" data-q="${i.q}">${i.l}</button>`).join("");
+                chipsEl.querySelectorAll(".vai-chip").forEach(btn => {
+                    btn.onclick = () => window.__vortAiSend && window.__vortAiSend(btn.dataset.q);
+                });
+            }
+
+            function applyLanguage() {
+                document.documentElement.lang = lang;
+                document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+                document.getElementById("langToggle").textContent = t("langBtn");
+                document.querySelectorAll("[data-i18n]").forEach(el => {
+                    const key = el.getAttribute("data-i18n");
+                    if (key) el.textContent = t(key);
+                });
+                document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+                    const key = el.getAttribute("data-i18n-ph");
+                    if (key) el.setAttribute("placeholder", t(key));
+                });
+                document.getElementById("vai-box").dir = lang === "ar" ? "rtl" : "ltr";
+                renderPlugins();
+                renderFaq();
+                renderAiChips();
+            }
+
+            document.getElementById("langToggle").onclick = () => {
+                lang = lang === "en" ? "ar" : "en";
+                localStorage.setItem("vortcord_site_lang", lang);
+                applyLanguage();
+            };
+
+            document.querySelectorAll(".nav-tab").forEach(b => {
+                b.onclick = () => showRoom(b.dataset.room);
+            });
+            document.querySelectorAll("[data-go]").forEach(b => {
+                b.onclick = () => {
+                    showRoom(b.dataset.go);
+                    document.querySelector("main").scrollIntoView({ behavior: "smooth" });
+                };
+            });
+            document.getElementById("brandHome").onclick = () => {
+                showRoom("desktop");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            };
+            document.getElementById("plugSearch").oninput = renderPlugins;
+            document.querySelectorAll(".dl").forEach(a => a.addEventListener("click", () => toast(t("toast.dl"))));
+
+            // Installer Code Viewer
+            const codeModal = document.getElementById("codeModal");
+            document.getElementById("viewInstallerBtn").onclick = async () => {
+                codeModal.classList.add("open");
+                document.getElementById("codePre").textContent = "Loading vortcord-installer.bat...";
+                try {
+                    const res = await fetch("vortcord-installer.bat");
+                    document.getElementById("codePre").textContent = await res.text();
+                } catch {
+                    document.getElementById("codePre").textContent = "Failed to load installer source.";
+                }
+            };
+            document.getElementById("closeCode").onclick = () => codeModal.classList.remove("open");
+            codeModal.onclick = e => { if (e.target === codeModal) codeModal.classList.remove("open"); };
+
+            // Live Version Info from dist/version.json (zero API rate limit)
+            fetch("dist/version.json?t=" + Date.now())
+                .then(r => r.ok ? r.json() : null)
+                .then(v => {
+                    if (!v) return;
+                    if (v.hash) document.getElementById("statVer").textContent = "#" + v.hash;
+                    if (v.updatedAt) {
+                        const d = new Date(v.updatedAt);
+                        document.getElementById("statDate").textContent = d.toLocaleDateString(lang === "ar" ? "ar-SA" : "en-US", { month: "short", day: "numeric" });
+                    }
+                })
+                .catch(() => { });
+
+            // vortcord ai Live Chat Engine
+            const AI_ENDPOINT = "https://vortcord.mv2611523921.workers.dev";
             const fab = document.getElementById("vai-fab");
             const box = document.getElementById("vai-box");
-            const closeBtn = document.getElementById("vai-close");
-            const clearBtn = document.getElementById("vai-clear");
             const msgsEl = document.getElementById("vai-msgs");
             const form = document.getElementById("vai-form");
-            const input = document.getElementById("vai-in");
-            const sendBtn = document.getElementById("vai-send");
-            const chips = document.getElementById("vai-chips");
-            const history = [];
-
+            const aiIn = document.getElementById("vai-in");
+            const aiSend = document.getElementById("vai-send");
+            const aiChips = document.getElementById("vai-chips");
+            const aiHistory = [];
             const BOT_SVG = '<svg width="15" height="15" viewBox="0 0 64 64"><polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#090910" stroke="#a855f7" stroke-width="5"/><path d="M19 18 L32 47 L45 18 L38.5 18 L32 33.5 L25.5 18 Z" fill="#fff"/></svg>';
 
-            function escapeHtml(s) {
+            function esc(s) {
                 return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
             }
-
-            function formatMsg(text) {
-                let html = escapeHtml(text);
-                // Markdown links [label](url)
-                html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-                // Bare URLs not already inside href=""
-                html = html.replace(/(^|[^"'>])(https?:\/\/[^\s<]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
-                // Headings ### Title
-                html = html.replace(/^#{1,3}\s+(.+)$/gm, '<span class="vai-h">$1</span>');
-                // Bullet points
-                html = html.replace(/^\s*[\*\-]\s+/gm, "• ");
-                // Bold & inline code
-                html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-                html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
-                html = html.replace(/\n/g, "<br>");
-                return html;
+            function fmt(text) {
+                let h = esc(text);
+                h = h.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+                h = h.replace(/(^|[^"'>])(https?:\/\/[^\s<]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+                h = h.replace(/^#{1,3}\s+(.+)$/gm, '<span class="vai-h">$1</span>');
+                h = h.replace(/^\s*[\*\-]\s+/gm, "• ");
+                h = h.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+                h = h.replace(/`([^`]+)`/g, "<code>$1</code>");
+                return h.replace(/\n/g, "<br>");
             }
-
-            function appendMsg(role, contentHtml) {
+            function addBubble(role, html) {
                 const row = document.createElement("div");
                 row.className = "vai-row " + (role === "user" ? "usr" : "bot");
-
                 if (role !== "user") {
                     const av = document.createElement("div");
                     av.className = "vai-bot-av";
                     av.innerHTML = BOT_SVG;
                     row.appendChild(av);
                 }
-
-                const bubble = document.createElement("div");
-                bubble.className = "vai-msg " + (role === "user" ? "usr" : "bot");
-                bubble.innerHTML = contentHtml;
-                row.appendChild(bubble);
-
+                const b = document.createElement("div");
+                b.className = "vai-msg " + (role === "user" ? "usr" : "bot");
+                b.innerHTML = html;
+                row.appendChild(b);
                 msgsEl.appendChild(row);
                 msgsEl.scrollTop = msgsEl.scrollHeight;
-                return bubble;
+                return b;
             }
-
-            function localSmartReply(raw) {
-                const q = raw.toLowerCase();
-                if (/اندرويد|أندرويد|جوال|موبايل|apk|android|phone|bluestacks|بلوستاكس/.test(q)) {
-                    return "📱 **تطبيق vortcord للأندرويد (3.5 MB فقط):**\n"
-                        + "• [تحميل vortcord-Android.apk](https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Android.apk)\n"
-                        + "• فيه كل البلقنات، الفويس شغّال، زر عائم قابل للسحب، 10 ثيمات Studio، وتحديث تلقائي (OTA).";
-                }
-                if (/ايفون|آيفون|iphone|ios|safari|سفاري/.test(q)) {
-                    return "🍎 **تشغيل vortcord على الآيفون (Safari):**\n"
-                        + "1. حمّل تطبيق **Userscripts** المجاني من App Store.\n"
-                        + "2. أضف [vortcord.user.js](https://2gb1.github.io/vortcord/vortcord.user.js) وافتح `discord.com/app`.";
-                }
-                if (/كروم|بريف|ايدج|إيدج|متصفح|ويب|اضافه|إضافة|extension|chrome|brave|edge|tampermonkey|web/.test(q)) {
-                    return "🌐 **تثبيت نسخة الويب (Chrome / Brave / Edge):**\n"
-                        + "1. حمّل [vortcord-Extension.zip](https://2gb1.github.io/vortcord/vortcord-Extension.zip) وفك ضغطه في مجلد.\n"
-                        + "2. افتح `chrome://extensions` ← فعّل **Developer mode** ← اضغط **Load unpacked** واختر المجلد.\n"
-                        + "• أو بضغطة زر عبر [Tampermonkey](https://2gb1.github.io/vortcord/vortcord.user.js).";
-                }
-                if (/حمايه|حماية|فايروس|فيروس|smartscreen|تحذير|حظر|مشكله|مشكلة/.test(q)) {
-                    return "🛠️ **حل أشهر مشاكل التثبيت:**\n"
-                        + "• **تنبيه Windows SmartScreen:** اضغط **More info** ← **Run anyway**.\n"
-                        + "• **حظر المتصفح:** اضغط خيارات التحميل ← **Keep (إبقاء)**.\n"
-                        + "• **مثبّت `.bat`:** سكّر ديسكورد بالكامل من جنب الساعة قبل التشغيل.";
-                }
-                return "⚡ **روابط vortcord المباشرة:**\n"
-                    + "• **ويندوز:** [vortcord-Setup.exe](https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Setup.exe) أو [Portable.exe](https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Portable.exe)\n"
-                    + "• **أندرويد:** [vortcord-Android.apk](https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Android.apk)\n"
-                    + "• **المتصفح:** [vortcord-Extension.zip](https://2gb1.github.io/vortcord/vortcord-Extension.zip)\n\n"
-                    + "اسألني أي سؤال محدد وبساعدك فوراً!";
-            }
-
-            async function sendQuestion(text) {
-                const clean = text.trim();
+            async function sendAi(text) {
+                const clean = (text || "").trim();
                 if (!clean) return;
-                chips.classList.add("hidden");
-                appendMsg("user", formatMsg(clean));
-                history.push({ role: "user", content: clean });
-                input.value = "";
-                sendBtn.disabled = true;
+                aiChips.classList.add("hidden");
+                addBubble("user", fmt(clean));
+                aiHistory.push({ role: "user", content: clean });
+                aiIn.value = "";
+                aiSend.disabled = true;
 
-                const typingBubble = appendMsg("bot", '<div class="vai-typing"><span></span><span></span><span></span></div>');
+                const typing = addBubble("bot", '<div class="vai-typing"><span></span><span></span><span></span></div>');
                 let reply = null;
-
-                if (VORTCORD_AI_ENDPOINT) {
-                    try {
-                        const res = await fetch(VORTCORD_AI_ENDPOINT, {
-                            method: "POST",
-                            headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify({ messages: history.slice(-8) }),
-                        });
-                        if (res.ok) {
-                            const data = await res.json();
-                            if (data?.ok && data.reply) reply = data.reply;
-                        }
-                    } catch (_) { }
-                }
+                try {
+                    const res = await fetch(AI_ENDPOINT, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ messages: aiHistory.slice(-8) }),
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data?.ok && data.reply) reply = data.reply;
+                    }
+                } catch { }
 
                 if (!reply) {
-                    reply = localSmartReply(clean);
+                    reply = lang === "ar"
+                        ? "⚡ روابط التحميل المباشرة:\n• [تطبيق الويندوز](https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Setup.exe)\n• [تطبيق الأندرويد APK](https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Android.apk)\n• [إضافة المتصفح ZIP](https://2gb1.github.io/vortcord/vortcord-Extension.zip)"
+                        : "⚡ Direct vortcord Downloads:\n• [Windows Setup.exe](https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Setup.exe)\n• [Android APK](https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Android.apk)\n• [Browser Extension ZIP](https://2gb1.github.io/vortcord/vortcord-Extension.zip)";
                 }
 
-                typingBubble.innerHTML = formatMsg(reply);
-                history.push({ role: "assistant", content: reply });
+                typing.innerHTML = fmt(reply);
+                aiHistory.push({ role: "assistant", content: reply });
                 msgsEl.scrollTop = msgsEl.scrollHeight;
-                sendBtn.disabled = false;
-                input.focus();
+                aiSend.disabled = false;
+                aiIn.focus();
             }
-
-            function greet() {
-                appendMsg("bot", formatMsg("أهلاً بك في **vortcord**! ⚡\nأنا **vortcord ai** — اسألني أي شي عن التحميل للويندوز، الأندرويد، المتصفح، البلقنات، أو حل أي مشكلة وبساعدك فوراً."));
-            }
+            window.__vortAiSend = sendAi;
 
             let greeted = false;
-            function toggleChat(force) {
+            function toggleAi(force) {
                 const open = typeof force === "boolean" ? force : !box.classList.contains("open");
                 box.classList.toggle("open", open);
                 if (open && !greeted) {
                     greeted = true;
-                    greet();
+                    addBubble("bot", fmt(t("ai.greet")));
                 }
-                if (open) setTimeout(() => input.focus(), 120);
+                if (open) setTimeout(() => aiIn.focus(), 120);
             }
-
-            fab.onclick = () => toggleChat();
-            closeBtn.onclick = () => toggleChat(false);
-            clearBtn.onclick = () => {
-                history.length = 0;
+            fab.onclick = () => toggleAi();
+            document.getElementById("vai-close").onclick = () => toggleAi(false);
+            document.getElementById("openAiFromHelp").onclick = () => toggleAi(true);
+            document.getElementById("vai-clear").onclick = () => {
+                aiHistory.length = 0;
                 msgsEl.innerHTML = "";
-                chips.classList.remove("hidden");
-                greet();
+                aiChips.classList.remove("hidden");
+                addBubble("bot", fmt(t("ai.greet")));
             };
-            form.onsubmit = e => {
-                e.preventDefault();
-                sendQuestion(input.value);
-            };
-            chips.querySelectorAll(".vai-chip").forEach(btn => {
-                btn.onclick = () => sendQuestion(btn.dataset.q || btn.textContent);
-            });
+            form.onsubmit = e => { e.preventDefault(); sendAi(aiIn.value); };
+
+            renderThemes();
+            applyLanguage();
+            showRoom(location.hash.slice(1) || "desktop");
         })();
     </script>
 </body>
-
 </html>
