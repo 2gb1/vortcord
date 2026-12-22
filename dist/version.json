@@ -1,7 +1,7 @@
 {
-  "version": "xyn0j0q-1797939933002",
-  "hash": "xyn0j0q",
+  "version": "xyn3evk-1797940067600",
+  "hash": "xyn3evk",
   "author": "2gb1",
-  "message": "Fix mobile full-width chat/servers, Quests/Shop/Nitro/Friends drawer close, scrollable context menus, Studio themes, and Settings tab",
-  "updatedAt": "2026-12-22T11:45:33.001Z"
+  "message": "Prevent Android background restart and fix drawer background bleed-through",
+  "updatedAt": "2026-12-22T11:47:47.600Z"
 }

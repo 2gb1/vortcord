@@ -167,8 +167,13 @@ class MainActivity : AppCompatActivity() {
         configureWebView()
         registerBackNavigation()
 
-        val initialUrl = resolveStartUrl(intent)
-        webView.loadUrl(initialUrl)
+        if (savedInstanceState != null) {
+            webView.restoreState(savedInstanceState)
+            hideSplash()
+        } else {
+            val initialUrl = resolveStartUrl(intent)
+            webView.loadUrl(initialUrl)
+        }
 
         // Safety timeout so splash never stays stuck on slow networks
         mainHandler.postDelayed({ hideSplash() }, 6500)
@@ -221,6 +226,13 @@ class MainActivity : AppCompatActivity() {
         // Clean Desktop Chrome UA so Discord enables full WebRTC Voice Channels (Discord blocks voice on Mobile UA)
         settings.userAgentString = CHROME_UA
         WebView.setWebContentsDebuggingEnabled(true)
+
+        // Keep WebView renderer alive when switching to another app so vortcord does NOT restart on return!
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            try {
+                webView.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false)
+            } catch (_: Throwable) { }
+        }
 
         val cookies = CookieManager.getInstance()
         cookies.setAcceptCookie(true)
@@ -471,6 +483,19 @@ class MainActivity : AppCompatActivity() {
             } else {
                 stopService(intent)
             }
+        } catch (_: Throwable) { }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        webView.saveState(outState)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        try {
+            webView.onResume()
+            webView.resumeTimers()
         } catch (_: Throwable) { }
     }
 
