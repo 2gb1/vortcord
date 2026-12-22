@@ -27,9 +27,22 @@ class OtaUpdater(private val context: Context) {
     @Volatile
     private var cachedBytes: ByteArray? = null
 
+    private fun getApkLastUpdateTime(): Long {
+        return try {
+            @Suppress("DEPRECATION")
+            context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
+        } catch (_: Throwable) {
+            0L
+        }
+    }
+
     fun getBundleBytes(): ByteArray {
         cachedBytes?.let { return it }
         val bytes = try {
+            val apkUpdatedAt = getApkLastUpdateTime()
+            if (otaBundleFile.exists() && apkUpdatedAt > 0L && otaBundleFile.lastModified() < apkUpdatedAt) {
+                otaBundleFile.delete()
+            }
             if (otaBundleFile.exists() && otaBundleFile.length() > 10_000) {
                 otaBundleFile.readBytes()
             } else {

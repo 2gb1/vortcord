@@ -256,12 +256,21 @@ class MainActivity : AppCompatActivity() {
 
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
-                if (url != null && url.contains("discord.com")) {
-                    // Fallback: if HTML interception was skipped (e.g. redirect/SW cache), inject bundle via same-origin script tag
-                    view?.evaluateJavascript(
-                        "(function(){if(!window.__VORTCORD_MOBILE_LOADED__){var s=document.createElement('script');s.src='$BUNDLE_PATH';document.head.appendChild(s);}})();",
-                        null
-                    )
+                if (view != null && url != null && url.contains("discord.com")) {
+                    // Guaranteed CSP-bypassing fallback if HTML interception was skipped
+                    view.evaluateJavascript("Boolean(window.__VORTCORD_MOBILE_LOADED__)") { loaded ->
+                        if (loaded != "true") {
+                            ioExecutor.execute {
+                                val jsBytes = otaUpdater.getBundleBytes()
+                                if (jsBytes.isNotEmpty()) {
+                                    val jsText = String(jsBytes, Charsets.UTF_8)
+                                    mainHandler.post {
+                                        view.evaluateJavascript(jsText, null)
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
                 mainHandler.postDelayed({ hideSplash() }, 700)
             }
@@ -350,6 +359,9 @@ class MainActivity : AppCompatActivity() {
             }
 
             httpClient.newCall(reqBuilder.build()).execute().use { res ->
+                if (!res.isSuccessful) {
+                    return null
+                }
                 val contentType = res.header("Content-Type") ?: "text/html; charset=utf-8"
                 if (!contentType.contains("text/html", ignoreCase = true)) {
                     return null
