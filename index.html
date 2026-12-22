@@ -45,12 +45,155 @@
             min-height: 100vh;
             overflow-x: hidden;
             background:
-                radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 46%),
-                radial-gradient(circle at 88% 82%, color-mix(in srgb, var(--accent2) 20%, transparent), transparent 48%),
-                radial-gradient(circle at 50% 45%, rgba(239, 68, 68, 0.06), transparent 55%),
+                radial-gradient(circle at 14% 8%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 46%),
+                radial-gradient(circle at 86% 80%, color-mix(in srgb, var(--accent2) 22%, transparent), transparent 48%),
+                radial-gradient(circle at 50% 35%, rgba(239, 68, 68, 0.08), transparent 55%),
                 var(--bg);
         }
         a { color: inherit; text-decoration: none; }
+
+        /* Ambient Starfield Canvas */
+        #vortFx {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.72;
+        }
+
+        /* Cinematic vortcord Startup Intro */
+        #vortIntro {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: radial-gradient(circle at 50% 45%, rgba(139, 92, 246, 0.22), transparent 55%), #05050a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s;
+            cursor: pointer;
+        }
+        #vortIntro.out {
+            opacity: 0;
+            transform: scale(1.04);
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .intro-orb {
+            position: relative;
+            width: 104px;
+            height: 104px;
+            display: grid;
+            place-items: center;
+            animation: introPop 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .intro-orb::before {
+            content: "";
+            position: absolute;
+            inset: -14px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #5865f2, #a855f7, #ef4444, #5865f2);
+            filter: blur(22px);
+            opacity: 0.55;
+            animation: introSpin 3.6s linear infinite;
+        }
+        .intro-orb svg { position: relative; z-index: 1; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.75)); }
+        .intro-word {
+            display: flex;
+            gap: 4px;
+            direction: ltr;
+            font-size: clamp(38px, 8vw, 62px);
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+        .intro-word span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(22px) scale(0.85);
+            background: linear-gradient(135deg, #ffffff 0%, #e9d5ff 55%, #fca5a5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.45));
+            animation: letterRise 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: calc(var(--i) * 55ms + 120ms);
+        }
+        .intro-line {
+            width: 180px;
+            height: 3px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, #5865f2, #a855f7, #ef4444, transparent);
+            transform: scaleX(0);
+            animation: lineGrow 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
+        }
+        .intro-tag {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 3.5px;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeInSimple 0.45s ease 0.55s forwards;
+        }
+        @keyframes introPop { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+        @keyframes introSpin { to { transform: rotate(360deg); } }
+        @keyframes letterRise { to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes lineGrow { to { transform: scaleX(1); } }
+        @keyframes fadeInSimple { to { opacity: 1; } }
+
+        /* Hero Orb & Typed Caret */
+        .hero-orb {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 18px;
+            display: grid;
+            place-items: center;
+        }
+        .hero-orb::before {
+            content: "";
+            position: absolute;
+            inset: -12px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--accent2), var(--accent), #ef4444, var(--accent2));
+            filter: blur(22px);
+            opacity: 0.42;
+            animation: introSpin 7s linear infinite;
+        }
+        .hero-orb svg { position: relative; z-index: 1; }
+        .typed-line {
+            min-height: 28px;
+            font-size: 17px;
+            font-weight: 700;
+            color: #ddd6fe;
+            margin-bottom: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .caret {
+            display: inline-block;
+            width: 2px;
+            height: 18px;
+            background: var(--accent);
+            animation: blinkCaret 0.9s steps(1) infinite;
+        }
+        @keyframes blinkCaret { 50% { opacity: 0; } }
+
+        /* Card top glass sheen */
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 16%;
+            right: 16%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 60%, rgba(255,255,255,0.4)), transparent);
+            opacity: 0.55;
+            pointer-events: none;
+        }
+        .card.featured::before { opacity: 0.95; }
 
         /* Top Navigation Bar */
         .nav-wrap {
@@ -842,6 +985,32 @@
     </style>
 </head>
 <body>
+    <canvas id="vortFx" aria-hidden="true"></canvas>
+
+    <!-- Cinematic vortcord Intro -->
+    <div id="vortIntro" title="Click to skip">
+        <div class="intro-orb">
+            <svg width="86" height="86" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                    <linearGradient id="ig" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#5865f2"/>
+                        <stop offset="50%" stop-color="#a855f7"/>
+                        <stop offset="100%" stop-color="#ef4444"/>
+                    </linearGradient>
+                </defs>
+                <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#090910" stroke="url(#ig)" stroke-width="4"/>
+                <ellipse cx="32" cy="34" rx="20" ry="8" fill="none" stroke="url(#ig)" stroke-width="3" transform="rotate(-18 32 34)"/>
+                <path d="M19 18 L32 47 L45 18 L38.5 18 L32 33.5 L25.5 18 Z" fill="#fff"/>
+                <circle cx="49" cy="24" r="3" fill="#ef4444"/>
+            </svg>
+        </div>
+        <div class="intro-word" aria-label="vortcord">
+            <span style="--i:0">v</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">t</span><span style="--i:4">c</span><span style="--i:5">o</span><span style="--i:6">r</span><span style="--i:7">d</span>
+        </div>
+        <div class="intro-line"></div>
+        <div class="intro-tag">NEXT-GEN DISCORD SUITE</div>
+    </div>
+
     <!-- Sticky Navbar with Dedicated Rooms + EN/AR Language Switcher -->
     <div class="nav-wrap">
         <nav class="nav" aria-label="Main navigation">
@@ -879,8 +1048,17 @@
 
     <!-- Hero -->
     <header class="hero">
+        <div class="hero-orb">
+            <svg width="78" height="78" viewBox="0 0 64 64" aria-hidden="true">
+                <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#090910" stroke="url(#vg)" stroke-width="4"/>
+                <ellipse cx="32" cy="34" rx="20" ry="8" fill="none" stroke="url(#vg)" stroke-width="3" transform="rotate(-18 32 34)"/>
+                <path d="M19 18 L32 47 L45 18 L38.5 18 L32 33.5 L25.5 18 Z" fill="#fff"/>
+                <circle cx="49" cy="24" r="3" fill="#ef4444"/>
+            </svg>
+        </div>
         <div class="hero-badge"><i></i><span data-i18n="hero.badge">All-in-One Suite • Windows, Android & Web</span></div>
         <h1>vortcord</h1>
+        <div class="typed-line"><span id="typedTxt"></span><span class="caret"></span></div>
         <p data-i18n="hero.sub">Ultra-fast, lightweight Discord experience with 10 Studio themes, built-in Privacy Blur, Gaming Mode, and exclusive plugins — across Desktop, Android, and Browser.</p>
         <div class="hero-cta">
             <a class="btn primary dl" href="https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Setup.exe" data-i18n="hero.ctaWin">⚡ Download for Windows</a>
@@ -1719,6 +1897,79 @@
             renderThemes();
             applyLanguage();
             showRoom(location.hash.slice(1) || "desktop");
+
+            // Cinematic Startup Intro dismiss
+            const introEl = document.getElementById("vortIntro");
+            const closeIntro = () => introEl && introEl.classList.add("out");
+            if (introEl) {
+                introEl.onclick = closeIntro;
+                setTimeout(closeIntro, 1650);
+            }
+
+            // Animated Typed Hero Subtitle
+            const typedEl = document.getElementById("typedTxt");
+            const phrasesEn = [
+                "Fast, lightweight & built for power users.",
+                "10 live Studio themes & custom wallpapers.",
+                "Windows Desktop • Android APK • Web Extension.",
+                "21+ exclusive plugins & live vortcord ai."
+            ];
+            const phrasesAr = [
+                "سريع، خفيف، ومصمم لتجربة ديسكورد مثالية.",
+                "10 ثيمات Studio فخمة وخلفيات مخصصة.",
+                "ويندوز • أندرويد APK • إضافة المتصفح.",
+                "أكثر من 21 بلقن حصري + مساعد vortcord ai الحي."
+            ];
+            let pIdx = 0, cIdx = 0, del = false;
+            function tickTyped() {
+                const list = lang === "ar" ? phrasesAr : phrasesEn;
+                const full = list[pIdx % list.length];
+                cIdx += del ? -1 : 1;
+                if (typedEl) typedEl.textContent = full.slice(0, Math.max(0, cIdx));
+                let wait = del ? 28 : 48;
+                if (!del && cIdx >= full.length) { del = true; wait = 1800; }
+                else if (del && cIdx <= 0) { del = false; pIdx++; wait = 320; }
+                setTimeout(tickTyped, wait);
+            }
+            tickTyped();
+
+            // Lightweight Ambient Starfield Canvas
+            const cvs = document.getElementById("vortFx");
+            const ctx = cvs && cvs.getContext ? cvs.getContext("2d") : null;
+            if (cvs && ctx && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                const stars = [];
+                const resize = () => {
+                    cvs.width = window.innerWidth;
+                    cvs.height = window.innerHeight;
+                };
+                resize();
+                window.addEventListener("resize", resize, { passive: true });
+                for (let i = 0; i < 48; i++) {
+                    stars.push({
+                        x: Math.random() * cvs.width,
+                        y: Math.random() * cvs.height,
+                        r: Math.random() * 1.6 + 0.5,
+                        vx: (Math.random() - 0.5) * 0.22,
+                        vy: (Math.random() - 0.5) * 0.22,
+                        a: Math.random() * 0.55 + 0.2
+                    });
+                }
+                function drawStars() {
+                    if (!document.hidden) {
+                        ctx.clearRect(0, 0, cvs.width, cvs.height);
+                        for (const s of stars) {
+                            s.x = (s.x + s.vx + cvs.width) % cvs.width;
+                            s.y = (s.y + s.vy + cvs.height) % cvs.height;
+                            ctx.beginPath();
+                            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                            ctx.fillStyle = `rgba(216, 180, 254, ${s.a})`;
+                            ctx.fill();
+                        }
+                    }
+                    requestAnimationFrame(drawStars);
+                }
+                requestAnimationFrame(drawStars);
+            }
         })();
     </script>
 </body>
