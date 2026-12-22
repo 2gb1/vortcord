@@ -32,6 +32,8 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.ByteArrayInputStream
@@ -172,8 +174,9 @@ class MainActivity : AppCompatActivity() {
         settings.mediaPlaybackRequiresUserGesture = false
         settings.allowFileAccess = true
         settings.allowContentAccess = true
-        settings.loadWithOverviewMode = true
+        settings.loadWithOverviewMode = false
         settings.useWideViewPort = true
+        settings.textZoom = 100
         settings.builtInZoomControls = false
         settings.displayZoomControls = false
         settings.setSupportZoom(false)
@@ -189,6 +192,20 @@ class MainActivity : AppCompatActivity() {
         cookies.setAcceptThirdPartyCookies(webView, true)
 
         webView.addJavascriptInterface(VortcordJsBridge(), "VortcordMobile")
+
+        // Native Chromium document_start injection (guarantees vortcord hooks webpack BEFORE Discord boots)
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            val bundleBytes = otaUpdater.getBundleBytes()
+            if (bundleBytes.isNotEmpty()) {
+                try {
+                    WebViewCompat.addDocumentStartJavaScript(
+                        webView,
+                        String(bundleBytes, Charsets.UTF_8),
+                        setOf("https://discord.com", "https://ptb.discord.com", "https://canary.discord.com")
+                    )
+                } catch (_: Throwable) { }
+            }
+        }
 
         webView.webViewClient = object : WebViewClient() {
 
@@ -432,16 +449,19 @@ class MainActivity : AppCompatActivity() {
     private fun registerBackNavigation() {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (webView.canGoBack()) {
-                    webView.goBack()
-                    return
-                }
-                val now = System.currentTimeMillis()
-                if (now - lastBackPressAt < 2000L) {
-                    finish()
-                } else {
-                    lastBackPressAt = now
-                    Toast.makeText(this@MainActivity, "Press back again to exit vortcord", Toast.LENGTH_SHORT).show()
+                webView.evaluateJavascript("window.__VORTCORD_HANDLE_BACK__ ? window.__VORTCORD_HANDLE_BACK__() : false") { handled ->
+                    if (handled == "true") return@evaluateJavascript
+                    if (webView.canGoBack()) {
+                        webView.goBack()
+                        return@evaluateJavascript
+                    }
+                    val now = System.currentTimeMillis()
+                    if (now - lastBackPressAt < 2000L) {
+                        finish()
+                    } else {
+                        lastBackPressAt = now
+                        Toast.makeText(this@MainActivity, "Press back again to exit vortcord", Toast.LENGTH_SHORT).show()
+                    }
                 }
             }
         })
