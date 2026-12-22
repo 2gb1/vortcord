@@ -1,7 +1,7 @@
 {
-  "version": "xyme6ra-1797938890678",
-  "hash": "xyme6ra",
+  "version": "xyn0j0q-1797939933002",
+  "hash": "xyn0j0q",
   "author": "2gb1",
-  "message": "Fix Android mobile drawer, modal switching, Friends/dropdown layout, and 60fps performance",
-  "updatedAt": "2026-12-22T11:28:10.677Z"
+  "message": "Fix mobile full-width chat/servers, Quests/Shop/Nitro/Friends drawer close, scrollable context menus, Studio themes, and Settings tab",
+  "updatedAt": "2026-12-22T11:45:33.001Z"
 }
