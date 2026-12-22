@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">vortcord</string>
+    <string name="splash_subtitle">Starting vortcord...</string>
+    <string name="splash_tag">MOBILE EDITION</string>
+    <string name="voice_channel_name">vortcord Voice</string>
+    <string name="voice_active_title">vortcord • Voice Connected</string>
+    <string name="voice_active_text">Tap to return to your voice channel</string>
+</resources>

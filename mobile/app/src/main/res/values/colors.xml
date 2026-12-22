@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="vort_bg">#090912</color>
+    <color name="vort_surface">#121220</color>
+    <color name="vort_accent">#A855F7</color>
+    <color name="vort_indigo">#5865F2</color>
+    <color name="vort_crimson">#EF4444</color>
+    <color name="vort_text">#F4F4F5</color>
+    <color name="vort_muted">#94A3B8</color>
+</resources>

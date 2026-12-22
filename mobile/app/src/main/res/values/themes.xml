@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Vortcord" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/vort_bg</item>
+        <item name="android:statusBarColor">@color/vort_bg</item>
+        <item name="android:navigationBarColor">@color/vort_bg</item>
+        <item name="colorPrimary">@color/vort_indigo</item>
+        <item name="colorPrimaryDark">@color/vort_bg</item>
+        <item name="colorAccent">@color/vort_accent</item>
+    </style>
+</resources>

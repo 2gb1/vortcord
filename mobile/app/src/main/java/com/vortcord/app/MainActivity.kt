@@ -1,0 +1,508 @@
+package com.vortcord.app
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.app.ActivityManager
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.Color
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
+import android.view.View
+import android.webkit.CookieManager
+import android.webkit.JavascriptInterface
+import android.webkit.PermissionRequest
+import android.webkit.ValueCallback
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.LinearLayout
+import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import java.io.ByteArrayInputStream
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+
+class MainActivity : AppCompatActivity() {
+
+    companion object {
+        private const val DISCORD_APP_URL = "https://discord.com/app"
+        private const val LOCAL_BUNDLE_HOST = "vortcord.local"
+        private const val LOCAL_BUNDLE_URL = "https://vortcord.local/vortcordMobile.js"
+        private const val INJECT_TAG = "<script src=\"$LOCAL_BUNDLE_URL\"></script>"
+    }
+
+    private lateinit var webView: WebView
+    private lateinit var splashOverlay: LinearLayout
+    private lateinit var otaUpdater: OtaUpdater
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val ioExecutor = Executors.newSingleThreadExecutor()
+
+    private var filePathCallback: ValueCallback<Array<Uri>>? = null
+    private var pendingWebPermission: PermissionRequest? = null
+    private var splashHidden = false
+    private var lastBackPressAt = 0L
+
+    private val httpClient: OkHttpClient = OkHttpClient.Builder()
+        .connectTimeout(15, TimeUnit.SECONDS)
+        .readTimeout(20, TimeUnit.SECONDS)
+        .followRedirects(true)
+        .build()
+
+    private val fileChooserLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        val cb = filePathCallback
+        filePathCallback = null
+        if (cb == null) return@registerForActivityResult
+
+        val data = result.data
+        val uris = mutableListOf<Uri>()
+        if (result.resultCode == RESULT_OK && data != null) {
+            data.clipData?.let { clip ->
+                for (i in 0 until clip.itemCount) {
+                    clip.getItemAt(i)?.uri?.let { uris.add(it) }
+                }
+            } ?: data.data?.let { uris.add(it) }
+        }
+        cb.onReceiveValue(if (uris.isEmpty()) null else uris.toTypedArray())
+    }
+
+    private val permissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { grants ->
+        val req = pendingWebPermission
+        pendingWebPermission = null
+        if (req != null) {
+            val grantedResources = req.resources.filter { res ->
+                when (res) {
+                    PermissionRequest.RESOURCE_AUDIO_CAPTURE -> grants[Manifest.permission.RECORD_AUDIO] == true
+                    PermissionRequest.RESOURCE_VIDEO_CAPTURE -> grants[Manifest.permission.CAMERA] == true
+                    else -> true
+                }
+            }
+            if (grantedResources.isNotEmpty()) {
+                req.grant(grantedResources.toTypedArray())
+            } else {
+                req.deny()
+            }
+        }
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        window.statusBarColor = Color.parseColor("#090912")
+        window.navigationBarColor = Color.parseColor("#090912")
+
+        otaUpdater = OtaUpdater(applicationContext)
+        webView = findViewById(R.id.vortWebView)
+        splashOverlay = findViewById(R.id.splashOverlay)
+
+        // Pre-warm bundled JS bytes off the UI thread
+        ioExecutor.execute {
+            otaUpdater.getBundleBytes()
+        }
+
+        configureWebView()
+        registerBackNavigation()
+
+        val initialUrl = resolveStartUrl(intent)
+        webView.loadUrl(initialUrl)
+
+        // Safety timeout so splash never stays stuck on slow networks
+        mainHandler.postDelayed({ hideSplash() }, 6500)
+
+        // Check GitHub for silent OTA plugin/UI updates after boot settles
+        mainHandler.postDelayed({
+            ioExecutor.execute {
+                otaUpdater.checkAndDownloadUpdate()
+            }
+        }, 9000)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        val url = resolveStartUrl(intent)
+        if (url != DISCORD_APP_URL) {
+            webView.loadUrl(url)
+        }
+    }
+
+    private fun resolveStartUrl(intent: Intent?): String {
+        val data = intent?.data?.toString()
+        if (!data.isNullOrBlank() && (data.startsWith("https://discord.com") || data.startsWith("https://discord.gg"))) {
+            return data
+        }
+        return DISCORD_APP_URL
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private fun configureWebView() {
+        webView.setBackgroundColor(Color.parseColor("#090912"))
+        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null)
+
+        val settings = webView.settings
+        settings.javaScriptEnabled = true
+        settings.domStorageEnabled = true
+        settings.databaseEnabled = true
+        settings.mediaPlaybackRequiresUserGesture = false
+        settings.allowFileAccess = true
+        settings.allowContentAccess = true
+        settings.loadWithOverviewMode = true
+        settings.useWideViewPort = true
+        settings.builtInZoomControls = false
+        settings.displayZoomControls = false
+        settings.setSupportZoom(false)
+        settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
+        settings.cacheMode = WebSettings.LOAD_DEFAULT
+
+        // Clean Chrome User-Agent without "; wv" token so Discord loads full WebRTC & app features
+        val defaultUa = settings.userAgentString ?: ""
+        settings.userAgentString = defaultUa
+            .replace("; wv", "")
+            .replace("Version/4.0 ", "")
+
+        val cookies = CookieManager.getInstance()
+        cookies.setAcceptCookie(true)
+        cookies.setAcceptThirdPartyCookies(webView, true)
+
+        webView.addJavascriptInterface(VortcordJsBridge(), "VortcordMobile")
+
+        webView.webViewClient = object : WebViewClient() {
+
+            override fun shouldInterceptRequest(view: WebView?, request: WebResourceRequest?): WebResourceResponse? {
+                val uri = request?.url ?: return null
+                val url = uri.toString()
+                val host = uri.host?.lowercase() ?: ""
+
+                // 1) Serve local vortcordMobile.js bundle instantaneously
+                if (host == LOCAL_BUNDLE_HOST && uri.path == "/vortcordMobile.js") {
+                    val bytes = otaUpdater.getBundleBytes()
+                    val headers = mapOf(
+                        "Access-Control-Allow-Origin" to "*",
+                        "Cache-Control" to "no-store"
+                    )
+                    return WebResourceResponse(
+                        "application/javascript",
+                        "utf-8",
+                        200,
+                        "OK",
+                        headers,
+                        ByteArrayInputStream(bytes)
+                    )
+                }
+
+                // 2) Block telemetry & analytics to save battery, data, and RAM
+                if (isBlockedTelemetry(host, uri.path ?: "")) {
+                    return WebResourceResponse(
+                        "text/plain",
+                        "utf-8",
+                        204,
+                        "No Content",
+                        emptyMap(),
+                        ByteArrayInputStream(ByteArray(0))
+                    )
+                }
+
+                // 3) Intercept main Discord HTML document, strip CSP, and inject vortcord before webpack runs
+                if (
+                    request.isForMainFrame &&
+                    request.method.equals("GET", ignoreCase = true) &&
+                    (host == "discord.com" || host == "ptb.discord.com" || host == "canary.discord.com")
+                ) {
+                    return interceptAndInjectDiscordHtml(url, request)
+                }
+
+                return null
+            }
+
+            override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
+                val uri = request?.url ?: return false
+                val host = uri.host?.lowercase() ?: return false
+                if (
+                    host == "discord.com" ||
+                    host.endsWith(".discord.com") ||
+                    host == "discord.gg" ||
+                    host == "discordapp.com" ||
+                    host.endsWith(".discordapp.com")
+                ) {
+                    return false
+                }
+                openExternalUrl(uri.toString())
+                return true
+            }
+
+            override fun onPageFinished(view: WebView?, url: String?) {
+                super.onPageFinished(view, url)
+                mainHandler.postDelayed({ hideSplash() }, 700)
+            }
+        }
+
+        webView.webChromeClient = object : WebChromeClient() {
+            override fun onPermissionRequest(request: PermissionRequest?) {
+                if (request == null) return
+                mainHandler.post {
+                    val needed = mutableListOf<String>()
+                    for (res in request.resources) {
+                        if (res == PermissionRequest.RESOURCE_AUDIO_CAPTURE &&
+                            ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED
+                        ) {
+                            needed.add(Manifest.permission.RECORD_AUDIO)
+                        }
+                        if (res == PermissionRequest.RESOURCE_VIDEO_CAPTURE &&
+                            ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
+                        ) {
+                            needed.add(Manifest.permission.CAMERA)
+                        }
+                    }
+
+                    if (needed.isEmpty()) {
+                        request.grant(request.resources)
+                    } else {
+                        pendingWebPermission = request
+                        permissionLauncher.launch(needed.toTypedArray())
+                    }
+                }
+            }
+
+            override fun onShowFileChooser(
+                webView: WebView?,
+                filePathCallback: ValueCallback<Array<Uri>>?,
+                fileChooserParams: FileChooserParams?
+            ): Boolean {
+                this@MainActivity.filePathCallback?.onReceiveValue(null)
+                this@MainActivity.filePathCallback = filePathCallback
+                return try {
+                    val intent = fileChooserParams?.createIntent() ?: Intent(Intent.ACTION_GET_CONTENT).apply {
+                        addCategory(Intent.CATEGORY_OPENABLE)
+                        type = "*/*"
+                        putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+                    }
+                    fileChooserLauncher.launch(intent)
+                    true
+                } catch (_: Throwable) {
+                    this@MainActivity.filePathCallback = null
+                    false
+                }
+            }
+        }
+    }
+
+    private fun isBlockedTelemetry(host: String, path: String): Boolean {
+        if (host.endsWith("sentry.io") || host.endsWith("google-analytics.com") || host.endsWith("doubleclick.net")) {
+            return true
+        }
+        if (host.endsWith("discord.com") && (path.contains("/science") || path.contains("/metrics") || path.contains("/track"))) {
+            return true
+        }
+        return false
+    }
+
+    private fun interceptAndInjectDiscordHtml(url: String, request: WebResourceRequest): WebResourceResponse? {
+        return try {
+            val reqBuilder = Request.Builder().url(url)
+            val cookies = CookieManager.getInstance().getCookie(url)
+            if (!cookies.isNullOrBlank()) {
+                reqBuilder.header("Cookie", cookies)
+            }
+            request.requestHeaders?.forEach { (k, v) ->
+                if (!k.equals("Accept-Encoding", ignoreCase = true) && !k.equals("Host", ignoreCase = true)) {
+                    reqBuilder.header(k, v)
+                }
+            }
+
+            httpClient.newCall(reqBuilder.build()).execute().use { res ->
+                val contentType = res.header("Content-Type") ?: "text/html; charset=utf-8"
+                if (!contentType.contains("text/html", ignoreCase = true)) {
+                    return null
+                }
+
+                // Persist any Set-Cookie headers from Discord
+                val cookieMgr = CookieManager.getInstance()
+                res.headers("Set-Cookie").forEach { cookieMgr.setCookie(url, it) }
+
+                val rawHtml = res.body?.string() ?: return null
+                val injectedHtml = when {
+                    rawHtml.contains("<head>", ignoreCase = true) ->
+                        rawHtml.replaceFirst(Regex("<head>", RegexOption.IGNORE_CASE), "<head>$INJECT_TAG")
+                    rawHtml.contains("<head ", ignoreCase = true) ->
+                        rawHtml.replaceFirst(Regex("<head[^>]*>", RegexOption.IGNORE_CASE)) { "${it.value}$INJECT_TAG" }
+                    else -> "$INJECT_TAG$rawHtml"
+                }
+
+                val cleanHeaders = mutableMapOf<String, String>()
+                for (name in res.headers.names()) {
+                    val lower = name.lowercase()
+                    if (
+                        lower == "content-security-policy" ||
+                        lower == "content-security-policy-report-only" ||
+                        lower == "x-frame-options" ||
+                        lower == "content-encoding" ||
+                        lower == "content-length" ||
+                        lower == "transfer-encoding"
+                    ) continue
+                    res.header(name)?.let { cleanHeaders[name] = it }
+                }
+
+                WebResourceResponse(
+                    "text/html",
+                    "utf-8",
+                    res.code,
+                    res.message.ifBlank { "OK" },
+                    cleanHeaders,
+                    ByteArrayInputStream(injectedHtml.toByteArray(Charsets.UTF_8))
+                )
+            }
+        } catch (_: Throwable) {
+            null
+        }
+    }
+
+    private fun hideSplash() {
+        if (splashHidden) return
+        splashHidden = true
+        mainHandler.post {
+            splashOverlay.animate()
+                .alpha(0f)
+                .setDuration(240)
+                .withEndAction {
+                    splashOverlay.visibility = View.GONE
+                }
+                .start()
+        }
+    }
+
+    private fun openExternalUrl(url: String) {
+        try {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+            startActivity(intent)
+        } catch (_: Throwable) { }
+    }
+
+    private fun registerBackNavigation() {
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (webView.canGoBack()) {
+                    webView.goBack()
+                    return
+                }
+                val now = System.currentTimeMillis()
+                if (now - lastBackPressAt < 2000L) {
+                    finish()
+                } else {
+                    lastBackPressAt = now
+                    Toast.makeText(this@MainActivity, "Press back again to exit vortcord", Toast.LENGTH_SHORT).show()
+                }
+            }
+        })
+    }
+
+    private fun updateVoiceService(active: Boolean) {
+        val intent = Intent(this, VoiceKeepAliveService::class.java)
+        try {
+            if (active) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    startForegroundService(intent)
+                } else {
+                    startService(intent)
+                }
+            } else {
+                stopService(intent)
+            }
+        } catch (_: Throwable) { }
+    }
+
+    override fun onDestroy() {
+        updateVoiceService(false)
+        ioExecutor.shutdownNow()
+        webView.destroy()
+        super.onDestroy()
+    }
+
+    inner class VortcordJsBridge {
+        @JavascriptInterface
+        fun getVersion(): String = "1.0.0"
+
+        @JavascriptInterface
+        fun openExternal(url: String) {
+            mainHandler.post { openExternalUrl(url) }
+        }
+
+        @JavascriptInterface
+        fun vibrate(ms: Long) {
+            try {
+                val dur = ms.coerceIn(5L, 80L)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    val vm = getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager
+                    vm.defaultVibrator.vibrate(VibrationEffect.createOneShot(dur, VibrationEffect.DEFAULT_AMPLITUDE))
+                } else {
+                    @Suppress("DEPRECATION")
+                    val vib = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        vib.vibrate(VibrationEffect.createOneShot(dur, VibrationEffect.DEFAULT_AMPLITUDE))
+                    } else {
+                        @Suppress("DEPRECATION")
+                        vib.vibrate(dur)
+                    }
+                }
+            } catch (_: Throwable) { }
+        }
+
+        @JavascriptInterface
+        fun notifyReady() {
+            hideSplash()
+        }
+
+        @JavascriptInterface
+        fun checkOtaUpdate(): String {
+            return otaUpdater.checkAndDownloadUpdate()
+        }
+
+        @JavascriptInterface
+        fun applyOtaUpdate(): Boolean {
+            mainHandler.post { webView.reload() }
+            return true
+        }
+
+        @JavascriptInterface
+        fun reloadApp() {
+            mainHandler.post { webView.reload() }
+        }
+
+        @JavascriptInterface
+        fun getRamMb(): Int {
+            return try {
+                val am = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+                val pids = intArrayOf(android.os.Process.myPid())
+                val mem = am.getProcessMemoryInfo(pids)
+                if (mem.isNotEmpty()) mem[0].totalPss / 1024 else 0
+            } catch (_: Throwable) {
+                0
+            }
+        }
+
+        @JavascriptInterface
+        fun setVoiceActive(active: Boolean) {
+            mainHandler.post { updateVoiceService(active) }
+        }
+    }
+}

@@ -1,0 +1,76 @@
+name: Build vortcord Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - "mobile/**"
+      - "dist/vortcordMobile.js"
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ensure latest vortcordMobile.js is bundled in assets
+        run: |
+          mkdir -p mobile/app/src/main/assets/vortcord
+          if [ -f dist/vortcordMobile.js ]; then
+            cp dist/vortcordMobile.js mobile/app/src/main/assets/vortcord/vortcordMobile.js
+          fi
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Generate Release Signing Keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore /tmp/vortcord-release.jks \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -alias vortcord \
+            -storepass vortcord2gb1 -keypass vortcord2gb1 \
+            -dname "CN=vortcord, OU=Mobile, O=2gb1, L=Riyadh, C=SA"
+
+      - name: Build Signed Release APK
+        working-directory: mobile
+        env:
+          VORTCORD_KEYSTORE_PATH: /tmp/vortcord-release.jks
+          VORTCORD_KEYSTORE_PASS: vortcord2gb1
+          VORTCORD_KEY_ALIAS: vortcord
+          VORTCORD_KEY_PASS: vortcord2gb1
+        run: gradle :app:assembleRelease --no-daemon
+
+      - name: Rename APK
+        run: cp mobile/app/build/outputs/apk/release/app-release.apk vortcord-Android.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vortcord-Android-APK
+          path: vortcord-Android.apk
+
+      - name: Attach APK to Latest GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          LATEST_TAG=$(gh release list --limit 1 --json tagName --jq '.[0].tagName' || echo "")
+          if [ -z "$LATEST_TAG" ]; then
+            gh release create v1.0.0 vortcord-Android.apk --title "vortcord v1.0.0" --notes "vortcord Desktop & Android Release"
+          else
+            gh release upload "$LATEST_TAG" vortcord-Android.apk --clobber
+          fi
