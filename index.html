@@ -2393,28 +2393,31 @@
         .vai-typing span:nth-child(2) { animation-delay: 0.15s; }
         .vai-typing span:nth-child(3) { animation-delay: 0.3s; }
         .vai-chips {
-            display: flex;
-            gap: 6px;
-            overflow-x: auto;
-            scrollbar-width: none;
-            padding: 6px 14px 10px;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 7px;
+            padding: 8px 12px 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(12, 12, 22, 0.55);
         }
-        .vai-chips::-webkit-scrollbar { display: none; }
+        .vai-chips.hidden { display: none; }
         .vai-chip {
-            padding: 6px 12px;
-            border-radius: 999px;
-            border: 1px solid rgba(168, 85, 247, 0.32);
-            background: rgba(168, 85, 247, 0.1);
+            padding: 8px 10px;
+            border-radius: 11px;
+            border: 1px solid rgba(168, 85, 247, 0.28);
+            background: rgba(168, 85, 247, 0.09);
             color: #e9d5ff;
             font-size: 11.5px;
             font-weight: 600;
+            text-align: center;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
             cursor: pointer;
             transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
         }
         .vai-chip:hover { background: rgba(168, 85, 247, 0.24); border-color: rgba(192, 132, 252, 0.65); color: #fff; }
-        .vai-chip:active { transform: scale(0.96); }
+        .vai-chip:active { transform: scale(0.97); }
         .vai-form {
             display: flex;
             align-items: center;
@@ -2503,7 +2506,6 @@
             <button type="button" class="vai-chip" data-q="كيف أحمّل تطبيق vortcord على ويندوز؟">⚡ تحميل ويندوز</button>
             <button type="button" class="vai-chip" data-q="كيف أحمّل على الأندرويد؟">📱 أندرويد APK</button>
             <button type="button" class="vai-chip" data-q="كيف أثبّت إضافة المتصفح على كروم أو بريف؟">🌐 نسخة المتصفح</button>
-            <button type="button" class="vai-chip" data-q="وش أقوى المميزات والبلقنات في vortcord؟">✨ المميزات</button>
             <button type="button" class="vai-chip" data-q="طلع لي تحذير Windows SmartScreen أو مشكلة بالتثبيت">🛠️ حل المشاكل</button>
         </div>
 
@@ -2606,6 +2608,7 @@
             async function sendQuestion(text) {
                 const clean = text.trim();
                 if (!clean) return;
+                chips.classList.add("hidden");
                 appendMsg("user", formatMsg(clean));
                 history.push({ role: "user", content: clean });
                 input.value = "";
@@ -2659,6 +2662,7 @@
             clearBtn.onclick = () => {
                 history.length = 0;
                 msgsEl.innerHTML = "";
+                chips.classList.remove("hidden");
                 greet();
             };
             form.onsubmit = e => {
