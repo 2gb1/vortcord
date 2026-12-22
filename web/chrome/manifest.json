@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "vortcord",
+  "version": "1.0.0",
+  "description": "vortcord Web Edition — All your custom plugins, Studio themes, VIP Access & more right inside Discord Web.",
+  "icons": {
+    "128": "icon.png"
+  },
+  "permissions": [
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "*://*.discord.com/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "vortcord_csp",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://discord.com/*",
+        "*://ptb.discord.com/*",
+        "*://canary.discord.com/*"
+      ],
+      "js": [
+        "vortcordWeb.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}
