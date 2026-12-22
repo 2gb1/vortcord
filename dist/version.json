@@ -1,7 +1,7 @@
 {
-  "version": "xyb6hil-1797920055597",
-  "hash": "xyb6hil",
+  "version": "xybe8pl-1797920417433",
+  "hash": "xybe8pl",
   "author": "2gb1",
-  "message": "Fix FollowUser/PullUser voice tracking + polish Mobile UI",
-  "updatedAt": "2026-12-22T06:14:15.589Z"
+  "message": "Enable full WebRTC Voice Channels on Android APK (Desktop Chrome UA)",
+  "updatedAt": "2026-12-22T06:20:17.423Z"
 }

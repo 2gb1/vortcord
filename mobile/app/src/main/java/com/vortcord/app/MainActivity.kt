@@ -178,11 +178,9 @@ class MainActivity : AppCompatActivity() {
         settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
         settings.cacheMode = WebSettings.LOAD_DEFAULT
 
-        // Clean Chrome User-Agent without "; wv" token so Discord loads full WebRTC & app features
-        val defaultUa = settings.userAgentString ?: ""
-        settings.userAgentString = defaultUa
-            .replace("; wv", "")
-            .replace("Version/4.0 ", "")
+        // Use clean Desktop Chrome UA so Discord enables full WebRTC Voice Channels (Discord blocks voice on Mobile UA)
+        settings.userAgentString =
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
         val cookies = CookieManager.getInstance()
         cookies.setAcceptCookie(true)
