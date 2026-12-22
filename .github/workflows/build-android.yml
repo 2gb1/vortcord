@@ -46,6 +46,12 @@ jobs:
             -storepass vortcord2gb1 -keypass vortcord2gb1 \
             -dname "CN=vortcord, OU=Mobile, O=2gb1, L=Riyadh, C=SA"
 
+      - name: Accept Android SDK Licenses
+        run: |
+          if [ -n "$ANDROID_HOME" ] && [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          fi
+
       - name: Build Signed Release APK
         working-directory: mobile
         env:
@@ -53,7 +59,13 @@ jobs:
           VORTCORD_KEYSTORE_PASS: vortcord2gb1
           VORTCORD_KEY_ALIAS: vortcord
           VORTCORD_KEY_PASS: vortcord2gb1
-        run: gradle :app:assembleRelease --no-daemon
+        run: |
+          set -o pipefail
+          gradle :app:assembleRelease --no-daemon --stacktrace 2>&1 | tee /tmp/gradle-build.log || {
+            ERR=$(grep -E "e: file:|FAILURE:|What went wrong:|Execution failed|error:" /tmp/gradle-build.log | tail -n 15 | tr '\n' ' ')
+            echo "::error::Gradle failed: $ERR"
+            exit 1
+          }
 
       - name: Rename APK
         run: cp mobile/app/build/outputs/apk/release/app-release.apk vortcord-Android.apk

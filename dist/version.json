@@ -1,7 +1,7 @@
 {
-  "version": "xy7kzsm-1797914014006",
-  "hash": "xy7kzsm",
+  "version": "xy7z5jg-1797914674636",
+  "hash": "xy7z5jg",
   "author": "2gb1",
-  "message": "Add vortcord Android app (vortcord.apk) + GitHub Actions auto-builder",
-  "updatedAt": "2026-12-22T04:33:34.001Z"
+  "message": "Fix Android SDK 34 compatibility and API check for APK build",
+  "updatedAt": "2026-12-22T04:44:34.635Z"
 }

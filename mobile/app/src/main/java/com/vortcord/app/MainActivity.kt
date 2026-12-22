@@ -75,11 +75,14 @@ class MainActivity : AppCompatActivity() {
         val data = result.data
         val uris = mutableListOf<Uri>()
         if (result.resultCode == RESULT_OK && data != null) {
-            data.clipData?.let { clip ->
+            val clip = data.clipData
+            if (clip != null) {
                 for (i in 0 until clip.itemCount) {
                     clip.getItemAt(i)?.uri?.let { uris.add(it) }
                 }
-            } ?: data.data?.let { uris.add(it) }
+            } else {
+                data.data?.let { uris.add(it) }
+            }
         }
         cb.onReceiveValue(if (uris.isEmpty()) null else uris.toTypedArray())
     }
