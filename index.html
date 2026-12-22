@@ -52,14 +52,106 @@
         }
         a { color: inherit; text-decoration: none; }
 
-        /* Ambient Starfield Canvas */
+        /* Ambient Starfield & Mouse Sparks Canvas */
         #vortFx {
             position: fixed;
             inset: 0;
-            z-index: -1;
+            z-index: 0;
             pointer-events: none;
-            opacity: 0.72;
+            opacity: 0.85;
         }
+        /* Smooth Ambient Mouse Spotlight Aura */
+        #vortAura {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            background: radial-gradient(circle, color-mix(in srgb, var(--accent) 20%, transparent) 0%, color-mix(in srgb, var(--accent2) 9%, transparent) 40%, transparent 72%);
+            transform: translate3d(-999px, -999px, 0);
+            will-change: transform;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        .nav-wrap, .hero, main, footer { position: relative; z-index: 2; }
+        /* Interactive Card Cursor Spotlight */
+        .card, .plug-card, .stat-card {
+            --mx: 50%;
+            --my: 50%;
+            overflow: hidden;
+        }
+        .card::after, .plug-card::after, .stat-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(280px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 18%, transparent), transparent 68%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+        }
+        .card:hover::after, .plug-card:hover::after, .stat-card:hover::after {
+            opacity: 1;
+        }
+        /* Topbar Mini Icon Buttons & Quick Settings Popover */
+        .nav-ico {
+            width: 36px;
+            height: 36px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.05);
+            color: #e4e4e7;
+            font-size: 14px;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+        }
+        .nav-ico:hover {
+            background: rgba(168, 85, 247, 0.22);
+            border-color: rgba(168, 85, 247, 0.55);
+            color: #fff;
+        }
+        .nav-ico:active { transform: scale(0.94); }
+        #fxPop {
+            position: fixed;
+            top: 72px;
+            right: 24px;
+            z-index: 120;
+            width: 260px;
+            padding: 16px;
+            border-radius: 18px;
+            background: rgba(13, 13, 24, 0.96);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(18px);
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+        }
+        #fxPop.open { display: flex; animation: vaiPop 0.18s ease; }
+        #fxPop h5 { font-size: 13px; font-weight: 800; color: #fff; }
+        .fx-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12.5px;
+            color: #d4d4d8;
+            cursor: pointer;
+        }
+        .fx-row input { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+        .fx-dots { display: flex; gap: 7px; flex-wrap: wrap; }
+        .fx-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: transform 0.12s ease;
+        }
+        .fx-dot:hover { transform: scale(1.14); }
 
         /* Cinematic vortcord Startup Intro */
         #vortIntro {
@@ -986,6 +1078,7 @@
 </head>
 <body>
     <canvas id="vortFx" aria-hidden="true"></canvas>
+    <div id="vortAura" aria-hidden="true"></div>
 
     <!-- Cinematic vortcord Intro -->
     <div id="vortIntro" title="Click to skip">
@@ -1041,9 +1134,20 @@
             </div>
 
             <div class="nav-right">
+                <button id="shareBtn" class="nav-ico" type="button" title="Copy Website Link">🔗</button>
+                <button id="fxBtn" class="nav-ico" type="button" title="Visual Effects & Colors">⚙️</button>
                 <button id="langToggle" class="lang-btn" type="button" title="Switch Language">🌐 العربية</button>
             </div>
         </nav>
+    </div>
+
+    <!-- Quick Visual Effects Popover -->
+    <div id="fxPop" role="dialog" aria-label="Site Effects">
+        <h5 data-i18n="fx.title">✨ Visual Effects & Accent</h5>
+        <div class="fx-dots" id="fxDots"></div>
+        <label class="fx-row"><span data-i18n="fx.sparks">Mouse Glow & Sparks</span><input type="checkbox" id="chkSparks" checked /></label>
+        <label class="fx-row"><span data-i18n="fx.tilt">3D Card Tilt</span><input type="checkbox" id="chkTilt" checked /></label>
+        <label class="fx-row"><span data-i18n="fx.sound">UI Click Sounds</span><input type="checkbox" id="chkSound" /></label>
     </div>
 
     <!-- Hero -->
@@ -1067,10 +1171,10 @@
             <button class="btn" type="button" data-go="plugins" data-i18n="hero.ctaPlug">🧩 Explore Plugins</button>
         </div>
         <div class="stats-bar">
+            <div class="stat-card"><b id="statVisits">…</b><span data-i18n="stat.visits">Site Visitors</span></div>
             <div class="stat-card"><b id="statPlugins">21+</b><span data-i18n="stat.plugins">Custom Plugins</span></div>
-            <div class="stat-card"><b>4</b><span data-i18n="stat.platforms">Platforms Ready</span></div>
             <div class="stat-card"><b id="statVer">v1.0</b><span id="statDate" data-i18n="stat.updated">Latest Release</span></div>
-            <div class="stat-card"><b>10</b><span data-i18n="stat.themes">Studio Themes</span></div>
+            <div class="stat-card"><b>4</b><span data-i18n="stat.platforms">Platforms Ready</span></div>
         </div>
     </header>
 
@@ -1168,7 +1272,7 @@
                         <li data-i18n="mob.i3">Open discord.com/app in Safari and enjoy all plugins</li>
                     </ul>
                     <div class="btn-row">
-                        <a class="btn primary dl" href="vortcord.user.js" data-i18n="mob.btnIos">⚡ Get vortcord.user.js</a>
+                        <a class="btn primary dl" href="vortcord.user.js" target="_blank" rel="noopener" data-i18n="mob.btnIos">⚡ Get vortcord.user.js</a>
                     </div>
                 </div>
             </div>
@@ -1200,7 +1304,7 @@
                     <h3 data-i18n="web.tmTitle">Tampermonkey Userscript</h3>
                     <p data-i18n="web.tmDesc">Already use Tampermonkey or Violentmonkey? Click once to install vortcord Web — it updates itself automatically whenever we ship new features.</p>
                     <div class="btn-row">
-                        <a class="btn primary dl" href="vortcord.user.js" data-i18n="web.btnTm">⚡ Install Userscript</a>
+                        <a class="btn primary dl" href="vortcord.user.js" target="_blank" rel="noopener" data-i18n="web.btnTm">⚡ Install Userscript</a>
                     </div>
                 </div>
             </div>
@@ -1363,7 +1467,12 @@
                     "hero.ctaMob": "📱 Android APK",
                     "hero.ctaWeb": "🌐 Browser Extension",
                     "hero.ctaPlug": "🧩 Explore Plugins",
+                    "stat.visits": "Site Visitors",
                     "stat.plugins": "Custom Plugins",
+                    "fx.title": "✨ Visual Effects & Accent",
+                    "fx.sparks": "Mouse Glow & Sparks",
+                    "fx.tilt": "3D Card Tilt",
+                    "fx.sound": "UI Click Sounds",
                     "stat.platforms": "Platforms Ready",
                     "stat.updated": "Latest Release",
                     "stat.themes": "Studio Themes",
@@ -1468,7 +1577,12 @@
                     "hero.ctaMob": "📱 أندرويد APK",
                     "hero.ctaWeb": "🌐 إضافة المتصفح",
                     "hero.ctaPlug": "🧩 تصفّح البلقنات",
+                    "stat.visits": "زائر للموقع",
                     "stat.plugins": "بلقن حصري",
+                    "fx.title": "✨ المؤثرات والألوان",
+                    "fx.sparks": "توهّج وشرارات الماوس",
+                    "fx.tilt": "ميلان الكروت 3D",
+                    "fx.sound": "أصوات الضغط",
                     "stat.platforms": "منصات جاهزة",
                     "stat.updated": "آخر إصدار",
                     "stat.themes": "ثيمات Studio",
@@ -1933,7 +2047,137 @@
             }
             tickTyped();
 
-            // Lightweight Ambient Starfield Canvas
+            // Live Visitor Counter
+            fetch("https://api.counterapi.dev/v1/vortcord-2gb1/visits/up")
+                .then(r => r.ok ? r.json() : null)
+                .then(j => {
+                    if (j && typeof j.count === "number") {
+                        document.getElementById("statVisits").textContent = j.count.toLocaleString();
+                    }
+                })
+                .catch(() => { document.getElementById("statVisits").textContent = "1K+"; });
+
+            // Quick Share & Effects Popover
+            let sparksOn = true;
+            let tiltOn = true;
+            let soundOn = false;
+
+            function playClickPop() {
+                if (!soundOn) return;
+                try {
+                    const ac = new AudioContext();
+                    const o = ac.createOscillator();
+                    const g = ac.createGain();
+                    o.type = "sine";
+                    o.frequency.setValueAtTime(620, ac.currentTime);
+                    o.frequency.exponentialRampToValueAtTime(920, ac.currentTime + 0.05);
+                    g.gain.setValueAtTime(0.05, ac.currentTime);
+                    g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.07);
+                    o.connect(g); g.connect(ac.destination);
+                    o.start(); o.stop(ac.currentTime + 0.08);
+                    setTimeout(() => ac.close().catch(() => { }), 150);
+                } catch { }
+            }
+            document.addEventListener("click", e => {
+                if (e.target && e.target.closest && e.target.closest("button, a.btn")) playClickPop();
+            });
+
+            document.getElementById("shareBtn").onclick = async () => {
+                try {
+                    await navigator.clipboard.writeText("https://2gb1.github.io/vortcord/");
+                    toast(lang === "ar" ? "تم نسخ رابط الموقع ✓" : "Website link copied ✓");
+                } catch {
+                    toast("https://2gb1.github.io/vortcord/");
+                }
+            };
+
+            const fxBtn = document.getElementById("fxBtn");
+            const fxPop = document.getElementById("fxPop");
+            fxBtn.onclick = e => {
+                e.stopPropagation();
+                fxPop.classList.toggle("open");
+            };
+            document.addEventListener("click", e => {
+                if (!fxPop.contains(e.target) && e.target !== fxBtn) fxPop.classList.remove("open");
+            });
+
+            const QUICK_ACCENTS = [
+                ["#8b5cf6", "#5865f2"],
+                ["#38bdf8", "#0284c7"],
+                ["#ef4444", "#b91c1c"],
+                ["#10b981", "#059669"],
+                ["#ec4899", "#a855f7"],
+                ["#f59e0b", "#d97706"],
+            ];
+            document.getElementById("fxDots").innerHTML = QUICK_ACCENTS.map(([c1, c2]) =>
+                `<button type="button" class="fx-dot" style="background:linear-gradient(135deg,${c1},${c2})" data-c1="${c1}" data-c2="${c2}"></button>`
+            ).join("");
+            document.querySelectorAll("#fxDots .fx-dot").forEach(d => {
+                d.onclick = () => {
+                    document.documentElement.style.setProperty("--accent", d.dataset.c1);
+                    document.documentElement.style.setProperty("--accent2", d.dataset.c2);
+                };
+            });
+
+            const auraEl = document.getElementById("vortAura");
+            document.getElementById("chkSparks").onchange = e => {
+                sparksOn = e.target.checked;
+                if (!sparksOn && auraEl) auraEl.style.opacity = "0";
+            };
+            document.getElementById("chkTilt").onchange = e => { tiltOn = e.target.checked; };
+            document.getElementById("chkSound").onchange = e => { soundOn = e.target.checked; };
+
+            // Interactive Mouse Spotlight + Sparks + Subtle 3D Card Tilt
+            let mouseX = -999, mouseY = -999;
+            const sparks = [];
+            let lastSparkAt = 0;
+
+            window.addEventListener("mousemove", e => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+
+                if (sparksOn && auraEl) {
+                    auraEl.style.opacity = "1";
+                    auraEl.style.transform = `translate3d(${mouseX - 170}px, ${mouseY - 170}px, 0)`;
+                    const now = performance.now();
+                    if (now - lastSparkAt > 24 && sparks.length < 40) {
+                        lastSparkAt = now;
+                        const palette = ["168,85,247", "88,101,242", "239,68,68", "226,232,240"];
+                        sparks.push({
+                            x: mouseX + (Math.random() - 0.5) * 6,
+                            y: mouseY + (Math.random() - 0.5) * 6,
+                            vx: (Math.random() - 0.5) * 1.1,
+                            vy: (Math.random() - 0.5) * 1.1 - 0.35,
+                            r: Math.random() * 2.2 + 1.1,
+                            life: 1,
+                            rgb: palette[Math.floor(Math.random() * palette.length)]
+                        });
+                    }
+                }
+
+                const card = e.target && e.target.closest ? e.target.closest(".card, .plug-card, .stat-card") : null;
+                if (card) {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty("--mx", x + "px");
+                    card.style.setProperty("--my", y + "px");
+                    if (tiltOn) {
+                        const rx = ((y / rect.height) - 0.5) * -5;
+                        const ry = ((x / rect.width) - 0.5) * 5;
+                        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+                    }
+                }
+            }, { passive: true });
+
+            document.addEventListener("mouseout", e => {
+                const card = e.target && e.target.closest ? e.target.closest(".card, .plug-card, .stat-card") : null;
+                if (card && (!e.relatedTarget || !card.contains(e.relatedTarget))) {
+                    card.style.transform = "";
+                }
+            });
+
+            // Lightweight Ambient Starfield + Interactive Mouse Sparks & Constellation Lines
             const cvs = document.getElementById("vortFx");
             const ctx = cvs && cvs.getContext ? cvs.getContext("2d") : null;
             if (cvs && ctx && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -1944,13 +2188,13 @@
                 };
                 resize();
                 window.addEventListener("resize", resize, { passive: true });
-                for (let i = 0; i < 48; i++) {
+                for (let i = 0; i < 52; i++) {
                     stars.push({
                         x: Math.random() * cvs.width,
                         y: Math.random() * cvs.height,
                         r: Math.random() * 1.6 + 0.5,
-                        vx: (Math.random() - 0.5) * 0.22,
-                        vy: (Math.random() - 0.5) * 0.22,
+                        vx: (Math.random() - 0.5) * 0.24,
+                        vy: (Math.random() - 0.5) * 0.24,
                         a: Math.random() * 0.55 + 0.2
                     });
                 }
@@ -1964,6 +2208,37 @@
                             ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
                             ctx.fillStyle = `rgba(216, 180, 254, ${s.a})`;
                             ctx.fill();
+
+                            if (sparksOn && mouseX > 0) {
+                                const dx = s.x - mouseX;
+                                const dy = s.y - mouseY;
+                                const dist = Math.hypot(dx, dy);
+                                if (dist < 135) {
+                                    ctx.beginPath();
+                                    ctx.moveTo(s.x, s.y);
+                                    ctx.lineTo(mouseX, mouseY);
+                                    ctx.strokeStyle = `rgba(168, 85, 247, ${((1 - dist / 135) * 0.28).toFixed(3)})`;
+                                    ctx.lineWidth = 1;
+                                    ctx.stroke();
+                                }
+                            }
+                        }
+
+                        if (sparksOn) {
+                            for (let i = sparks.length - 1; i >= 0; i--) {
+                                const p = sparks[i];
+                                p.x += p.vx;
+                                p.y += p.vy;
+                                p.life -= 0.032;
+                                if (p.life <= 0) {
+                                    sparks.splice(i, 1);
+                                    continue;
+                                }
+                                ctx.beginPath();
+                                ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+                                ctx.fillStyle = `rgba(${p.rgb}, ${(p.life * 0.85).toFixed(2)})`;
+                                ctx.fill();
+                            }
                         }
                     }
                     requestAnimationFrame(drawStars);
