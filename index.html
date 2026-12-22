@@ -2159,13 +2159,43 @@
                 }
             });
 
-            // Obsidian Neural Diamond (#07 Neural Synapses + #27 Obsidian Diamond Fusion)
+            // Obsidian Neural Diamond (#07 + #27) — Theme-Synced & Dynamically Breathing
             const cvs = document.getElementById("vortFx");
             const ctx = cvs && cvs.getContext ? cvs.getContext("2d") : null;
             if (cvs && ctx && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
                 const nodes = [];
                 const ripples = [];
                 let fxTime = 0;
+                let frameCount = 0;
+
+                const hexToRgb = (hex, fallback) => {
+                    const clean = (hex || "").trim().replace("#", "");
+                    if (clean.length === 3) {
+                        const r = parseInt(clean[0] + clean[0], 16);
+                        const g = parseInt(clean[1] + clean[1], 16);
+                        const b = parseInt(clean[2] + clean[2], 16);
+                        return Number.isNaN(r) ? fallback : `${r}, ${g}, ${b}`;
+                    }
+                    if (clean.length === 6) {
+                        const r = parseInt(clean.slice(0, 2), 16);
+                        const g = parseInt(clean.slice(2, 4), 16);
+                        const b = parseInt(clean.slice(4, 6), 16);
+                        return Number.isNaN(r) ? fallback : `${r}, ${g}, ${b}`;
+                    }
+                    return fallback;
+                };
+
+                let c1 = "139, 92, 246";  // --accent
+                let c2 = "88, 101, 242";  // --accent2
+                let c3 = "239, 68, 68";   // --accent3
+                const refreshThemeColors = () => {
+                    const st = getComputedStyle(document.documentElement);
+                    c1 = hexToRgb(st.getPropertyValue("--accent"), "139, 92, 246");
+                    c2 = hexToRgb(st.getPropertyValue("--accent2"), "88, 101, 242");
+                    c3 = hexToRgb(st.getPropertyValue("--accent3"), "239, 68, 68");
+                };
+                refreshThemeColors();
+
                 const resize = () => {
                     cvs.width = window.innerWidth;
                     cvs.height = window.innerHeight;
@@ -2174,19 +2204,19 @@
                 window.addEventListener("resize", resize, { passive: true });
                 window.addEventListener("pointerdown", e => {
                     if (!sparksOn) return;
-                    ripples.push({ x: e.clientX, y: e.clientY, r: 8, a: 0.72 });
+                    ripples.push({ x: e.clientX, y: e.clientY, r: 8, a: 0.52 });
                 }, { passive: true });
 
-                for (let i = 0; i < 74; i++) {
+                for (let i = 0; i < 68; i++) {
                     nodes.push({
                         x: Math.random() * cvs.width,
                         y: Math.random() * cvs.height,
-                        r: Math.random() * 2.1 + 1.3,
-                        vx: (Math.random() - 0.5) * 0.38,
-                        vy: (Math.random() - 0.5) * 0.38,
-                        a: Math.random() * 0.45 + 0.25,
+                        r: Math.random() * 1.9 + 1.1,
+                        vx: (Math.random() - 0.5) * 0.34,
+                        vy: (Math.random() - 0.5) * 0.34,
+                        a: Math.random() * 0.35 + 0.16,
                         ph: Math.random() * Math.PI * 2,
-                        speed: 0.55 + Math.random() * 0.55
+                        speed: 0.45 + Math.random() * 0.48
                     });
                 }
 
@@ -2205,7 +2235,7 @@
                     ctx.fill();
                     if (stroke) {
                         ctx.strokeStyle = stroke;
-                        ctx.lineWidth = 0.8;
+                        ctx.lineWidth = 0.75;
                         ctx.stroke();
                     }
                     ctx.restore();
@@ -2214,112 +2244,121 @@
                 function drawObsidianNeural() {
                     if (!document.hidden) {
                         fxTime += 0.016;
+                        frameCount++;
+                        if (frameCount % 30 === 0) refreshThemeColors();
                         ctx.clearRect(0, 0, cvs.width, cvs.height);
 
+                        // Organic breathing wave: alternates smoothly between calm (0.32) and vibrant (0.95)
+                        const globalWave = 0.32 + 0.63 * Math.pow(0.5 + 0.5 * Math.sin(fxTime * 0.45), 1.5);
                         const nearMouse = [];
-                        const linkRadius = 235;
+                        const linkRadius = 225;
 
                         for (const n of nodes) {
                             n.x = (n.x + n.vx + cvs.width) % cvs.width;
                             n.y = (n.y + n.vy + cvs.height) % cvs.height;
 
+                            const nBreath = 0.42 + 0.58 * (0.5 + 0.5 * Math.sin(fxTime * 0.95 + n.ph * 2.1));
                             let glow = 0;
                             if (sparksOn && mouseX > 0) {
                                 const dx = mouseX - n.x;
                                 const dy = mouseY - n.y;
                                 const dist = Math.hypot(dx, dy);
                                 if (dist < linkRadius) {
-                                    glow = 1 - dist / linkRadius;
-                                    n.x += dx * 0.0018;
-                                    n.y += dy * 0.0018;
-                                    nearMouse.push({ n, dist, glow });
+                                    glow = (1 - dist / linkRadius) * globalWave * nBreath;
+                                    n.x += dx * 0.0015;
+                                    n.y += dy * 0.0015;
+                                    nearMouse.push({ n, dist, glow, nBreath });
                                 }
                             }
 
-                            if (glow > 0.05) {
-                                const halo = ctx.createRadialGradient(n.x, n.y, 1, n.x, n.y, 12 + glow * 14);
-                                halo.addColorStop(0, `rgba(125, 211, 252, ${(glow * 0.36).toFixed(3)})`);
-                                halo.addColorStop(0.55, `rgba(168, 85, 247, ${(glow * 0.16).toFixed(3)})`);
+                            if (glow > 0.08) {
+                                const haloR = 10 + glow * 13;
+                                const halo = ctx.createRadialGradient(n.x, n.y, 1, n.x, n.y, haloR);
+                                halo.addColorStop(0, `rgba(${c1}, ${(glow * 0.32).toFixed(3)})`);
+                                halo.addColorStop(0.55, `rgba(${c2}, ${(glow * 0.14).toFixed(3)})`);
                                 halo.addColorStop(1, "rgba(0, 0, 0, 0)");
                                 ctx.fillStyle = halo;
                                 ctx.beginPath();
-                                ctx.arc(n.x, n.y, 12 + glow * 14, 0, Math.PI * 2);
+                                ctx.arc(n.x, n.y, haloR, 0, Math.PI * 2);
                                 ctx.fill();
                             }
 
-                            const sz = n.r * (1.05 + glow * 1.15);
+                            const sz = n.r * (0.95 + glow * 1.05);
                             drawDiamond(
                                 n.x,
                                 n.y,
                                 sz,
-                                Math.PI / 4 + (glow > 0 ? fxTime * 1.4 + n.ph : n.ph),
-                                glow > 0 ? "#ffffff" : "rgba(203, 213, 225, 0.72)",
-                                glow > 0 ? "rgba(125, 211, 252, 0.9)" : null,
-                                Math.min(1, n.a + glow * 0.65)
+                                Math.PI / 4 + (glow > 0.05 ? fxTime * 1.15 + n.ph : n.ph),
+                                glow > 0.12 ? `rgba(244, 244, 255, ${(0.5 + glow * 0.45).toFixed(2)})` : `rgba(${c1}, 0.58)`,
+                                glow > 0.12 ? `rgba(${c1}, 0.82)` : null,
+                                Math.min(0.92, (n.a * nBreath) + glow * 0.58)
                             );
                         }
 
                         if (sparksOn && mouseX > 0 && nearMouse.length > 0) {
                             nearMouse.sort((a, b) => a.dist - b.dist);
-                            const linked = nearMouse.slice(0, 14);
+                            const linked = nearMouse.slice(0, 12);
 
                             for (let idx = 0; idx < linked.length; idx++) {
                                 const { n, glow } = linked[idx];
-                                const cx = (n.x + mouseX) * 0.5 + Math.sin(fxTime * 1.15 + n.ph) * (34 * (0.4 + glow * 0.6));
-                                const cy = (n.y + mouseY) * 0.5 + Math.cos(fxTime * 1.05 + n.ph) * (34 * (0.4 + glow * 0.6));
+                                if (glow < 0.06) continue;
+                                const cx = (n.x + mouseX) * 0.5 + Math.sin(fxTime * 1.05 + n.ph) * (32 * (0.35 + glow * 0.65));
+                                const cy = (n.y + mouseY) * 0.5 + Math.cos(fxTime * 0.95 + n.ph) * (32 * (0.35 + glow * 0.65));
 
                                 const grad = ctx.createLinearGradient(n.x, n.y, mouseX, mouseY);
-                                grad.addColorStop(0, `rgba(192, 132, 252, ${(glow * 0.28).toFixed(3)})`);
-                                grad.addColorStop(0.52, `rgba(125, 211, 252, ${(glow * 0.78).toFixed(3)})`);
-                                grad.addColorStop(1, `rgba(255, 255, 255, ${(glow * 0.95).toFixed(3)})`);
+                                grad.addColorStop(0, `rgba(${c2}, ${(glow * 0.24).toFixed(3)})`);
+                                grad.addColorStop(0.55, `rgba(${c1}, ${(glow * 0.68).toFixed(3)})`);
+                                grad.addColorStop(1, idx % 4 === 0
+                                    ? `rgba(${c3}, ${(glow * 0.55).toFixed(3)})`
+                                    : `rgba(244, 244, 255, ${(glow * 0.72).toFixed(3)})`);
 
-                                // Outer soft bloom curve
+                                // Soft outer bloom curve
                                 ctx.beginPath();
                                 ctx.moveTo(n.x, n.y);
                                 ctx.quadraticCurveTo(cx, cy, mouseX, mouseY);
-                                ctx.strokeStyle = `rgba(125, 211, 252, ${(glow * 0.22).toFixed(3)})`;
-                                ctx.lineWidth = 3.2 + glow * 2;
+                                ctx.strokeStyle = `rgba(${c1}, ${(glow * 0.15).toFixed(3)})`;
+                                ctx.lineWidth = 2.6 + glow * 1.8;
                                 ctx.stroke();
 
-                                // Crisp inner obsidian-diamond curve
+                                // Crisp inner theme-matched curve
                                 ctx.beginPath();
                                 ctx.moveTo(n.x, n.y);
                                 ctx.quadraticCurveTo(cx, cy, mouseX, mouseY);
                                 ctx.strokeStyle = grad;
-                                ctx.lineWidth = 0.9 + glow * 1.15;
+                                ctx.lineWidth = 0.75 + glow * 1.05;
                                 ctx.stroke();
 
-                                // Flowing neural energy pulse traveling along the Bezier curve toward cursor
+                                // Flowing neural energy pulse traveling toward cursor
                                 const p = (fxTime * n.speed + n.ph) % 1;
                                 const inv = 1 - p;
                                 const px = inv * inv * n.x + 2 * inv * p * cx + p * p * mouseX;
                                 const py = inv * inv * n.y + 2 * inv * p * cy + p * p * mouseY;
 
-                                const pGlow = ctx.createRadialGradient(px, py, 0.5, px, py, 7);
-                                pGlow.addColorStop(0, `rgba(255, 255, 255, ${(glow * 0.95).toFixed(3)})`);
-                                pGlow.addColorStop(0.45, `rgba(125, 211, 252, ${(glow * 0.65).toFixed(3)})`);
+                                const pGlow = ctx.createRadialGradient(px, py, 0.5, px, py, 6.5);
+                                pGlow.addColorStop(0, `rgba(248, 250, 252, ${(glow * 0.85).toFixed(3)})`);
+                                pGlow.addColorStop(0.48, `rgba(${c1}, ${(glow * 0.55).toFixed(3)})`);
                                 pGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
                                 ctx.fillStyle = pGlow;
                                 ctx.beginPath();
-                                ctx.arc(px, py, 7, 0, Math.PI * 2);
+                                ctx.arc(px, py, 6.5, 0, Math.PI * 2);
                                 ctx.fill();
 
-                                drawDiamond(px, py, 2.3 + glow * 1.2, fxTime * 3 + n.ph, "#ffffff", null, glow * 0.95);
+                                drawDiamond(px, py, 1.9 + glow * 1.1, fxTime * 2.6 + n.ph, "#f8fafc", null, glow * 0.85);
                             }
 
-                            // Subtle crystalline cursor ring
+                            // Subtle breathing diamond cursor ring
                             ctx.beginPath();
-                            ctx.arc(mouseX, mouseY, 10, 0, Math.PI * 2);
-                            ctx.strokeStyle = "rgba(186, 230, 253, 0.45)";
-                            ctx.lineWidth = 1.1;
+                            ctx.arc(mouseX, mouseY, 9 + globalWave * 2, 0, Math.PI * 2);
+                            ctx.strokeStyle = `rgba(${c1}, ${(0.18 + globalWave * 0.28).toFixed(3)})`;
+                            ctx.lineWidth = 1;
                             ctx.stroke();
-                            drawDiamond(mouseX, mouseY, 4.2, fxTime * 1.8, "#ffffff", "rgba(125, 211, 252, 0.9)", 0.92);
+                            drawDiamond(mouseX, mouseY, 3.3 + globalWave * 0.8, fxTime * 1.5, "#f8fafc", `rgba(${c1}, 0.85)`, 0.45 + globalWave * 0.45);
                         }
 
-                        // Click shockwaves
+                        // Click shockwaves (theme-matched)
                         for (let i = ripples.length - 1; i >= 0; i--) {
                             const rp = ripples[i];
-                            rp.r += 5.2;
+                            rp.r += 5;
                             rp.a *= 0.91;
                             if (rp.a < 0.02) {
                                 ripples.splice(i, 1);
@@ -2327,8 +2366,8 @@
                             }
                             ctx.beginPath();
                             ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-                            ctx.strokeStyle = `rgba(186, 230, 253, ${rp.a.toFixed(3)})`;
-                            ctx.lineWidth = 1.6;
+                            ctx.strokeStyle = `rgba(${c1}, ${rp.a.toFixed(3)})`;
+                            ctx.lineWidth = 1.5;
                             ctx.stroke();
                         }
 
@@ -2344,7 +2383,7 @@
                                 }
                                 ctx.beginPath();
                                 ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
-                                ctx.fillStyle = `rgba(${p.rgb}, ${(p.life * 0.85).toFixed(2)})`;
+                                ctx.fillStyle = `rgba(${p.rgb}, ${(p.life * 0.75).toFixed(2)})`;
                                 ctx.fill();
                             }
                         }
