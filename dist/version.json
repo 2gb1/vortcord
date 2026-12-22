@@ -1,7 +1,7 @@
 {
-  "version": "xygme6q-1797929195858",
-  "hash": "xygme6q",
+  "version": "xyj867g-1797933571180",
+  "hash": "xyj867g",
   "author": "2gb1",
-  "message": "Sync Obsidian Neural Diamond colors to site theme with dynamic breathing intensity",
-  "updatedAt": "2026-12-22T08:46:35.857Z"
+  "message": "Fix Android WebView injection for emulators and older WebViews",
+  "updatedAt": "2026-12-22T09:59:31.179Z"
 }

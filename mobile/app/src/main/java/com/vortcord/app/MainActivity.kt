@@ -42,9 +42,11 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val DISCORD_APP_URL = "https://discord.com/app"
-        private const val LOCAL_BUNDLE_HOST = "vortcord.local"
-        private const val LOCAL_BUNDLE_URL = "https://vortcord.local/vortcordMobile.js"
-        private const val INJECT_TAG = "<script src=\"$LOCAL_BUNDLE_URL\"></script>"
+        private const val BUNDLE_PATH = "/__vortcord_bundle__.js"
+        private const val CHROME_UA =
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        private const val INJECT_TAG =
+            "<script>try{if(navigator.serviceWorker){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})})}}catch(e){}</script><script src=\"$BUNDLE_PATH\"></script>"
     }
 
     private lateinit var webView: WebView
@@ -179,8 +181,8 @@ class MainActivity : AppCompatActivity() {
         settings.cacheMode = WebSettings.LOAD_DEFAULT
 
         // Use clean Desktop Chrome UA so Discord enables full WebRTC Voice Channels (Discord blocks voice on Mobile UA)
-        settings.userAgentString =
-            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        settings.userAgentString = CHROME_UA
+        WebView.setWebContentsDebuggingEnabled(true)
 
         val cookies = CookieManager.getInstance()
         cookies.setAcceptCookie(true)
@@ -195,8 +197,8 @@ class MainActivity : AppCompatActivity() {
                 val url = uri.toString()
                 val host = uri.host?.lowercase() ?: ""
 
-                // 1) Serve local vortcordMobile.js bundle instantaneously
-                if (host == LOCAL_BUNDLE_HOST && uri.path == "/vortcordMobile.js") {
+                // 1) Serve local vortcordMobile.js bundle on same-origin Discord path (avoids fake-host DNS/CORP failures)
+                if (uri.path == BUNDLE_PATH) {
                     val bytes = otaUpdater.getBundleBytes()
                     val headers = mapOf(
                         "Access-Control-Allow-Origin" to "*",
@@ -254,6 +256,13 @@ class MainActivity : AppCompatActivity() {
 
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
+                if (url != null && url.contains("discord.com")) {
+                    // Fallback: if HTML interception was skipped (e.g. redirect/SW cache), inject bundle via same-origin script tag
+                    view?.evaluateJavascript(
+                        "(function(){if(!window.__VORTCORD_MOBILE_LOADED__){var s=document.createElement('script');s.src='$BUNDLE_PATH';document.head.appendChild(s);}})();",
+                        null
+                    )
+                }
                 mainHandler.postDelayed({ hideSplash() }, 700)
             }
         }
@@ -320,13 +329,22 @@ class MainActivity : AppCompatActivity() {
 
     private fun interceptAndInjectDiscordHtml(url: String, request: WebResourceRequest): WebResourceResponse? {
         return try {
-            val reqBuilder = Request.Builder().url(url)
+            val reqBuilder = Request.Builder()
+                .url(url)
+                .header("User-Agent", CHROME_UA)
+                .header("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
+                .header("Accept-Language", "en-US,en;q=0.9")
             val cookies = CookieManager.getInstance().getCookie(url)
             if (!cookies.isNullOrBlank()) {
                 reqBuilder.header("Cookie", cookies)
             }
             request.requestHeaders?.forEach { (k, v) ->
-                if (!k.equals("Accept-Encoding", ignoreCase = true) && !k.equals("Host", ignoreCase = true)) {
+                if (
+                    !k.equals("Accept-Encoding", ignoreCase = true) &&
+                    !k.equals("Host", ignoreCase = true) &&
+                    !k.equals("User-Agent", ignoreCase = true) &&
+                    !k.equals("Accept", ignoreCase = true)
+                ) {
                     reqBuilder.header(k, v)
                 }
             }
