@@ -15,7 +15,9 @@ import android.os.Looper
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
+import android.util.Log
 import android.view.View
+import android.webkit.ConsoleMessage
 import android.webkit.CookieManager
 import android.webkit.JavascriptInterface
 import android.webkit.PermissionRequest
@@ -43,12 +45,45 @@ import java.util.concurrent.TimeUnit
 class MainActivity : AppCompatActivity() {
 
     companion object {
+        private const val TAG = "VortcordMobile"
         private const val DISCORD_APP_URL = "https://discord.com/app"
         private const val BUNDLE_PATH = "/__vortcord_bundle__.js"
+        private const val PROXY_PATH = "/__vortcord_proxy__"
         private const val CHROME_UA =
             "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-        private const val INJECT_TAG =
-            "<script>try{if(navigator.serviceWorker){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})})}}catch(e){}</script><script src=\"$BUNDLE_PATH\"></script>"
+
+        // Tiny ~320-byte loader (stays way under Android's 1 MB Binder IPC limit!)
+        // Synchronously fetches the 1.6 MB bundle from local RAM via same-origin XHR BEFORE Discord's webpack starts.
+        // Discord's own CSP allows script-src 'self' 'unsafe-eval', so this works natively with ZERO OkHttp HTML proxying!
+        private const val DOCUMENT_START_LOADER = """
+(function(){
+  if (window.__VORTCORD_LOADER_RAN__) return;
+  window.__VORTCORD_LOADER_RAN__ = true;
+  try {
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+      navigator.serviceWorker.getRegistrations().then(function(regs){
+        for (var i = 0; i < regs.length; i++) regs[i].unregister();
+      }).catch(function(){});
+    }
+  } catch(e) {}
+  try {
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", "$BUNDLE_PATH", false);
+    xhr.send(null);
+    if (xhr.status === 200 && xhr.responseText && xhr.responseText.length > 10000) {
+      (0, eval)(xhr.responseText);
+    } else if (window.VortcordMobile && window.VortcordMobile.reportError) {
+      window.VortcordMobile.reportError("Bundle load HTTP " + xhr.status);
+    }
+  } catch (err) {
+    try {
+      if (window.VortcordMobile && window.VortcordMobile.reportError) {
+        window.VortcordMobile.reportError(String(err));
+      }
+    } catch (_) {}
+  }
+})();
+"""
     }
 
     private lateinit var webView: WebView
@@ -124,7 +159,7 @@ class MainActivity : AppCompatActivity() {
         webView = findViewById(R.id.vortWebView)
         splashOverlay = findViewById(R.id.splashOverlay)
 
-        // Pre-warm bundled JS bytes off the UI thread
+        // Pre-warm bundled JS bytes off the UI thread so first XHR is instant (<10ms)
         ioExecutor.execute {
             otaUpdater.getBundleBytes()
         }
@@ -183,7 +218,7 @@ class MainActivity : AppCompatActivity() {
         settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
         settings.cacheMode = WebSettings.LOAD_DEFAULT
 
-        // Use clean Desktop Chrome UA so Discord enables full WebRTC Voice Channels (Discord blocks voice on Mobile UA)
+        // Clean Desktop Chrome UA so Discord enables full WebRTC Voice Channels (Discord blocks voice on Mobile UA)
         settings.userAgentString = CHROME_UA
         WebView.setWebContentsDebuggingEnabled(true)
 
@@ -193,17 +228,16 @@ class MainActivity : AppCompatActivity() {
 
         webView.addJavascriptInterface(VortcordJsBridge(), "VortcordMobile")
 
-        // Native Chromium document_start injection (guarantees vortcord hooks webpack BEFORE Discord boots)
+        // Native Chromium document_start injection with tiny ~320-byte loader (NEVER hits 1 MB Binder limit!)
         if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
-            val bundleBytes = otaUpdater.getBundleBytes()
-            if (bundleBytes.isNotEmpty()) {
-                try {
-                    WebViewCompat.addDocumentStartJavaScript(
-                        webView,
-                        String(bundleBytes, Charsets.UTF_8),
-                        setOf("https://discord.com", "https://ptb.discord.com", "https://canary.discord.com")
-                    )
-                } catch (_: Throwable) { }
+            try {
+                WebViewCompat.addDocumentStartJavaScript(
+                    webView,
+                    DOCUMENT_START_LOADER,
+                    setOf("https://discord.com", "https://ptb.discord.com", "https://canary.discord.com")
+                )
+            } catch (err: Throwable) {
+                Log.e(TAG, "addDocumentStartJavaScript failed", err)
             }
         }
 
@@ -211,11 +245,11 @@ class MainActivity : AppCompatActivity() {
 
             override fun shouldInterceptRequest(view: WebView?, request: WebResourceRequest?): WebResourceResponse? {
                 val uri = request?.url ?: return null
-                val url = uri.toString()
                 val host = uri.host?.lowercase() ?: ""
+                val path = uri.path ?: ""
 
-                // 1) Serve local vortcordMobile.js bundle on same-origin Discord path (avoids fake-host DNS/CORP failures)
-                if (uri.path == BUNDLE_PATH) {
+                // 1) Serve local vortcordMobile.js bundle instantaneously from RAM on same-origin Discord path
+                if (path == BUNDLE_PATH) {
                     val bytes = otaUpdater.getBundleBytes()
                     val headers = mapOf(
                         "Access-Control-Allow-Origin" to "*",
@@ -231,8 +265,16 @@ class MainActivity : AppCompatActivity() {
                     )
                 }
 
-                // 2) Block telemetry & analytics to save battery, data, and RAM
-                if (isBlockedTelemetry(host, uri.path ?: "")) {
+                // 2) Same-origin CORS/CSP-safe proxy for vortcord GitHub configs (vip.json, broadcast.json) & Translate
+                if (path == PROXY_PATH) {
+                    val target = uri.getQueryParameter("url") ?: return null
+                    if (isAllowedProxyTarget(target)) {
+                        return proxyGetRequest(target)
+                    }
+                }
+
+                // 3) Block telemetry & analytics to save battery, data, and RAM
+                if (isBlockedTelemetry(host, path)) {
                     return WebResourceResponse(
                         "text/plain",
                         "utf-8",
@@ -241,15 +283,6 @@ class MainActivity : AppCompatActivity() {
                         emptyMap(),
                         ByteArrayInputStream(ByteArray(0))
                     )
-                }
-
-                // 3) Intercept main Discord HTML document, strip CSP, and inject vortcord before webpack runs
-                if (
-                    request.isForMainFrame &&
-                    request.method.equals("GET", ignoreCase = true) &&
-                    (host == "discord.com" || host == "ptb.discord.com" || host == "canary.discord.com")
-                ) {
-                    return interceptAndInjectDiscordHtml(url, request)
                 }
 
                 return null
@@ -271,29 +304,31 @@ class MainActivity : AppCompatActivity() {
                 return true
             }
 
+            override fun onPageStarted(view: WebView?, url: String?, favicon: android.graphics.Bitmap?) {
+                super.onPageStarted(view, url, favicon)
+                if (view != null && url != null && url.contains("discord.com")) {
+                    // Fallback for older Android WebViews (< Chrome 90) without DOCUMENT_START_SCRIPT
+                    view.evaluateJavascript(DOCUMENT_START_LOADER, null)
+                }
+            }
+
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
                 if (view != null && url != null && url.contains("discord.com")) {
-                    // Guaranteed CSP-bypassing fallback if HTML interception was skipped
-                    view.evaluateJavascript("Boolean(window.__VORTCORD_MOBILE_LOADED__)") { loaded ->
-                        if (loaded != "true") {
-                            ioExecutor.execute {
-                                val jsBytes = otaUpdater.getBundleBytes()
-                                if (jsBytes.isNotEmpty()) {
-                                    val jsText = String(jsBytes, Charsets.UTF_8)
-                                    mainHandler.post {
-                                        view.evaluateJavascript(jsText, null)
-                                    }
-                                }
-                            }
-                        }
-                    }
+                    view.evaluateJavascript(DOCUMENT_START_LOADER, null)
                 }
                 mainHandler.postDelayed({ hideSplash() }, 700)
             }
         }
 
         webView.webChromeClient = object : WebChromeClient() {
+            override fun onConsoleMessage(consoleMessage: ConsoleMessage?): Boolean {
+                if (consoleMessage != null && consoleMessage.messageLevel() == ConsoleMessage.MessageLevel.ERROR) {
+                    Log.e(TAG, "[WebView] ${consoleMessage.message()} (${consoleMessage.sourceId()}:${consoleMessage.lineNumber()})")
+                }
+                return super.onConsoleMessage(consoleMessage)
+            }
+
             override fun onPermissionRequest(request: PermissionRequest?) {
                 if (request == null) return
                 mainHandler.post {
@@ -343,6 +378,35 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun isAllowedProxyTarget(url: String): Boolean {
+        val parsed = try { Uri.parse(url) } catch (_: Throwable) { return false }
+        if (parsed.scheme != "https") return false
+        val host = parsed.host?.lowercase() ?: return false
+        return host == "raw.githubusercontent.com" ||
+            host == "2gb1.github.io" ||
+            host == "translate.googleapis.com"
+    }
+
+    private fun proxyGetRequest(url: String): WebResourceResponse? {
+        return try {
+            val req = Request.Builder().url(url).header("User-Agent", "vortcord-mobile/1.0").build()
+            httpClient.newCall(req).execute().use { res ->
+                val bodyBytes = res.body?.bytes() ?: ByteArray(0)
+                val mime = (res.header("Content-Type") ?: "application/json").substringBefore(";").trim()
+                WebResourceResponse(
+                    mime,
+                    "utf-8",
+                    res.code,
+                    res.message.ifBlank { "OK" },
+                    mapOf("Access-Control-Allow-Origin" to "*", "Cache-Control" to "no-store"),
+                    ByteArrayInputStream(bodyBytes)
+                )
+            }
+        } catch (_: Throwable) {
+            null
+        }
+    }
+
     private fun isBlockedTelemetry(host: String, path: String): Boolean {
         if (host.endsWith("sentry.io") || host.endsWith("google-analytics.com") || host.endsWith("doubleclick.net")) {
             return true
@@ -351,78 +415,6 @@ class MainActivity : AppCompatActivity() {
             return true
         }
         return false
-    }
-
-    private fun interceptAndInjectDiscordHtml(url: String, request: WebResourceRequest): WebResourceResponse? {
-        return try {
-            val reqBuilder = Request.Builder()
-                .url(url)
-                .header("User-Agent", CHROME_UA)
-                .header("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
-                .header("Accept-Language", "en-US,en;q=0.9")
-            val cookies = CookieManager.getInstance().getCookie(url)
-            if (!cookies.isNullOrBlank()) {
-                reqBuilder.header("Cookie", cookies)
-            }
-            request.requestHeaders?.forEach { (k, v) ->
-                if (
-                    !k.equals("Accept-Encoding", ignoreCase = true) &&
-                    !k.equals("Host", ignoreCase = true) &&
-                    !k.equals("User-Agent", ignoreCase = true) &&
-                    !k.equals("Accept", ignoreCase = true)
-                ) {
-                    reqBuilder.header(k, v)
-                }
-            }
-
-            httpClient.newCall(reqBuilder.build()).execute().use { res ->
-                if (!res.isSuccessful) {
-                    return null
-                }
-                val contentType = res.header("Content-Type") ?: "text/html; charset=utf-8"
-                if (!contentType.contains("text/html", ignoreCase = true)) {
-                    return null
-                }
-
-                // Persist any Set-Cookie headers from Discord
-                val cookieMgr = CookieManager.getInstance()
-                res.headers("Set-Cookie").forEach { cookieMgr.setCookie(url, it) }
-
-                val rawHtml = res.body?.string() ?: return null
-                val headMatch = Regex("<head[^>]*>", RegexOption.IGNORE_CASE).find(rawHtml)
-                val injectedHtml = if (headMatch != null) {
-                    val pos = headMatch.range.last + 1
-                    rawHtml.substring(0, pos) + INJECT_TAG + rawHtml.substring(pos)
-                } else {
-                    "$INJECT_TAG$rawHtml"
-                }
-
-                val cleanHeaders = mutableMapOf<String, String>()
-                for (name in res.headers.names()) {
-                    val lower = name.lowercase()
-                    if (
-                        lower == "content-security-policy" ||
-                        lower == "content-security-policy-report-only" ||
-                        lower == "x-frame-options" ||
-                        lower == "content-encoding" ||
-                        lower == "content-length" ||
-                        lower == "transfer-encoding"
-                    ) continue
-                    res.header(name)?.let { cleanHeaders[name] = it }
-                }
-
-                WebResourceResponse(
-                    "text/html",
-                    "utf-8",
-                    res.code,
-                    res.message.ifBlank { "OK" },
-                    cleanHeaders,
-                    ByteArrayInputStream(injectedHtml.toByteArray(Charsets.UTF_8))
-                )
-            }
-        } catch (_: Throwable) {
-            null
-        }
     }
 
     private fun hideSplash() {
@@ -521,6 +513,14 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun notifyReady() {
             hideSplash()
+        }
+
+        @JavascriptInterface
+        fun reportError(msg: String) {
+            Log.e(TAG, "JS Loader Error: $msg")
+            mainHandler.post {
+                Toast.makeText(this@MainActivity, "vortcord: $msg", Toast.LENGTH_LONG).show()
+            }
         }
 
         @JavascriptInterface

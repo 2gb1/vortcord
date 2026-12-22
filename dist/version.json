@@ -1,7 +1,7 @@
 {
-  "version": "xyl1928-1797936607520",
-  "hash": "xyl1928",
+  "version": "xylt5d6-1797937909098",
+  "hash": "xylt5d6",
   "author": "2gb1",
-  "message": "Update vortcord (2026-12-22 10:47)",
-  "updatedAt": "2026-12-22T10:50:07.520Z"
+  "message": "Fix Android 1MB IPC limit with 320-byte XHR document_start loader and 2026 Discord Grid mobile layout",
+  "updatedAt": "2026-12-22T11:11:49.092Z"
 }
