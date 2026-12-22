@@ -60,6 +60,16 @@ class MainActivity : AppCompatActivity() {
   if (window.__VORTCORD_LOADER_RAN__) return;
   window.__VORTCORD_LOADER_RAN__ = true;
   try {
+    var ensureVp = function() {
+      if (!document.head) return;
+      var m = document.querySelector('meta[name="viewport"]');
+      if (!m) { m = document.createElement('meta'); m.name = 'viewport'; document.head.appendChild(m); }
+      m.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover';
+    };
+    if (document.head) ensureVp();
+    else document.addEventListener('DOMContentLoaded', ensureVp, { once: true });
+  } catch(e) {}
+  try {
     if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
       navigator.serviceWorker.getRegistrations().then(function(regs){
         for (var i = 0; i < regs.length; i++) regs[i].unregister();
@@ -205,7 +215,7 @@ class MainActivity : AppCompatActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     private fun configureWebView() {
         webView.setBackgroundColor(Color.parseColor("#090912"))
-        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null)
+        // Do NOT force LAYER_TYPE_HARDWARE on WebView (causes double-compositing GPU lag on Android!)
         webView.overScrollMode = View.OVER_SCROLL_NEVER
 
         val settings = webView.settings
