@@ -1213,14 +1213,11 @@
                     <ul class="feat-list">
                         <li data-i18n="desk.m1">Works on Discord Stable, PTB & Canary (Windows 10/11)</li>
                         <li data-i18n="desk.m2">100% reversible anytime with uninstall.bat</li>
-                        <li data-i18n="desk.m3">Inspect full installer source code before running</li>
+                        <li data-i18n="desk.m3">Includes automatic in-app updates & all vortcord plugins</li>
                     </ul>
                     <div class="btn-row">
                         <a class="btn primary dl" href="vortcord-installer.bat" download="vortcord-installer.bat" data-i18n="desk.btnBat">📥 Download Installer (.bat)</a>
                         <a class="btn dl" href="uninstall.bat" download="uninstall.bat" data-i18n="desk.btnUn">🗑️ Uninstaller</a>
-                    </div>
-                    <div class="btn-row" style="padding-top:0">
-                        <button class="btn" type="button" id="viewInstallerBtn" data-i18n="desk.btnCode">🔍 View Installer Code</button>
                     </div>
                 </div>
             </div>
@@ -1491,7 +1488,7 @@
                     "desk.modDesc": "Prefer keeping Official Discord? Run our 1-click installer to add all vortcord plugins, Studio themes, and auto-updater directly inside Discord.",
                     "desk.m1": "Works on Discord Stable, PTB & Canary (Windows 10/11)",
                     "desk.m2": "100% reversible anytime with uninstall.bat",
-                    "desk.m3": "Inspect full installer source code before running",
+                    "desk.m3": "Includes automatic in-app updates & all vortcord plugins",
                     "desk.btnBat": "📥 Download Installer (.bat)",
                     "desk.btnUn": "🗑️ Uninstaller",
                     "desk.btnCode": "🔍 View Installer Code",
@@ -1601,7 +1598,7 @@
                     "desk.modDesc": "تفضل تبقى على ديسكورد الرسمي؟ شغّل المثبّت بضغطة زر ويضيف لك كل بلقنات vortcord وثيمات Studio والتحديثات.",
                     "desk.m1": "يشتغل على Discord Stable و PTB و Canary (ويندوز 10/11)",
                     "desk.m2": "تقدر ترجع لديسكورد الأصلي بأي وقت عبر uninstall.bat",
-                    "desk.m3": "تقدر تشوف كامل كود المثبّت قبل التشغيل",
+                    "desk.m3": "يدعم التحديث التلقائي ويشمل كل بلقنات vortcord",
                     "desk.btnBat": "📥 تحميل المثبّت (.bat)",
                     "desk.btnUn": "🗑️ المُزيل",
                     "desk.btnCode": "🔍 عرض كود المثبّت",
@@ -1879,21 +1876,6 @@
             };
             document.getElementById("plugSearch").oninput = renderPlugins;
             document.querySelectorAll(".dl").forEach(a => a.addEventListener("click", () => toast(t("toast.dl"))));
-
-            // Installer Code Viewer
-            const codeModal = document.getElementById("codeModal");
-            document.getElementById("viewInstallerBtn").onclick = async () => {
-                codeModal.classList.add("open");
-                document.getElementById("codePre").textContent = "Loading vortcord-installer.bat...";
-                try {
-                    const res = await fetch("vortcord-installer.bat");
-                    document.getElementById("codePre").textContent = await res.text();
-                } catch {
-                    document.getElementById("codePre").textContent = "Failed to load installer source.";
-                }
-            };
-            document.getElementById("closeCode").onclick = () => codeModal.classList.remove("open");
-            codeModal.onclick = e => { if (e.target === codeModal) codeModal.classList.remove("open"); };
 
             // Live Version Info from dist/version.json (zero API rate limit)
             fetch("dist/version.json?t=" + Date.now())
@@ -2188,37 +2170,71 @@
                 };
                 resize();
                 window.addEventListener("resize", resize, { passive: true });
-                for (let i = 0; i < 52; i++) {
+                for (let i = 0; i < 95; i++) {
                     stars.push({
                         x: Math.random() * cvs.width,
                         y: Math.random() * cvs.height,
-                        r: Math.random() * 1.6 + 0.5,
-                        vx: (Math.random() - 0.5) * 0.24,
-                        vy: (Math.random() - 0.5) * 0.24,
-                        a: Math.random() * 0.55 + 0.2
+                        r: Math.random() * 1.9 + 0.6,
+                        vx: (Math.random() - 0.5) * 0.34,
+                        vy: (Math.random() - 0.5) * 0.34,
+                        a: Math.random() * 0.55 + 0.25
                     });
                 }
                 function drawStars() {
                     if (!document.hidden) {
                         ctx.clearRect(0, 0, cvs.width, cvs.height);
+                        const nearMouse = [];
+
                         for (const s of stars) {
                             s.x = (s.x + s.vx + cvs.width) % cvs.width;
                             s.y = (s.y + s.vy + cvs.height) % cvs.height;
-                            ctx.beginPath();
-                            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                            ctx.fillStyle = `rgba(216, 180, 254, ${s.a})`;
-                            ctx.fill();
 
+                            let glow = 0;
                             if (sparksOn && mouseX > 0) {
-                                const dx = s.x - mouseX;
-                                const dy = s.y - mouseY;
+                                const dx = mouseX - s.x;
+                                const dy = mouseY - s.y;
                                 const dist = Math.hypot(dx, dy);
-                                if (dist < 135) {
+                                if (dist < 205) {
+                                    glow = 1 - dist / 205;
+                                    // Gentle magnetic pull toward cursor
+                                    s.x += dx * 0.0022;
+                                    s.y += dy * 0.0022;
+                                    nearMouse.push({ s, glow });
+
+                                    const grad = ctx.createLinearGradient(mouseX, mouseY, s.x, s.y);
+                                    grad.addColorStop(0, `rgba(239, 68, 68, ${(glow * 0.62).toFixed(3)})`);
+                                    grad.addColorStop(0.5, `rgba(168, 85, 247, ${(glow * 0.58).toFixed(3)})`);
+                                    grad.addColorStop(1, `rgba(88, 101, 242, ${(glow * 0.35).toFixed(3)})`);
                                     ctx.beginPath();
-                                    ctx.moveTo(s.x, s.y);
-                                    ctx.lineTo(mouseX, mouseY);
-                                    ctx.strokeStyle = `rgba(168, 85, 247, ${((1 - dist / 135) * 0.28).toFixed(3)})`;
-                                    ctx.lineWidth = 1;
+                                    ctx.moveTo(mouseX, mouseY);
+                                    ctx.lineTo(s.x, s.y);
+                                    ctx.strokeStyle = grad;
+                                    ctx.lineWidth = 0.8 + glow * 1.1;
+                                    ctx.stroke();
+                                }
+                            }
+
+                            ctx.beginPath();
+                            ctx.arc(s.x, s.y, s.r + glow * 1.3, 0, Math.PI * 2);
+                            ctx.fillStyle = glow > 0
+                                ? `rgba(233, 213, 255, ${(Math.min(1, s.a + glow * 0.5)).toFixed(2)})`
+                                : `rgba(216, 180, 254, ${s.a})`;
+                            ctx.fill();
+                        }
+
+                        // Interconnect glowing mesh nodes near the mouse
+                        for (let i = 0; i < nearMouse.length; i++) {
+                            const a = nearMouse[i].s;
+                            for (let j = i + 1; j < nearMouse.length; j++) {
+                                const b = nearMouse[j].s;
+                                const d = Math.hypot(a.x - b.x, a.y - b.y);
+                                if (d < 130) {
+                                    const alpha = (1 - d / 130) * 0.32;
+                                    ctx.beginPath();
+                                    ctx.moveTo(a.x, a.y);
+                                    ctx.lineTo(b.x, b.y);
+                                    ctx.strokeStyle = `rgba(168, 85, 247, ${alpha.toFixed(3)})`;
+                                    ctx.lineWidth = 0.85;
                                     ctx.stroke();
                                 }
                             }
