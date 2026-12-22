@@ -2170,6 +2170,18 @@
 
     <!-- vortcord ai Assistant Widget -->
     <style>
+        @keyframes vaiPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            60% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+        }
+        @keyframes vaiBounce {
+            0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+            40% { transform: translateY(-4px); opacity: 1; }
+        }
+        @keyframes vaiPop {
+            from { opacity: 0; transform: translateY(18px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
         #vai-fab {
             position: fixed;
             bottom: 22px;
@@ -2178,151 +2190,272 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            padding: 10px 16px 10px 12px;
+            padding: 9px 18px 9px 11px;
             border-radius: 999px;
             border: 1px solid rgba(168, 85, 247, 0.55);
-            background: linear-gradient(135deg, rgba(16, 16, 28, 0.96), rgba(30, 18, 46, 0.96));
+            background: linear-gradient(135deg, rgba(14, 14, 26, 0.94) 0%, rgba(28, 16, 46, 0.96) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             color: #fff;
-            font-weight: 700;
+            font-weight: 800;
             font-size: 14px;
+            letter-spacing: 0.3px;
             cursor: pointer;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(168, 85, 247, 0.32);
-            transition: transform 0.16s ease, box-shadow 0.16s ease;
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.62), 0 0 24px rgba(139, 92, 246, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
             direction: ltr;
         }
         #vai-fab:hover {
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65), 0 0 28px rgba(168, 85, 247, 0.5);
+            transform: translateY(-3px) scale(1.03);
+            border-color: rgba(192, 132, 252, 0.85);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 32px rgba(168, 85, 247, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        #vai-fab:active { transform: scale(0.97); }
+        #vai-fab .vai-fab-txt {
+            background: linear-gradient(90deg, #ffffff 0%, #e9d5ff 60%, #fca5a5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
         #vai-fab .vai-dot {
             width: 8px;
             height: 8px;
             border-radius: 50%;
             background: #22c55e;
-            box-shadow: 0 0 10px #22c55e;
+            animation: vaiPulse 2s infinite;
         }
         #vai-box {
             position: fixed;
             bottom: 84px;
             right: 22px;
-            width: min(390px, calc(100vw - 28px));
-            height: min(540px, calc(100vh - 110px));
+            width: min(410px, calc(100vw - 24px));
+            height: min(580px, calc(100vh - 108px));
             z-index: 9999;
             display: none;
             flex-direction: column;
-            border-radius: 20px;
+            border-radius: 22px;
             overflow: hidden;
-            background: linear-gradient(180deg, rgba(16, 16, 28, 0.98), rgba(9, 9, 18, 0.98));
-            border: 1px solid rgba(168, 85, 247, 0.42);
-            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
-            backdrop-filter: blur(18px);
+            background: radial-gradient(circle at 85% 0%, rgba(168, 85, 247, 0.16), transparent 46%),
+                        radial-gradient(circle at 15% 100%, rgba(88, 101, 242, 0.14), transparent 50%),
+                        rgba(10, 10, 19, 0.97);
+            border: 1px solid rgba(168, 85, 247, 0.36);
+            box-shadow: 0 28px 72px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
             direction: rtl;
         }
-        #vai-box.open { display: flex; animation: vaiPop 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
-        @keyframes vaiPop {
-            from { opacity: 0; transform: translateY(14px) scale(0.96); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
+        #vai-box.open { display: flex; animation: vaiPop 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
         .vai-hdr {
             padding: 14px 16px;
-            background: linear-gradient(135deg, rgba(88, 101, 242, 0.22), rgba(168, 85, 247, 0.2));
+            background: linear-gradient(135deg, rgba(88, 101, 242, 0.18), rgba(168, 85, 247, 0.15) 60%, rgba(239, 68, 68, 0.08));
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
         }
-        .vai-brand { display: flex; align-items: center; gap: 10px; }
-        .vai-brand b { font-size: 15px; color: #fff; display: block; direction: ltr; text-align: right; }
-        .vai-brand small { font-size: 11.5px; color: #cbd5e1; }
-        .vai-close {
-            width: 30px;
-            height: 30px;
-            border-radius: 9px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            background: rgba(255, 255, 255, 0.06);
-            color: #e4e4e7;
-            cursor: pointer;
-            font-size: 14px;
+        .vai-brand { display: flex; align-items: center; gap: 11px; }
+        .vai-ico-wrap {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: rgba(12, 12, 22, 0.9);
+            border: 1px solid rgba(168, 85, 247, 0.45);
+            display: grid;
+            place-items: center;
+            box-shadow: 0 4px 14px rgba(168, 85, 247, 0.25);
+            flex-shrink: 0;
         }
-        .vai-close:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+        .vai-brand b {
+            font-size: 15.5px;
+            font-weight: 800;
+            display: block;
+            direction: ltr;
+            text-align: right;
+            background: linear-gradient(90deg, #fff 0%, #ddd6fe 65%, #fca5a5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .vai-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            color: #86efac;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        .vai-status i {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #22c55e;
+            display: inline-block;
+        }
+        .vai-hdr-btns { display: flex; align-items: center; gap: 6px; }
+        .vai-icon-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: #d4d4d8;
+            cursor: pointer;
+            font-size: 13px;
+            display: grid;
+            place-items: center;
+            transition: background 0.14s ease, color 0.14s ease;
+        }
+        .vai-icon-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
         .vai-msgs {
             flex: 1;
             overflow-y: auto;
-            padding: 14px;
+            padding: 16px 14px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
+        }
+        .vai-msgs::-webkit-scrollbar { width: 5px; }
+        .vai-msgs::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, 0.3); border-radius: 999px; }
+        .vai-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+        }
+        .vai-row.usr { justify-content: flex-end; }
+        .vai-bot-av {
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            background: rgba(18, 18, 30, 0.95);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
         }
         .vai-msg {
-            max-width: 88%;
-            padding: 10px 13px;
-            border-radius: 14px;
+            max-width: 85%;
+            padding: 11px 14px;
+            border-radius: 16px;
             font-size: 13px;
-            line-height: 1.65;
-            white-space: pre-wrap;
+            line-height: 1.7;
             word-break: break-word;
         }
         .vai-msg.bot {
-            align-self: flex-start;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid rgba(255, 255, 255, 0.09);
             color: #f4f4f5;
-            border-top-right-radius: 4px;
+            border-bottom-right-radius: 5px;
         }
         .vai-msg.usr {
-            align-self: flex-end;
-            background: linear-gradient(135deg, #5865f2, #8b5cf6);
+            background: linear-gradient(135deg, #5865f2 0%, #8b5cf6 100%);
             color: #fff;
-            border-top-left-radius: 4px;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 6px 18px rgba(88, 101, 242, 0.28);
         }
-        .vai-msg a { color: #93c5fd; text-decoration: underline; }
+        .vai-msg a {
+            color: #93c5fd;
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(147, 197, 253, 0.55);
+            font-weight: 600;
+        }
+        .vai-msg a:hover { color: #bfdbfe; border-bottom-color: #bfdbfe; }
+        .vai-msg .vai-h {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #ddd6fe;
+            margin: 8px 0 4px;
+            display: block;
+        }
+        .vai-msg code {
+            background: rgba(0, 0, 0, 0.38);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #e9d5ff;
+            direction: ltr;
+            display: inline-block;
+        }
+        .vai-typing {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 2px;
+        }
+        .vai-typing span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #c084fc;
+            animation: vaiBounce 1.1s infinite ease-in-out;
+        }
+        .vai-typing span:nth-child(2) { animation-delay: 0.15s; }
+        .vai-typing span:nth-child(3) { animation-delay: 0.3s; }
         .vai-chips {
             display: flex;
             gap: 6px;
-            flex-wrap: wrap;
-            padding: 0 14px 10px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding: 6px 14px 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
+        .vai-chips::-webkit-scrollbar { display: none; }
         .vai-chip {
-            padding: 6px 10px;
+            padding: 6px 12px;
             border-radius: 999px;
-            border: 1px solid rgba(168, 85, 247, 0.35);
-            background: rgba(168, 85, 247, 0.12);
+            border: 1px solid rgba(168, 85, 247, 0.32);
+            background: rgba(168, 85, 247, 0.1);
             color: #e9d5ff;
             font-size: 11.5px;
             font-weight: 600;
+            white-space: nowrap;
             cursor: pointer;
+            transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
         }
-        .vai-chip:hover { background: rgba(168, 85, 247, 0.26); color: #fff; }
+        .vai-chip:hover { background: rgba(168, 85, 247, 0.24); border-color: rgba(192, 132, 252, 0.65); color: #fff; }
+        .vai-chip:active { transform: scale(0.96); }
         .vai-form {
             display: flex;
+            align-items: center;
             gap: 8px;
-            padding: 10px 12px;
+            padding: 10px 12px 12px;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
-            background: rgba(0, 0, 0, 0.25);
+            background: rgba(7, 7, 14, 0.8);
         }
         .vai-form input {
             flex: 1;
-            padding: 10px 12px;
-            border-radius: 12px;
+            padding: 11px 14px;
+            border-radius: 14px;
             border: 1px solid rgba(255, 255, 255, 0.12);
             background: rgba(255, 255, 255, 0.05);
             color: #fff;
             font-size: 13px;
             outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
-        .vai-form input:focus { border-color: #a855f7; }
+        .vai-form input:focus {
+            border-color: rgba(168, 85, 247, 0.75);
+            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.16);
+        }
         .vai-form button {
-            padding: 0 16px;
-            border-radius: 12px;
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
             border: none;
             background: linear-gradient(135deg, #5865f2, #a855f7);
             color: #fff;
-            font-weight: 700;
-            font-size: 13px;
+            font-weight: 800;
+            font-size: 16px;
             cursor: pointer;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            box-shadow: 0 6px 16px rgba(139, 92, 246, 0.35);
+            transition: transform 0.12s ease, opacity 0.14s ease;
         }
-        .vai-form button:disabled { opacity: 0.5; }
+        .vai-form button:hover:not(:disabled) { transform: scale(1.05); }
+        .vai-form button:disabled { opacity: 0.45; cursor: not-allowed; }
     </style>
 
     <button id="vai-fab" type="button" aria-label="vortcord ai">
@@ -2339,23 +2472,29 @@
             <path d="M19 18 L32 47 L45 18 L38.5 18 L32 33.5 L25.5 18 Z" fill="#fff"/>
             <circle cx="49" cy="24" r="3" fill="#ef4444"/>
         </svg>
-        <span>vortcord ai</span>
+        <span class="vai-fab-txt">vortcord ai</span>
         <span class="vai-dot"></span>
     </button>
 
     <div id="vai-box" role="dialog" aria-label="vortcord ai chat">
         <div class="vai-hdr">
             <div class="vai-brand">
-                <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
-                    <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#090910" stroke="url(#vaig)" stroke-width="4"/>
-                    <path d="M19 18 L32 47 L45 18 L38.5 18 L32 33.5 L25.5 18 Z" fill="#fff"/>
-                </svg>
+                <div class="vai-ico-wrap">
+                    <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true">
+                        <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#090910" stroke="url(#vaig)" stroke-width="4"/>
+                        <ellipse cx="32" cy="34" rx="20" ry="8" fill="none" stroke="url(#vaig)" stroke-width="3" transform="rotate(-18 32 34)"/>
+                        <path d="M19 18 L32 47 L45 18 L38.5 18 L32 33.5 L25.5 18 Z" fill="#fff"/>
+                    </svg>
+                </div>
                 <div>
                     <b>vortcord ai</b>
-                    <small>مساعد vortcord الذكي • متصل الآن</small>
+                    <div class="vai-status"><i></i><span>متصل الآن • مساعد vortcord الذكي</span></div>
                 </div>
             </div>
-            <button id="vai-close" class="vai-close" type="button" aria-label="إغلاق">✕</button>
+            <div class="vai-hdr-btns">
+                <button id="vai-clear" class="vai-icon-btn" type="button" title="محادثة جديدة" aria-label="محادثة جديدة">↺</button>
+                <button id="vai-close" class="vai-icon-btn" type="button" title="إغلاق" aria-label="إغلاق">✕</button>
+            </div>
         </div>
 
         <div id="vai-msgs" class="vai-msgs"></div>
@@ -2364,23 +2503,24 @@
             <button type="button" class="vai-chip" data-q="كيف أحمّل تطبيق vortcord على ويندوز؟">⚡ تحميل ويندوز</button>
             <button type="button" class="vai-chip" data-q="كيف أحمّل على الأندرويد؟">📱 أندرويد APK</button>
             <button type="button" class="vai-chip" data-q="كيف أثبّت إضافة المتصفح على كروم أو بريف؟">🌐 نسخة المتصفح</button>
+            <button type="button" class="vai-chip" data-q="وش أقوى المميزات والبلقنات في vortcord؟">✨ المميزات</button>
             <button type="button" class="vai-chip" data-q="طلع لي تحذير Windows SmartScreen أو مشكلة بالتثبيت">🛠️ حل المشاكل</button>
         </div>
 
         <form id="vai-form" class="vai-form">
-            <input id="vai-in" type="text" placeholder="اسأل vortcord ai عن أي شي..." autocomplete="off" />
-            <button id="vai-send" type="submit">إرسال</button>
+            <input id="vai-in" type="text" placeholder="اكتب سؤالك لـ vortcord ai..." autocomplete="off" />
+            <button id="vai-send" type="submit" aria-label="إرسال">➤</button>
         </form>
     </div>
 
     <script>
         (function () {
-            // Live Cloudflare Worker AI endpoint (Groq Llama 3.3 70B + automatic local fallback)
             const VORTCORD_AI_ENDPOINT = "https://vortcord.mv2611523921.workers.dev";
 
             const fab = document.getElementById("vai-fab");
             const box = document.getElementById("vai-box");
             const closeBtn = document.getElementById("vai-close");
+            const clearBtn = document.getElementById("vai-clear");
             const msgsEl = document.getElementById("vai-msgs");
             const form = document.getElementById("vai-form");
             const input = document.getElementById("vai-in");
@@ -2388,94 +2528,90 @@
             const chips = document.getElementById("vai-chips");
             const history = [];
 
+            const BOT_SVG = '<svg width="15" height="15" viewBox="0 0 64 64"><polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#090910" stroke="#a855f7" stroke-width="5"/><path d="M19 18 L32 47 L45 18 L38.5 18 L32 33.5 L25.5 18 Z" fill="#fff"/></svg>';
+
             function escapeHtml(s) {
                 return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
             }
 
             function formatMsg(text) {
-                return escapeHtml(text)
-                    .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
-                    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-                    .replace(/`([^`]+)`/g, '<code style="background:rgba(255,255,255,0.1);padding:1px 5px;border-radius:5px;direction:ltr;display:inline-block">$1</code>');
+                let html = escapeHtml(text);
+                // Markdown links [label](url)
+                html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+                // Bare URLs not already inside href=""
+                html = html.replace(/(^|[^"'>])(https?:\/\/[^\s<]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+                // Headings ### Title
+                html = html.replace(/^#{1,3}\s+(.+)$/gm, '<span class="vai-h">$1</span>');
+                // Bullet points
+                html = html.replace(/^\s*[\*\-]\s+/gm, "• ");
+                // Bold & inline code
+                html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+                html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+                html = html.replace(/\n/g, "<br>");
+                return html;
             }
 
-            function appendMsg(role, text) {
-                const div = document.createElement("div");
-                div.className = "vai-msg " + (role === "user" ? "usr" : "bot");
-                div.innerHTML = formatMsg(text);
-                msgsEl.appendChild(div);
+            function appendMsg(role, contentHtml) {
+                const row = document.createElement("div");
+                row.className = "vai-row " + (role === "user" ? "usr" : "bot");
+
+                if (role !== "user") {
+                    const av = document.createElement("div");
+                    av.className = "vai-bot-av";
+                    av.innerHTML = BOT_SVG;
+                    row.appendChild(av);
+                }
+
+                const bubble = document.createElement("div");
+                bubble.className = "vai-msg " + (role === "user" ? "usr" : "bot");
+                bubble.innerHTML = contentHtml;
+                row.appendChild(bubble);
+
+                msgsEl.appendChild(row);
                 msgsEl.scrollTop = msgsEl.scrollHeight;
-                return div;
+                return bubble;
             }
 
             function localSmartReply(raw) {
                 const q = raw.toLowerCase();
                 if (/اندرويد|أندرويد|جوال|موبايل|apk|android|phone|bluestacks|بلوستاكس/.test(q)) {
                     return "📱 **تطبيق vortcord للأندرويد (3.5 MB فقط):**\n"
-                        + "• رابط التحميل المباشر: https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Android.apk\n"
-                        + "• فيه كل البلقنات، الفويس شغّال، زر عائم قابل للسحب، 10 ثيمات Studio، وتحديث تلقائي (OTA) بدون ما تعيد تحميل الـ APK.\n"
-                        + "• لو بتجربه على BlueStacks، استخدم نسخة **Android 11 (64-bit)** وليس N32.";
+                        + "• [تحميل vortcord-Android.apk](https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Android.apk)\n"
+                        + "• فيه كل البلقنات، الفويس شغّال، زر عائم قابل للسحب، 10 ثيمات Studio، وتحديث تلقائي (OTA).";
                 }
                 if (/ايفون|آيفون|iphone|ios|safari|سفاري/.test(q)) {
                     return "🍎 **تشغيل vortcord على الآيفون (Safari):**\n"
                         + "1. حمّل تطبيق **Userscripts** المجاني من App Store.\n"
-                        + "2. أضف رابط السكربت: https://2gb1.github.io/vortcord/vortcord.user.js\n"
-                        + "3. افتح `discord.com/app` من Safari وبيشتغل معك!";
+                        + "2. أضف [vortcord.user.js](https://2gb1.github.io/vortcord/vortcord.user.js) وافتح `discord.com/app`.";
                 }
                 if (/كروم|بريف|ايدج|إيدج|متصفح|ويب|اضافه|إضافة|extension|chrome|brave|edge|tampermonkey|web/.test(q)) {
-                    return "🌐 **تثبيت نسخة الويب (Chrome / Brave / Edge / Opera):**\n"
-                        + "1. حمّل الإضافة: https://2gb1.github.io/vortcord/vortcord-Extension.zip وفك ضغطها في مجلد.\n"
-                        + "2. افتح `chrome://extensions` وفعّل **Developer mode** (وطفّي `Vencord Web` لو كانت موجودة).\n"
-                        + "3. اضغط **Load unpacked** واختر المجلد ← افتح `discord.com/app`.\n"
-                        + "• أو بضغطة زر عبر **Tampermonkey**: https://2gb1.github.io/vortcord/vortcord.user.js";
+                    return "🌐 **تثبيت نسخة الويب (Chrome / Brave / Edge):**\n"
+                        + "1. حمّل [vortcord-Extension.zip](https://2gb1.github.io/vortcord/vortcord-Extension.zip) وفك ضغطه في مجلد.\n"
+                        + "2. افتح `chrome://extensions` ← فعّل **Developer mode** ← اضغط **Load unpacked** واختر المجلد.\n"
+                        + "• أو بضغطة زر عبر [Tampermonkey](https://2gb1.github.io/vortcord/vortcord.user.js).";
                 }
-                if (/حذف|ازاله|إزالة|مسح|uninstall|ارجع|أرجع/.test(q)) {
-                    return "🗑️ **لإزالة التعديل والرجوع لديسكورد الأصلي:**\n"
-                        + "حمّل ملف `uninstall.bat` من قسم التحميل بالموقع، سكّر ديسكورد بالكامل، وشغّل الملف — يرجع كل شي أصلي خلال ثواني.";
-                }
-                if (/حمايه|حماية|فايروس|فيروس|smartscreen|تحذير|حظر|مشكله|مشكلة|خرب|ما اشتغل|لا يعمل/.test(q)) {
+                if (/حمايه|حماية|فايروس|فيروس|smartscreen|تحذير|حظر|مشكله|مشكلة/.test(q)) {
                     return "🛠️ **حل أشهر مشاكل التثبيت:**\n"
-                        + "• **تنبيه Windows SmartScreen (شاشة زرقاء):** اضغط **More info (معلومات إضافية)** ثم **Run anyway (التشغيل على أي حال)**.\n"
-                        + "• **حظر المتصفح للملف:** اضغط خيارات التحميل واختر **Keep (إبقاء)**.\n"
-                        + "• **عند استخدام `vortcord-installer.bat`:** تأكد إنك سكرت ديسكورد بالكامل حتى من أيقونته جنب الساعة.\n"
-                        + "• **لو تبي أسهل شي بدون مشاكل:** حمّل تطبيق **vortcord-Setup.exe** المستقل!";
+                        + "• **تنبيه Windows SmartScreen:** اضغط **More info** ← **Run anyway**.\n"
+                        + "• **حظر المتصفح:** اضغط خيارات التحميل ← **Keep (إبقاء)**.\n"
+                        + "• **مثبّت `.bat`:** سكّر ديسكورد بالكامل من جنب الساعة قبل التشغيل.";
                 }
-                if (/تحديث|ابديت|أبديت|update/.test(q)) {
-                    return "🔄 **التحديثات في vortcord:**\n"
-                        + "• في تطبيق الويندوز: اضغط زر **🔄 Updates** من الشريط العلوي ← **Check for Updates** ← **Update**.\n"
-                        + "• في الأندرويد: اضغط الزر العائم `vortcord` ← **🔄 OTA Update**.\n"
-                        + "• في Tampermonkey: يتحدث تلقائياً لحاله!";
-                }
-                if (/بلقن|بلاقن|اضافات|إضافات|مميزات|ثيم|استوديو|studio|blur|بلور|gaming|جيمنج|العاب|ألعاب|vip|feature|plugin/.test(q)) {
-                    return "✨ **أقوى مميزات vortcord:**\n"
-                        + "• **🎨 vortcord Studio:** 10 ثيمات داكنة و AMOLED ونيون + ألوان وخلفيات مخصصة.\n"
-                        + "• **🎮 Gaming Mode:** بضغطة زر يخفف الرام ويوقف الحركات وقت اللعب.\n"
-                        + "• **👁️ Privacy Blur (`Ctrl+Shift+B`):** يغبّش الشات والخاص وقت البث والشير.\n"
-                        + "• **أكثر من 20 بلقن جاهز:** `FollowUser`، `PullUser`، `VortVoiceRing`، `TranslateButton`، `LiveVoiceTranslator`، `FakeDeafen`، `StealthStream`، `ArabicLanguage` وغيرها!";
-                }
-                if (/تحميل|تنزيل|ويندوز|كمبيوتر|بيسي|windows|pc|exe|download|setup|portable/.test(q)) {
-                    return "⚡ **تحميل تطبيق vortcord للويندوز (الأسرع والأخف):**\n"
-                        + "• **المثبّت الرسمي:** https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Setup.exe\n"
-                        + "• **النسخة المحمولة (بدون تثبيت):** https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Portable.exe\n"
-                        + "• **ولو تبي تضيفه لديسكورد الأصلي:** حمّل `vortcord-installer.bat` من كرت Windows في الموقع.";
-                }
-                return "هلا بك! 👋 أنا **vortcord ai** وأقدر أساعدك بأي شي يخص **vortcord**:\n"
-                    + "• **⚡ تحميل للويندوز** (تطبيق مستقل أو مثبّت ديسكورد الرسمي)\n"
-                    + "• **📱 تطبيق الأندرويد (APK)** أو **🍎 الآيفون**\n"
-                    + "• **🌐 نسخة المتصفح** (Chrome / Brave / Edge)\n"
-                    + "• **✨ شرح المميزات والبلقنات** أو **🛠️ حل أي مشكلة**\n\n"
-                    + "اكتب سؤالك أو اضغط أحد الأزرار السريعة تحت!";
+                return "⚡ **روابط vortcord المباشرة:**\n"
+                    + "• **ويندوز:** [vortcord-Setup.exe](https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Setup.exe) أو [Portable.exe](https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Portable.exe)\n"
+                    + "• **أندرويد:** [vortcord-Android.apk](https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Android.apk)\n"
+                    + "• **المتصفح:** [vortcord-Extension.zip](https://2gb1.github.io/vortcord/vortcord-Extension.zip)\n\n"
+                    + "اسألني أي سؤال محدد وبساعدك فوراً!";
             }
 
             async function sendQuestion(text) {
                 const clean = text.trim();
                 if (!clean) return;
-                appendMsg("user", clean);
+                appendMsg("user", formatMsg(clean));
                 history.push({ role: "user", content: clean });
                 input.value = "";
                 sendBtn.disabled = true;
 
-                const typing = appendMsg("bot", "⏳ جاري الكتابة...");
+                const typingBubble = appendMsg("bot", '<div class="vai-typing"><span></span><span></span><span></span></div>');
                 let reply = null;
 
                 if (VORTCORD_AI_ENDPOINT) {
@@ -2493,15 +2629,18 @@
                 }
 
                 if (!reply) {
-                    await new Promise(r => setTimeout(r, 260));
                     reply = localSmartReply(clean);
                 }
 
-                typing.innerHTML = formatMsg(reply);
+                typingBubble.innerHTML = formatMsg(reply);
                 history.push({ role: "assistant", content: reply });
                 msgsEl.scrollTop = msgsEl.scrollHeight;
                 sendBtn.disabled = false;
                 input.focus();
+            }
+
+            function greet() {
+                appendMsg("bot", formatMsg("أهلاً بك في **vortcord**! ⚡\nأنا **vortcord ai** — اسألني أي شي عن التحميل للويندوز، الأندرويد، المتصفح، البلقنات، أو حل أي مشكلة وبساعدك فوراً."));
             }
 
             let greeted = false;
@@ -2510,13 +2649,18 @@
                 box.classList.toggle("open", open);
                 if (open && !greeted) {
                     greeted = true;
-                    appendMsg("bot", "أهلاً بك في **vortcord**! ⚡\nأنا **vortcord ai** — اسألني عن التحميل للويندوز، الأندرويد، المتصفح، المميزات، أو حل أي مشكلة وبساعدك فوراً.");
+                    greet();
                 }
                 if (open) setTimeout(() => input.focus(), 120);
             }
 
             fab.onclick = () => toggleChat();
             closeBtn.onclick = () => toggleChat(false);
+            clearBtn.onclick = () => {
+                history.length = 0;
+                msgsEl.innerHTML = "";
+                greet();
+            };
             form.onsubmit = e => {
                 e.preventDefault();
                 sendQuestion(input.value);
