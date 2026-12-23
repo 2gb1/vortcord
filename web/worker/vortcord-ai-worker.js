@@ -18,19 +18,20 @@ Complete vortcord Knowledge:
    - To uninstall: download and run uninstall.bat.
 3. Android Mobile App (vortcord-Android.apk):
    - Direct download: https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Android.apk
-   - Includes all vortcord plugins, Voice Channels, floating draggable "vortcord" button with bottom sheet (Full-Width Chat, Studio, Plugins, Gaming Mode, Privacy Blur, Settings, OTA Update).
-   - Auto-updates plugins/UI via OTA without reinstalling the APK.
+   - Features: Native Kotlin Android app with Official-style 6-tab bottom bar (Servers, DMs, Chat, Plugins, Settings, vortcord), true 1-column mobile Settings (Master -> Detail), full Voice Channels with background keep-alive, GPU-smooth WebView, and automatic OTA plugin/UI updates without reinstalling APK.
+   - If Play Protect warns: tap "More details" -> "Install anyway" (normal for APKs outside Google Play Store).
    - On PC emulators like BlueStacks: requires Android 11 / 64-bit (not N32 Android 7).
-4. Web / Browser Edition (Chrome, Edge, Brave, Opera — Windows/Mac/Linux):
-   - Extension ZIP: https://2gb1.github.io/vortcord/vortcord-Extension.zip
+4. Web / Browser Edition (Chrome, Edge, Brave, Opera, Firefox — Windows/Mac/Linux):
+   - Chrome / Brave / Edge Extension ZIP: https://2gb1.github.io/vortcord/vortcord-Extension.zip
+   - Firefox Extension ZIP: https://2gb1.github.io/vortcord/vortcord-Firefox.zip
      Steps: Extract ZIP to a folder -> open chrome://extensions (or brave://extensions / edge://extensions) -> turn ON Developer mode -> disable "Vencord Web" if installed -> click "Load unpacked" -> select the folder -> open https://discord.com/app.
    - Tampermonkey 1-click Userscript (auto-updates): https://2gb1.github.io/vortcord/vortcord.user.js
    - iPhone (Safari): install free "Userscripts" app from App Store and add vortcord.user.js.
-5. Notable Features & Plugins:
-   - vortcord Studio: 10 dark/AMOLED/neon themes, custom accent colors, custom wallpapers, compact chat.
-   - VortPrivacyBlur: Blur chat/DMs/names/media (hover to reveal), shortcut Ctrl+Shift+B or top bar Blur button.
-   - Gaming Mode: 1-click ultra-low RAM & zero-lag mode while gaming.
-   - VortVoiceRing, FollowUser, PullUser, TranslateButton, LiveVoiceTranslator, AIResponder, ArabicLanguage, FakeDeafen, DeleteMessage, StealthStream, BetterMicrophone, FontCustomizer.
+5. Notable Features, Shortcuts & Plugins:
+   - vortcord Studio: 10 dark/AMOLED/neon themes, interactive Mouse-Reactive Obsidian Neural Diamond UI inside tabs, custom accent colors, custom wallpapers, compact chat.
+   - Keyboard Shortcuts: Ctrl+Shift+K (Quick Command Palette to search/toggle any plugin or theme), Ctrl+Shift+G (Gaming Mode), Ctrl+Shift+B (Privacy Blur).
+   - One-Click Plugin Starter Packs (Essentials, Voice Pro, Visuals & Arabic) + System Health & Diagnostics inside vortcord Settings.
+   - VortPrivacyBlur, VortVoiceRing, FollowUser, PullUser, TranslateButton, LiveVoiceTranslator, AIResponder, ArabicLanguage, FakeDeafen, DeleteMessage, StealthStream, BetterMicrophone, FontCustomizer, oAnimals, CustomBackground.
    - Updates: Click Updates -> Check for Updates -> Update inside vortcord.
 
 Never invent fake links or ask for user Discord tokens/passwords.`;

@@ -1165,14 +1165,15 @@
         <div class="typed-line"><span id="typedTxt"></span><span class="caret"></span></div>
         <p data-i18n="hero.sub">Ultra-fast, lightweight Discord experience with 10 Studio themes, built-in Privacy Blur, Gaming Mode, and exclusive plugins — across Desktop, Android, and Browser.</p>
         <div class="hero-cta">
-            <a class="btn primary dl" href="https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Setup.exe" data-i18n="hero.ctaWin">⚡ Download for Windows</a>
+            <a id="heroPrimaryCta" class="btn primary dl" href="https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Setup.exe" data-i18n="hero.ctaWin">⚡ Download for Windows</a>
             <button class="btn" type="button" data-go="mobile" data-i18n="hero.ctaMob">📱 Android APK</button>
             <button class="btn" type="button" data-go="web" data-i18n="hero.ctaWeb">🌐 Browser Extension</button>
             <button class="btn" type="button" data-go="plugins" data-i18n="hero.ctaPlug">🧩 Explore Plugins</button>
         </div>
+        <div id="osDetectBar" style="margin:-14px auto 22px;font-size:12px;color:#c4b5fd;font-weight:700;min-height:18px;"></div>
         <div class="stats-bar">
             <div class="stat-card"><b id="statVisits">…</b><span data-i18n="stat.visits">Site Visitors</span></div>
-            <div class="stat-card"><b id="statPlugins">21+</b><span data-i18n="stat.plugins">Custom Plugins</span></div>
+            <div class="stat-card"><b id="statPlugins">23+</b><span data-i18n="stat.plugins">Custom Plugins</span></div>
             <div class="stat-card"><b id="statVer">v1.0</b><span id="statDate" data-i18n="stat.updated">Latest Release</span></div>
             <div class="stat-card"><b>4</b><span data-i18n="stat.platforms">Platforms Ready</span></div>
         </div>
@@ -1218,6 +1219,7 @@
                     <div class="btn-row">
                         <a class="btn primary dl" href="vortcord-installer.bat" download="vortcord-installer.bat" data-i18n="desk.btnBat">📥 Download Installer (.bat)</a>
                         <a class="btn dl" href="uninstall.bat" download="uninstall.bat" data-i18n="desk.btnUn">🗑️ Uninstaller</a>
+                        <button class="btn" type="button" id="viewInstallerCode" data-i18n="desk.btnCode">🔍 View Installer Code</button>
                     </div>
                 </div>
             </div>
@@ -1249,9 +1251,9 @@
                     <h3 data-i18n="mob.andTitle">vortcord Android App (.apk)</h3>
                     <p data-i18n="mob.andDesc">Native Kotlin Android app with Official-style 6-tab bottom bar, full-width DMs &amp; Chat, WebRTC Voice Channels, Studio themes, and instant OTA updates.</p>
                     <ul class="feat-list">
-                        <li data-i18n="mob.f1">Full Voice Channels &amp; background keep-alive (no restart when switching apps)</li>
+                        <li data-i18n="mob.f1">True 1-column mobile Settings (Master → Detail), full-width Chat &amp; GPU-smooth WebView</li>
                         <li data-i18n="mob.f2">Official-style 6-tab bottom bar (Servers, DMs, Chat, Plugins, Settings, vortcord)</li>
-                        <li data-i18n="mob.f3">OTA Auto-Updates — new plugins &amp; fixes arrive without reinstalling APK</li>
+                        <li data-i18n="mob.f3">Full Voice Channels, background keep-alive &amp; instant OTA updates (no reinstall needed)</li>
                         <li data-i18n="mob.f4">Play Protect tip: tap "More details" → "Install anyway" (normal for APKs outside Play Store)</li>
                     </ul>
                     <div class="btn-row">
@@ -1353,6 +1355,16 @@
 
             <div class="grid-3">
                 <div class="card">
+                    <div class="card-ico">💎</div>
+                    <h3 data-i18n="stu.fxTitle">Obsidian Mouse Neural UI</h3>
+                    <p data-i18n="stu.fxDesc">Interactive mouse-tracking diamond threads &amp; glowing card spotlights right inside vortcord Plugins, Studio &amp; Settings — synced live to your theme.</p>
+                </div>
+                <div class="card">
+                    <div class="card-ico">⌨️</div>
+                    <h3 data-i18n="stu.palTitle">Quick Palette (Ctrl+Shift+K)</h3>
+                    <p data-i18n="stu.palDesc">Instant spotlight command palette to switch themes, toggle any plugin, run Gaming Mode or Privacy Blur, and trim RAM in 1 second.</p>
+                </div>
+                <div class="card">
                     <div class="card-ico">🎮</div>
                     <h3 data-i18n="stu.gTitle">Gaming Mode</h3>
                     <p data-i18n="stu.gDesc">One click drops RAM usage and pauses heavy animations while gaming, then restores everything seamlessly.</p>
@@ -1363,9 +1375,14 @@
                     <p data-i18n="stu.bDesc">Press Ctrl+Shift+B or click Blur in the top bar to hide DMs, names, and media during screen share — hover to reveal.</p>
                 </div>
                 <div class="card">
-                    <div class="card-ico">⚡</div>
-                    <h3 data-i18n="stu.cTitle">Quick Command Bar</h3>
-                    <p data-i18n="stu.cDesc">Instant top-bar access to Studio, Plugins, Updates, Gaming Mode, Blur, live RAM Trimmer, and Clock.</p>
+                    <div class="card-ico">📦</div>
+                    <h3 data-i18n="stu.packTitle">One-Click Plugin Packs</h3>
+                    <p data-i18n="stu.packDesc">Apply curated Essentials, Voice Pro, or Visuals &amp; Arabic starter packs in one click — or copy your active plugin setup to share.</p>
+                </div>
+                <div class="card">
+                    <div class="card-ico">🩺</div>
+                    <h3 data-i18n="stu.diagTitle">System Health &amp; Diagnostics</h3>
+                    <p data-i18n="stu.diagDesc">Inspect live platform info, active plugin load, patch status, and copy clean diagnostics reports directly from vortcord Settings.</p>
                 </div>
             </div>
         </section>
@@ -1508,9 +1525,9 @@
                     "mob.andTag": "Android 7.0+ • Only 3.5 MB",
                     "mob.andTitle": "vortcord Android App (.apk)",
                     "mob.andDesc": "Native Kotlin Android app with Official-style 6-tab bottom bar, full-width DMs & Chat, WebRTC Voice Channels, Studio themes, and instant OTA updates.",
-                    "mob.f1": "Full Voice Channels & background keep-alive (no restart when switching apps)",
+                    "mob.f1": "True 1-column mobile Settings (Master → Detail), full-width Chat & GPU-smooth WebView",
                     "mob.f2": "Official-style 6-tab bottom bar (Servers, DMs, Chat, Plugins, Settings, vortcord)",
-                    "mob.f3": "OTA Auto-Updates — new plugins & fixes arrive without reinstalling APK",
+                    "mob.f3": "Full Voice Channels, background keep-alive & instant OTA updates (no reinstall needed)",
                     "mob.f4": "Play Protect tip: tap \"More details\" → \"Install anyway\" (normal for APKs outside Play Store)",
                     "mob.btnApk": "📱 Download Android APK",
                     "mob.iosTag": "iPhone / iPad (Safari)",
@@ -1547,12 +1564,18 @@
                     "stu.sub": "Click any preset below to preview its live accent palette right on this website!",
                     "stu.themeTitle": "🎨 10 Hand-Crafted Studio Presets",
                     "stu.themeSub": "Switch themes, accent colors, wallpapers, and corner radius live inside vortcord with zero restart.",
+                    "stu.fxTitle": "Obsidian Mouse Neural UI",
+                    "stu.fxDesc": "Interactive mouse-tracking diamond threads & glowing card spotlights right inside vortcord Plugins, Studio & Settings — synced live to your theme.",
+                    "stu.palTitle": "Quick Palette (Ctrl+Shift+K)",
+                    "stu.palDesc": "Instant spotlight command palette to switch themes, toggle any plugin, run Gaming Mode or Privacy Blur, and trim RAM in 1 second.",
                     "stu.gTitle": "Gaming Mode",
                     "stu.gDesc": "One click drops RAM usage and pauses heavy animations while gaming, then restores everything seamlessly.",
                     "stu.bTitle": "Privacy Blur",
                     "stu.bDesc": "Press Ctrl+Shift+B or click Blur in the top bar to hide DMs, names, and media during screen share — hover to reveal.",
-                    "stu.cTitle": "Quick Command Bar",
-                    "stu.cDesc": "Instant top-bar access to Studio, Plugins, Updates, Gaming Mode, Blur, live RAM Trimmer, and Clock.",
+                    "stu.packTitle": "One-Click Plugin Packs",
+                    "stu.packDesc": "Apply curated Essentials, Voice Pro, or Visuals & Arabic starter packs in one click — or copy your active plugin setup to share.",
+                    "stu.diagTitle": "System Health & Diagnostics",
+                    "stu.diagDesc": "Inspect live platform info, active plugin load, patch status, and copy clean diagnostics reports directly from vortcord Settings.",
                     "help.title": "🛠️ Help, FAQ & Ideas",
                     "help.sub": "Quick fixes for common questions, or ask vortcord ai in the bottom-right corner anytime.",
                     "help.ideaTitle": "💡 Have a Plugin Idea or Feedback?",
@@ -1620,9 +1643,9 @@
                     "mob.andTag": "أندرويد 7+ • الحجم 3.5 MB فقط",
                     "mob.andTitle": "تطبيق vortcord للأندرويد (.apk)",
                     "mob.andDesc": "تطبيق أندرويد نقي بـ Kotlin بشريط سفلي رسمي بـ 6 أزرار، شات وخاصّات بعرض كامل، فويس وثيمات Studio، وتحديثات OTA فورية.",
-                    "mob.f1": "دخول الفويس والمكالمات مع بقاء التطبيق شغال بالخلفية بدون إعادة تشغيل",
+                    "mob.f1": "إعدادات جوال بعمود واحد (مثل ديسكورد الأصلي)، شات بعرض كامل، وأداء GPU سلس جداً",
                     "mob.f2": "شريط سفلي بـ 6 أزرار (السيرفرات، الخاص، الشات، البلقنات، الإعدادات، vortcord)",
-                    "mob.f3": "تحديثات OTA تلقائية — توصلك الإضافات والتعديلات بدون حذف التطبيق",
+                    "mob.f3": "فويس كامل مع بقاء التطبيق بالخلفية + تحديثات OTA فورية بدون حذف الـ APK",
                     "mob.f4": "ملاحظة التثبيت: لو ظهر تحذير Play Protect اضغط \"مزيد من التفاصيل\" ← \"التثبيت على أي حال\"",
                     "mob.btnApk": "📱 تحميل تطبيق الأندرويد (APK)",
                     "mob.iosTag": "آيفون / آيباد (Safari)",
@@ -1659,12 +1682,18 @@
                     "stu.sub": "اضغط على أي ثيم تحت عشان تعاين ألوانه مباشرة على الموقع!",
                     "stu.themeTitle": "🎨 10 ثيمات Studio مصممة بعناية",
                     "stu.themeSub": "غيّر الثيم واللون الأساسي والخلفيات وحواف النوافذ فوراً داخل vortcord بدون ريستارت.",
+                    "stu.fxTitle": "ثيم الخيوط والألماس التفاعلي بالماوس",
+                    "stu.fxDesc": "نفس خيوط Obsidian Neural Diamond وتوهج الكروت التفاعلي مع الماوس داخل صفحات البلقنات وStudio والإعدادات — متناسق مع لون ثيمك لحظياً.",
+                    "stu.palTitle": "قائمة الأوامر السريعة (Ctrl+Shift+K)",
+                    "stu.palDesc": "بحث فوري لتبديل أي ثيم، تشغيل أو إيقاف أي بلقن، تفعيل وضع الألعاب أو البلور، وتنظيف الرام في ثانية.",
                     "stu.gTitle": "وضع الألعاب (Gaming Mode)",
                     "stu.gDesc": "بضغطة زر يخفف استخدام الرام ويوقف الحركات الثقيلة وقت اللعب ويرجّع كل شي بس تطفيه.",
                     "stu.bTitle": "درع الخصوصية (Privacy Blur)",
                     "stu.bDesc": "اختصار Ctrl+Shift+B أو زر Blur فوق يغبّش الشات والخاص والصور وقت البث والشير — ويوضح عند الماوس.",
-                    "stu.cTitle": "الشريط العلوي السريع",
-                    "stu.cDesc": "وصول فوري لـ Studio، البلقنات، التحديثات، وضع الألعاب، البلور، وتنظيف الرام بضغطة زر.",
+                    "stu.packTitle": "باقات بلقنات بضغطة زر",
+                    "stu.packDesc": "فعّل باقة الأساسيات أو الفويس أو الشكل والتعريب بضغطة واحدة، أو انسخ قائمة بلقناتك لمشاركتها.",
+                    "stu.diagTitle": "فحص صحة النظام والتشخيص",
+                    "stu.diagDesc": "شوف حالة المنصة والبلقنات والباتشات وانسخ تقرير تشخيص نظيف مباشرة من إعدادات vortcord.",
                     "help.title": "🛠️ المساعدة والأسئلة الشائعة",
                     "help.sub": "حلول سريعة لأشهر الأسئلة، أو اسأل vortcord ai بالأسفل بأي وقت.",
                     "help.ideaTitle": "💡 عندك فكرة بلقن أو اقتراح؟",
@@ -1698,8 +1727,10 @@
                 { name: "BadgeAndAgeChanger", cat: "Visuals", en: "Customize profile badges and account age display.", ar: "تخصيص شارات البروفايل وعرض عمر الحساب." },
                 { name: "UsernameHunter", cat: "Core", en: "Check available Discord usernames cleanly.", ar: "البحث وفحص يوزرات ديسكورد المتاحة." },
                 { name: "VoiceChannelBlacklist", cat: "Voice", en: "Automatically mute or manage blacklisted voice users.", ar: "إدارة وكتم المستخدمين في القائمة السوداء بالفويس." },
-                { name: "VortBadge", cat: "Visuals", en: "Sleek dark VortBadge next to your name in chat.", ar: "شارة VortBadge فخمة ومظلمة تظهر جنب اسمك." },
+                { name: "VortBadge", cat: "Visuals", en: "Sleek dark VortBadge next to your name in chat (configurable text).", ar: "شارة VortBadge فخمة ومظلمة تظهر جنب اسمك مع إمكانية تعديل النص." },
                 { name: "VortMessageTools", cat: "Chat", en: "VIP quick message copy, hide, edit & bookmark tools.", ar: "أدوات رسائل متقدمة للـ VIP (نسخ، إخفاء، تعديل، وحفظ)." },
+                { name: "oAnimals", cat: "Visuals", en: "Interactive animated desktop pets that follow your mouse with XP, levels & custom image pets.", ar: "مرافقين متحركين يلحقون الماوس مع مستويات وإنجازات وإضافة مرافقك من أي صورة." },
+                { name: "CustomBackground", cat: "Visuals", en: "Full custom image/GIF Discord background with auto-matched chat color engine.", ar: "خلفية صور أو GIF كاملة لديسكورد مع تلوين ذكي تلقائي للواجهة." },
             ];
 
             const THEMES = [
@@ -1723,10 +1754,22 @@
                     aAr: "إيه آمن 100%! لأن التطبيق مجاني وبدون شهادة توقيع مدفوعة من مايكروسوفت، ويندوز يطلع تحذير تلقائي. اضغط «More info» ثم «Run anyway»."
                 },
                 {
+                    qEn: "Android says \"Blocked by Play Protect\" when installing the APK — how do I install it?",
+                    aEn: "Google Play Protect warns on any free APK downloaded outside the Play Store. Tap \"More details\" → \"Install anyway\" to finish installing vortcord Android safely.",
+                    qAr: "طلع لي «تم حظر التطبيق بواسطة Play Protect» عند تثبيت APK — وش الحل؟",
+                    aAr: "هذا تنبيه روتيني من قوقل لأي تطبيق APK من خارج متجر Play. اضغط «مزيد من التفاصيل» (More details) ← «التثبيت على أي حال» (Install anyway) وبيتثبت مباشرة بأمان."
+                },
+                {
+                    qEn: "What keyboard shortcuts are built into vortcord?",
+                    aEn: "Ctrl+Shift+K opens the Quick Command Palette (search themes, plugins & actions), Ctrl+Shift+G toggles Gaming Mode, and Ctrl+Shift+B toggles Privacy Blur.",
+                    qAr: "وش الاختصارات السريعة المدمجة في vortcord؟",
+                    aAr: "Ctrl+Shift+K يفتح قائمة الأوامر السريعة (تبديل ثيمات وبلقنات بلحظة)، Ctrl+Shift+G لوضع الألعاب، و Ctrl+Shift+B لدرع الخصوصية Blur."
+                },
+                {
                     qEn: "How do I update vortcord when new features drop?",
-                    aEn: "In the Desktop app click \"Updates\" in the top bar → \"Check for Updates\". On Android tap the floating vortcord pill → \"OTA Update\". On Tampermonkey updates happen automatically!",
+                    aEn: "In the Desktop app click \"Updates\" in the top bar → \"Check for Updates\". On Android tap the bottom \"vortcord\" tab → \"OTA Update\". On Tampermonkey updates happen automatically!",
                     qAr: "كيف أحدّث vortcord لما ينزل تحديث جديد؟",
-                    aAr: "في تطبيق الويندوز اضغط «Updates» من الشريط العلوي. في الأندرويد اضغط الزر العائم «vortcord» ثم «OTA Update». وفي Tampermonkey يتحدث لحاله!"
+                    aAr: "في تطبيق الويندوز اضغط «Updates» من الشريط العلوي. في الأندرويد اضغط زر «vortcord» في الشريط السفلي ثم «OTA Update». وفي Tampermonkey يتحدث لحاله!"
                 },
                 {
                     qEn: "Can I test the Android APK on BlueStacks on PC?",
@@ -1998,7 +2041,75 @@
 
             renderThemes();
             applyLanguage();
-            showRoom(location.hash.slice(1) || "desktop");
+
+            // Smart OS Auto-Detection (auto-selects the best room & primary download when no #hash is provided)
+            const ua = navigator.userAgent || "";
+            const detectedPlatform = /Android/i.test(ua)
+                ? "android"
+                : /iPhone|iPad|iPod/i.test(ua)
+                    ? "ios"
+                    : /Windows/i.test(ua)
+                        ? "windows"
+                        : "web";
+
+            function updatePlatformBanner() {
+                const bar = document.getElementById("osDetectBar");
+                const cta = document.getElementById("heroPrimaryCta");
+                if (!bar || !cta) return;
+                if (detectedPlatform === "android") {
+                    bar.textContent = lang === "ar" ? "📱 تم اكتشاف جهازك: Android — النسخة المناسبة جاهزة بالأسفل" : "📱 Detected Android — Recommended APK selected below";
+                    cta.href = "https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Android.apk";
+                    cta.textContent = lang === "ar" ? "📱 تحميل تطبيق الأندرويد (APK)" : "📱 Download Android APK";
+                } else if (detectedPlatform === "ios") {
+                    bar.textContent = lang === "ar" ? "🍎 تم اكتشاف جهازك: iPhone / iPad — استخدم Safari Userscripts" : "🍎 Detected iOS — Safari Userscript ready below";
+                    cta.href = "vortcord.user.js";
+                    cta.textContent = lang === "ar" ? "⚡ تحميل vortcord.user.js" : "⚡ Get vortcord.user.js";
+                } else if (detectedPlatform === "web") {
+                    bar.textContent = lang === "ar" ? "🌐 تم اكتشاف جهازك: المتصفح — إضافة Chrome / Firefox جاهزة" : "🌐 Browser Edition ready for Chrome, Brave, Edge & Firefox";
+                    cta.href = "vortcord-Extension.zip";
+                    cta.textContent = lang === "ar" ? "🧩 تحميل إضافة المتصفح (.zip)" : "🧩 Download Browser Extension";
+                } else {
+                    bar.textContent = lang === "ar" ? "⚡ تم اكتشاف جهازك: Windows — التطبيق المستقل هو الأسرع والأخف" : "⚡ Detected Windows — Standalone App recommended";
+                    cta.href = "https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Setup.exe";
+                    cta.textContent = t("hero.ctaWin");
+                }
+            }
+            updatePlatformBanner();
+            const origApplyLang = applyLanguage;
+            document.getElementById("langToggle").onclick = () => {
+                lang = lang === "en" ? "ar" : "en";
+                localStorage.setItem("vortcord_site_lang", lang);
+                origApplyLang();
+                updatePlatformBanner();
+            };
+
+            const defaultRoom = (detectedPlatform === "android" || detectedPlatform === "ios")
+                ? "mobile"
+                : detectedPlatform === "web"
+                    ? "web"
+                    : "desktop";
+            showRoom(location.hash.slice(1) || defaultRoom);
+
+            // Live Installer Code Viewer Modal
+            const codeModal = document.getElementById("codeModal");
+            const codePre = document.getElementById("codePre");
+            const viewCodeBtn = document.getElementById("viewInstallerCode");
+            const closeCodeBtn = document.getElementById("closeCode");
+            if (codeModal && viewCodeBtn) {
+                viewCodeBtn.onclick = async () => {
+                    codeModal.classList.add("open");
+                    if (codePre) codePre.textContent = lang === "ar" ? "جاري تحميل الكود..." : "Loading vortcord-installer.bat...";
+                    try {
+                        const res = await fetch("vortcord-installer.bat?t=" + Date.now());
+                        if (codePre) codePre.textContent = res.ok ? await res.text() : "Unable to load installer script.";
+                    } catch {
+                        if (codePre) codePre.textContent = "Unable to load installer script.";
+                    }
+                };
+                if (closeCodeBtn) closeCodeBtn.onclick = () => codeModal.classList.remove("open");
+                codeModal.onclick = e => { if (e.target === codeModal) codeModal.classList.remove("open"); };
+                document.addEventListener("keydown", e => { if (e.key === "Escape") codeModal.classList.remove("open"); });
+            }
 
             // Cinematic Startup Intro dismiss
             const introEl = document.getElementById("vortIntro");
@@ -2012,15 +2123,15 @@
             const typedEl = document.getElementById("typedTxt");
             const phrasesEn = [
                 "Fast, lightweight & built for power users.",
-                "10 live Studio themes & custom wallpapers.",
-                "Windows Desktop • Android APK • Web Extension.",
-                "21+ exclusive plugins & live vortcord ai."
+                "Mouse-reactive Obsidian UI & 10 live Studio themes.",
+                "Windows Desktop • Android APK • Chrome & Firefox.",
+                "23+ custom plugins, Ctrl+Shift+K Palette & vortcord ai."
             ];
             const phrasesAr = [
                 "سريع، خفيف، ومصمم لتجربة ديسكورد مثالية.",
-                "10 ثيمات Studio فخمة وخلفيات مخصصة.",
-                "ويندوز • أندرويد APK • إضافة المتصفح.",
-                "أكثر من 21 بلقن حصري + مساعد vortcord ai الحي."
+                "ثيم Obsidian تفاعلي بالماوس + 10 ثيمات Studio فخمة.",
+                "ويندوز • أندرويد APK • إضافات كروم وفايرفوكس.",
+                "أكثر من 23 بلقن مخصص + أوامر Ctrl+Shift+K + vortcord ai."
             ];
             let pIdx = 0, cIdx = 0, del = false;
             function tickTyped() {
