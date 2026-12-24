@@ -17,7 +17,7 @@
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:image" content="https://2gb1.github.io/vortcord/assets/vortcord-logo.gif" />
     <link rel="icon" type="image/gif" href="assets/vortcord-logo.gif" />
-    <meta name="theme-color" content="#ec4899" />
+    <meta name="theme-color" content="#dc2626" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,16 +25,33 @@
 
     <style>
         :root {
-            --accent: #8b5cf6;
-            --accent2: #5865f2;
+            --accent: #dc2626;
+            --accent2: #991b1b;
             --accent3: #ef4444;
-            --bg: #07070e;
-            --surface: rgba(16, 16, 28, 0.78);
-            --surface-strong: rgba(18, 18, 32, 0.94);
+            --bg: #050506;
+            --surface: rgba(14, 12, 14, 0.84);
+            --surface-strong: rgba(16, 13, 15, 0.96);
             --border: rgba(255, 255, 255, 0.09);
             --ink: #f4f4f5;
             --muted: #a1a1aa;
             --radius: 18px;
+        }
+
+        ::selection { background: rgba(220, 38, 38, 0.38); color: #ffffff; }
+        img, .vort-logo-lock, .hero-orb, .intro-orb, .brand {
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-user-drag: none;
+        }
+        .vort-logo-lock {
+            background-image: url("assets/vortcord-logo.gif");
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            pointer-events: none;
+            display: block;
+            flex-shrink: 0;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -164,7 +181,7 @@
             position: fixed;
             inset: 0;
             z-index: 99999;
-            background: radial-gradient(circle at 50% 45%, rgba(139, 92, 246, 0.22), transparent 55%), #05050a;
+            background: radial-gradient(circle at 50% 45%, rgba(220, 38, 38, 0.24), transparent 55%), #050506;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -369,8 +386,8 @@
             height: 36px;
             padding: 0 14px;
             border-radius: 999px;
-            border: 1px solid rgba(168, 85, 247, 0.45);
-            background: rgba(168, 85, 247, 0.14);
+            border: 1px solid rgba(220, 38, 38, 0.45);
+            background: rgba(220, 38, 38, 0.16);
             color: #e9d5ff;
             font-family: inherit;
             font-size: 12.5px;
@@ -381,7 +398,7 @@
             gap: 6px;
             transition: background 0.15s ease, transform 0.12s ease;
         }
-        .lang-btn:hover { background: rgba(168, 85, 247, 0.28); color: #fff; }
+        .lang-btn:hover { background: rgba(220, 38, 38, 0.32); color: #fff; }
         .lang-btn:active { transform: scale(0.96); }
 
         /* Hero */
@@ -1094,7 +1111,7 @@
     <!-- Cinematic vortcord Intro -->
     <div id="vortIntro" title="Click to skip">
         <div class="intro-orb">
-            <img src="assets/vortcord-logo.gif" alt="vortcord" width="96" height="96" style="border-radius:18px;object-fit:contain;display:block;" />
+            <div class="vort-logo-lock" style="width:96px;height:96px;border-radius:18px;" aria-hidden="true"></div>
         </div>
         <div class="intro-word" aria-label="vortcord">
             <span style="--i:0">v</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">t</span><span style="--i:4">c</span><span style="--i:5">o</span><span style="--i:6">r</span><span style="--i:7">d</span>
@@ -1107,7 +1124,7 @@
     <div class="nav-wrap">
         <nav class="nav" aria-label="Main navigation">
             <div class="brand" id="brandHome">
-                <img src="assets/vortcord-logo.gif" alt="vortcord" width="30" height="30" style="border-radius:8px;object-fit:contain;display:block;" />
+                <div class="vort-logo-lock" style="width:30px;height:30px;border-radius:8px;" aria-hidden="true"></div>
                 <span>vortcord</span>
             </div>
 
@@ -1140,7 +1157,7 @@
     <!-- Hero -->
     <header class="hero">
         <div class="hero-orb">
-            <img src="assets/vortcord-logo.gif" alt="vortcord" width="88" height="88" style="border-radius:18px;object-fit:contain;display:block;" />
+            <div class="vort-logo-lock" style="width:88px;height:88px;border-radius:18px;" aria-hidden="true"></div>
         </div>
         <div class="hero-badge"><i></i><span data-i18n="hero.badge">All-in-One Suite • Windows, Android & Web</span></div>
         <h1>vortcord</h1>
@@ -2163,6 +2180,17 @@
                 if (e.target && e.target.closest && e.target.closest("button, a.btn")) playClickPop();
             });
 
+            document.addEventListener("contextmenu", e => {
+                if (e.target && e.target.closest && e.target.closest(".vort-logo-lock, .hero-orb, .intro-orb, .brand, img")) {
+                    e.preventDefault();
+                }
+            });
+            document.addEventListener("dragstart", e => {
+                if (e.target && e.target.closest && e.target.closest(".vort-logo-lock, .hero-orb, .intro-orb, .brand, img")) {
+                    e.preventDefault();
+                }
+            });
+
             document.getElementById("shareBtn").onclick = async () => {
                 try {
                     await navigator.clipboard.writeText("https://2gb1.github.io/vortcord/");
@@ -2183,11 +2211,11 @@
             });
 
             const QUICK_ACCENTS = [
+                ["#dc2626", "#991b1b"],
+                ["#ef4444", "#7f1d1d"],
                 ["#8b5cf6", "#5865f2"],
                 ["#38bdf8", "#0284c7"],
-                ["#ef4444", "#b91c1c"],
                 ["#10b981", "#059669"],
-                ["#ec4899", "#a855f7"],
                 ["#f59e0b", "#d97706"],
             ];
             document.getElementById("fxDots").innerHTML = QUICK_ACCENTS.map(([c1, c2]) =>
@@ -2223,7 +2251,7 @@
                     const now = performance.now();
                     if (now - lastSparkAt > 24 && sparks.length < 40) {
                         lastSparkAt = now;
-                        const palette = ["168,85,247", "88,101,242", "239,68,68", "226,232,240"];
+                        const palette = ["220,38,38", "239,68,68", "153,27,27", "244,244,245"];
                         sparks.push({
                             x: mouseX + (Math.random() - 0.5) * 6,
                             y: mouseY + (Math.random() - 0.5) * 6,
