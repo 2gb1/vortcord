@@ -25,13 +25,13 @@
 
     <style>
         :root {
-            --accent: #dc2626;
-            --accent2: #991b1b;
-            --accent3: #ef4444;
+            --accent: #b91c1c;
+            --accent2: #7f1d1d;
+            --accent3: #dc2626;
             --bg: #050506;
-            --surface: rgba(14, 12, 14, 0.84);
-            --surface-strong: rgba(16, 13, 15, 0.96);
-            --border: rgba(255, 255, 255, 0.09);
+            --surface: rgba(12, 8, 9, 0.88);
+            --surface-strong: rgba(15, 8, 10, 0.96);
+            --border: rgba(185, 28, 28, 0.22);
             --ink: #f4f4f5;
             --muted: #a1a1aa;
             --radius: 18px;
@@ -133,8 +133,8 @@
             transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
         }
         .nav-ico:hover {
-            background: rgba(168, 85, 247, 0.22);
-            border-color: rgba(168, 85, 247, 0.55);
+            background: rgba(185, 28, 28, 0.26);
+            border-color: rgba(220, 38, 38, 0.58);
             color: #fff;
         }
         .nav-ico:active { transform: scale(0.94); }
@@ -146,9 +146,9 @@
             width: 260px;
             padding: 16px;
             border-radius: 18px;
-            background: rgba(13, 13, 24, 0.96);
-            border: 1px solid rgba(168, 85, 247, 0.4);
-            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.75);
+            background: rgba(12, 6, 8, 0.97);
+            border: 1px solid rgba(185, 28, 28, 0.45);
+            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.82);
             backdrop-filter: blur(18px);
             display: none;
             flex-direction: column;
@@ -209,9 +209,9 @@
             position: absolute;
             inset: -14px;
             border-radius: 50%;
-            background: conic-gradient(from 0deg, #5865f2, #a855f7, #ef4444, #5865f2);
+            background: conic-gradient(from 0deg, #7f1d1d, #b91c1c, #dc2626, #450a0a, #7f1d1d);
             filter: blur(22px);
-            opacity: 0.55;
+            opacity: 0.6;
             animation: introSpin 3.6s linear infinite;
         }
         .intro-orb svg { position: relative; z-index: 1; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.75)); }
@@ -227,11 +227,11 @@
             display: inline-block;
             opacity: 0;
             transform: translateY(22px) scale(0.85);
-            background: linear-gradient(135deg, #ffffff 0%, #e9d5ff 55%, #fca5a5 100%);
+            background: linear-gradient(135deg, #ffffff 0%, #fca5a5 55%, #dc2626 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.45));
+            filter: drop-shadow(0 0 18px rgba(185, 28, 28, 0.55));
             animation: letterRise 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
             animation-delay: calc(var(--i) * 55ms + 120ms);
         }
@@ -239,7 +239,7 @@
             width: 180px;
             height: 3px;
             border-radius: 999px;
-            background: linear-gradient(90deg, transparent, #5865f2, #a855f7, #ef4444, transparent);
+            background: linear-gradient(90deg, transparent, #7f1d1d, #dc2626, #7f1d1d, transparent);
             transform: scaleX(0);
             animation: lineGrow 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
         }
@@ -386,9 +386,9 @@
             height: 36px;
             padding: 0 14px;
             border-radius: 999px;
-            border: 1px solid rgba(220, 38, 38, 0.45);
-            background: rgba(220, 38, 38, 0.16);
-            color: #e9d5ff;
+            border: 1px solid rgba(185, 28, 28, 0.52);
+            background: rgba(153, 27, 27, 0.22);
+            color: #fecaca;
             font-family: inherit;
             font-size: 12.5px;
             font-weight: 800;
@@ -398,7 +398,7 @@
             gap: 6px;
             transition: background 0.15s ease, transform 0.12s ease;
         }
-        .lang-btn:hover { background: rgba(220, 38, 38, 0.32); color: #fff; }
+        .lang-btn:hover { background: rgba(185, 28, 28, 0.38); color: #fff; }
         .lang-btn:active { transform: scale(0.96); }
 
         /* Hero */
@@ -414,9 +414,9 @@
             gap: 8px;
             padding: 6px 14px;
             border-radius: 999px;
-            background: rgba(168, 85, 247, 0.14);
-            border: 1px solid rgba(168, 85, 247, 0.35);
-            color: #ddd6fe;
+            background: rgba(153, 27, 27, 0.2);
+            border: 1px solid rgba(185, 28, 28, 0.45);
+            color: #fecaca;
             font-size: 12px;
             font-weight: 700;
             margin-bottom: 18px;
@@ -433,7 +433,7 @@
             font-weight: 900;
             letter-spacing: -1px;
             line-height: 1.1;
-            background: linear-gradient(135deg, #ffffff 0%, #e9d5ff 55%, #fca5a5 100%);
+            background: linear-gradient(135deg, #ffffff 0%, #fca5a5 58%, #dc2626 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -583,7 +583,7 @@
             font-weight: 800;
             background: color-mix(in srgb, var(--accent) 22%, transparent);
             border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-            color: #e9d5ff;
+            color: #fecaca;
         }
         .card-ico {
             width: 48px;
@@ -890,23 +890,23 @@
             gap: 10px;
             padding: 9px 18px 9px 11px;
             border-radius: 999px;
-            border: 1px solid rgba(168, 85, 247, 0.55);
-            background: linear-gradient(135deg, rgba(14, 14, 26, 0.95) 0%, rgba(28, 16, 46, 0.96) 100%);
+            border: 1px solid rgba(185, 28, 28, 0.62);
+            background: linear-gradient(135deg, rgba(10, 6, 8, 0.96) 0%, rgba(34, 8, 11, 0.97) 100%);
             backdrop-filter: blur(14px);
             color: #fff;
             font-weight: 800;
             font-size: 14px;
             cursor: pointer;
-            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.62), 0 0 24px rgba(139, 92, 246, 0.32);
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.72), 0 0 24px rgba(153, 27, 27, 0.36);
             transition: transform 0.18s ease, box-shadow 0.18s ease;
             direction: ltr;
         }
         #vai-fab:hover {
             transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 32px rgba(168, 85, 247, 0.52);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.82), 0 0 32px rgba(220, 38, 38, 0.52);
         }
         #vai-fab .vai-fab-txt {
-            background: linear-gradient(90deg, #ffffff 0%, #e9d5ff 60%, #fca5a5 100%);
+            background: linear-gradient(90deg, #ffffff 0%, #fca5a5 60%, #dc2626 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -929,18 +929,18 @@
             flex-direction: column;
             border-radius: 22px;
             overflow: hidden;
-            background: radial-gradient(circle at 85% 0%, rgba(168, 85, 247, 0.16), transparent 46%),
-                        radial-gradient(circle at 15% 100%, rgba(88, 101, 242, 0.14), transparent 50%),
-                        rgba(10, 10, 19, 0.97);
-            border: 1px solid rgba(168, 85, 247, 0.36);
-            box-shadow: 0 28px 72px rgba(0, 0, 0, 0.82);
+            background: radial-gradient(circle at 85% 0%, rgba(153, 27, 27, 0.22), transparent 46%),
+                        radial-gradient(circle at 15% 100%, rgba(127, 29, 29, 0.18), transparent 50%),
+                        rgba(7, 5, 6, 0.98);
+            border: 1px solid rgba(185, 28, 28, 0.45);
+            box-shadow: 0 28px 72px rgba(0, 0, 0, 0.88);
             backdrop-filter: blur(22px);
         }
         #vai-box.open { display: flex; animation: vaiPop 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
         .vai-hdr {
             padding: 14px 16px;
-            background: linear-gradient(135deg, rgba(88, 101, 242, 0.18), rgba(168, 85, 247, 0.15));
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: linear-gradient(135deg, rgba(127, 29, 29, 0.28), rgba(185, 28, 28, 0.16));
+            border-bottom: 1px solid rgba(185, 28, 28, 0.2);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -951,8 +951,8 @@
             width: 38px;
             height: 38px;
             border-radius: 12px;
-            background: rgba(12, 12, 22, 0.9);
-            border: 1px solid rgba(168, 85, 247, 0.45);
+            background: rgba(12, 6, 8, 0.94);
+            border: 1px solid rgba(185, 28, 28, 0.52);
             display: grid;
             place-items: center;
         }
@@ -961,7 +961,7 @@
             font-weight: 800;
             display: block;
             direction: ltr;
-            background: linear-gradient(90deg, #fff 0%, #ddd6fe 65%, #fca5a5 100%);
+            background: linear-gradient(90deg, #fff 0%, #fca5a5 65%, #dc2626 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -1004,8 +1004,8 @@
             width: 24px;
             height: 24px;
             border-radius: 8px;
-            background: rgba(18, 18, 30, 0.95);
-            border: 1px solid rgba(168, 85, 247, 0.35);
+            background: rgba(16, 7, 9, 0.95);
+            border: 1px solid rgba(185, 28, 28, 0.42);
             display: grid;
             place-items: center;
             flex-shrink: 0;
@@ -1019,29 +1019,29 @@
             word-break: break-word;
         }
         .vai-msg.bot {
-            background: rgba(255, 255, 255, 0.055);
-            border: 1px solid rgba(255, 255, 255, 0.09);
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(185, 28, 28, 0.2);
             color: #f4f4f5;
         }
         .vai-msg.usr {
-            background: linear-gradient(135deg, #5865f2 0%, #8b5cf6 100%);
+            background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
             color: #fff;
         }
-        .vai-msg a { color: #93c5fd; border-bottom: 1px dashed rgba(147, 197, 253, 0.55); font-weight: 600; }
-        .vai-msg .vai-h { font-size: 13.5px; font-weight: 800; color: #ddd6fe; margin: 8px 0 4px; display: block; }
+        .vai-msg a { color: #fca5a5; border-bottom: 1px dashed rgba(252, 165, 165, 0.55); font-weight: 600; }
+        .vai-msg .vai-h { font-size: 13.5px; font-weight: 800; color: #fca5a5; margin: 8px 0 4px; display: block; }
         .vai-msg code {
-            background: rgba(0, 0, 0, 0.38);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(185, 28, 28, 0.25);
             padding: 1px 6px;
             border-radius: 6px;
             font-family: monospace;
             font-size: 12px;
-            color: #e9d5ff;
+            color: #fecaca;
             direction: ltr;
             display: inline-block;
         }
         .vai-typing { display: inline-flex; align-items: center; gap: 5px; padding: 4px 2px; }
-        .vai-typing span { width: 7px; height: 7px; border-radius: 50%; background: #c084fc; animation: vaiBounce 1.1s infinite ease-in-out; }
+        .vai-typing span { width: 7px; height: 7px; border-radius: 50%; background: #dc2626; animation: vaiBounce 1.1s infinite ease-in-out; }
         .vai-typing span:nth-child(2) { animation-delay: 0.15s; }
         .vai-typing span:nth-child(3) { animation-delay: 0.3s; }
         .vai-chips {
@@ -1049,16 +1049,16 @@
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 7px;
             padding: 8px 12px 10px;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-            background: rgba(12, 12, 22, 0.55);
+            border-top: 1px solid rgba(185, 28, 28, 0.15);
+            background: rgba(10, 6, 7, 0.65);
         }
         .vai-chips.hidden { display: none; }
         .vai-chip {
             padding: 8px 10px;
             border-radius: 11px;
-            border: 1px solid rgba(168, 85, 247, 0.28);
-            background: rgba(168, 85, 247, 0.09);
-            color: #e9d5ff;
+            border: 1px solid rgba(185, 28, 28, 0.36);
+            background: rgba(153, 27, 27, 0.14);
+            color: #fecaca;
             font-family: inherit;
             font-size: 11.5px;
             font-weight: 600;
@@ -1068,33 +1068,33 @@
             text-overflow: ellipsis;
             cursor: pointer;
         }
-        .vai-chip:hover { background: rgba(168, 85, 247, 0.24); color: #fff; }
+        .vai-chip:hover { background: rgba(185, 28, 28, 0.32); color: #fff; }
         .vai-form {
             display: flex;
             align-items: center;
             gap: 8px;
             padding: 10px 12px 12px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            background: rgba(7, 7, 14, 0.85);
+            border-top: 1px solid rgba(185, 28, 28, 0.18);
+            background: rgba(6, 4, 5, 0.9);
         }
         .vai-form input {
             flex: 1;
             padding: 11px 14px;
             border-radius: 14px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(185, 28, 28, 0.25);
+            background: rgba(255, 255, 255, 0.04);
             color: #fff;
             font-family: inherit;
             font-size: 13px;
             outline: none;
         }
-        .vai-form input:focus { border-color: rgba(168, 85, 247, 0.75); }
+        .vai-form input:focus { border-color: rgba(220, 38, 38, 0.78); }
         .vai-form button {
             width: 40px;
             height: 40px;
             border-radius: 13px;
             border: none;
-            background: linear-gradient(135deg, #5865f2, #a855f7);
+            background: linear-gradient(135deg, #7f1d1d, #dc2626);
             color: #fff;
             font-size: 16px;
             cursor: pointer;
@@ -1169,7 +1169,7 @@
             <button class="btn" type="button" data-go="web" data-i18n="hero.ctaWeb">🌐 Browser Extension</button>
             <button class="btn" type="button" data-go="plugins" data-i18n="hero.ctaPlug">🧩 Explore Plugins</button>
         </div>
-        <div id="osDetectBar" style="margin:-14px auto 22px;font-size:12px;color:#c4b5fd;font-weight:700;min-height:18px;"></div>
+        <div id="osDetectBar" style="margin:-14px auto 22px;font-size:12px;color:#fca5a5;font-weight:700;min-height:18px;"></div>
         <div class="stats-bar">
             <div class="stat-card"><b id="statVisits">…</b><span data-i18n="stat.visits">Site Visitors</span></div>
             <div class="stat-card"><b id="statPlugins">23+</b><span data-i18n="stat.plugins">Custom Plugins</span></div>
@@ -1948,7 +1948,7 @@
             const aiSend = document.getElementById("vai-send");
             const aiChips = document.getElementById("vai-chips");
             const aiHistory = [];
-            const BOT_SVG = '<svg width="15" height="15" viewBox="0 0 64 64"><polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#090910" stroke="#a855f7" stroke-width="5"/><path d="M19 18 L32 47 L45 18 L38.5 18 L32 33.5 L25.5 18 Z" fill="#fff"/></svg>';
+            const BOT_SVG = '<svg width="15" height="15" viewBox="0 0 64 64"><polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#090608" stroke="#b91c1c" stroke-width="5"/><path d="M19 18 L32 47 L45 18 L38.5 18 L32 33.5 L25.5 18 Z" fill="#fff"/></svg>';
 
             function esc(s) {
                 return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -2312,14 +2312,14 @@
                     return fallback;
                 };
 
-                let c1 = "139, 92, 246";  // --accent
-                let c2 = "88, 101, 242";  // --accent2
-                let c3 = "239, 68, 68";   // --accent3
+                let c1 = "185, 28, 28";   // --accent
+                let c2 = "127, 29, 29";   // --accent2
+                let c3 = "220, 38, 38";   // --accent3
                 const refreshThemeColors = () => {
                     const st = getComputedStyle(document.documentElement);
-                    c1 = hexToRgb(st.getPropertyValue("--accent"), "139, 92, 246");
-                    c2 = hexToRgb(st.getPropertyValue("--accent2"), "88, 101, 242");
-                    c3 = hexToRgb(st.getPropertyValue("--accent3"), "239, 68, 68");
+                    c1 = hexToRgb(st.getPropertyValue("--accent"), "185, 28, 28");
+                    c2 = hexToRgb(st.getPropertyValue("--accent2"), "127, 29, 29");
+                    c3 = hexToRgb(st.getPropertyValue("--accent3"), "220, 38, 38");
                 };
                 refreshThemeColors();
 
