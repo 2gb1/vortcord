@@ -1,4 +1,4 @@
-// Vencord 34034e4
+// Vencord 0ba63a4
 // Standalone: false
 // Platform: win32
 // Updater Disabled: false

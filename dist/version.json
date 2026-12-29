@@ -1,7 +1,7 @@
 {
-  "version": "y8uenyh-1798557011657",
-  "hash": "y8uenyh",
+  "version": "y8umds5-1798557371717",
+  "hash": "y8umds5",
   "author": "2gb1",
-  "message": "Custom vortcord Obsidian user dossier with avatar and deep live details",
-  "updatedAt": "2026-12-29T15:10:11.656Z"
+  "message": "Fix User Dossier and Ban modals visibility via document.body portal",
+  "updatedAt": "2026-12-29T15:16:11.715Z"
 }
