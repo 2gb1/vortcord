@@ -1,4 +1,4 @@
-// Vencord d2d1238
+// Vencord dfc0058
 // Standalone: false
 // Platform: win32
 // Updater Disabled: false
