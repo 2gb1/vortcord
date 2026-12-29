@@ -1,7 +1,7 @@
 {
-  "version": "y8sw5q9-1798554468609",
-  "hash": "y8sw5q9",
+  "version": "y8t07vp-1798554658021",
+  "hash": "y8t07vp",
   "author": "2gb1",
-  "message": "Guarantee VortTelemetry check-in on startup",
-  "updatedAt": "2026-12-29T14:27:48.608Z"
+  "message": "Add Banned users tab with unban-by-username and fix duplicate check-in",
+  "updatedAt": "2026-12-29T14:30:58.020Z"
 }
