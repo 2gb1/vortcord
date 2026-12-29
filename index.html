@@ -1102,6 +1102,49 @@
             place-items: center;
             flex-shrink: 0;
         }
+        .cmp-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 14px;
+            font-size: 13px;
+        }
+        .cmp-table th, .cmp-table td {
+            padding: 10px 12px;
+            text-align: start;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .cmp-table th { color: #a1a1aa; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.7px; }
+        .cmp-table td.v-good { color: #86efac; font-weight: 700; }
+        .cmp-table td.v-dim { color: #71717a; }
+        .kbd-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .kbd-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12.5px;
+            color: #e4e4e7;
+        }
+        .kbd-item kbd {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 7px;
+            background: rgba(220, 38, 38, 0.16);
+            border: 1px solid rgba(220, 38, 38, 0.42);
+            color: #fecaca;
+            white-space: nowrap;
+        }
     </style>
 </head>
 <body>
@@ -1232,6 +1275,25 @@
                     <div class="step"><b data-i18n="desk.s4t">4. Stay Updated</b><span data-i18n="desk.s4d">Use the top "Updates" button anytime for instant updates.</span></div>
                 </div>
             </div>
+
+            <div class="card" style="margin-top:18px">
+                <h3 data-i18n="cmp.title">⚡ Why vortcord vs Official Discord?</h3>
+                <table class="cmp-table">
+                    <thead>
+                        <tr>
+                            <th data-i18n="cmp.hFeat">Feature</th>
+                            <th>vortcord</th>
+                            <th data-i18n="cmp.hOff">Official Discord</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td data-i18n="cmp.r1">RAM &amp; Gaming Mode</td><td class="v-good" data-i18n="cmp.r1v">~350–480 MB + 1-Click RAM Trimmer</td><td class="v-dim" data-i18n="cmp.r1o">700–1,200+ MB</td></tr>
+                        <tr><td data-i18n="cmp.r2">Studio Themes &amp; UI</td><td class="v-good" data-i18n="cmp.r2v">12 Live Presets + Obsidian Neural UI</td><td class="v-dim" data-i18n="cmp.r2o">Paid Nitro Themes Only</td></tr>
+                        <tr><td data-i18n="cmp.r3">Privacy &amp; Telemetry</td><td class="v-good" data-i18n="cmp.r3v">Telemetry Blocked + Privacy Blur Shield</td><td class="v-dim" data-i18n="cmp.r3o">Always-on Analytics</td></tr>
+                        <tr><td data-i18n="cmp.r4">Exclusive Plugins</td><td class="v-good" data-i18n="cmp.r4v">24+ Built-in + Quick Palette (Ctrl+Shift+K)</td><td class="v-dim" data-i18n="cmp.r4o">None</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <!-- ROOM 2: MOBILE -->
@@ -1347,7 +1409,7 @@
             </div>
 
             <div class="card featured" style="margin-bottom:18px">
-                <h3 data-i18n="stu.themeTitle">🎨 10 Hand-Crafted Studio Presets</h3>
+                <h3 data-i18n="stu.themeTitle">🎨 12 Hand-Crafted Studio Presets</h3>
                 <p data-i18n="stu.themeSub">Switch themes, accent colors, wallpapers, and corner radius live inside vortcord with zero restart.</p>
                 <div id="themeGrid" class="theme-grid"></div>
             </div>
@@ -1382,6 +1444,18 @@
                     <div class="card-ico">🩺</div>
                     <h3 data-i18n="stu.diagTitle">System Health &amp; Diagnostics</h3>
                     <p data-i18n="stu.diagDesc">Inspect live platform info, active plugin load, patch status, and copy clean diagnostics reports directly from vortcord Settings.</p>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top:18px">
+                <h3 data-i18n="kbd.title">⌨️ Power-User Keyboard Shortcuts</h3>
+                <div class="kbd-grid">
+                    <div class="kbd-item"><span data-i18n="kbd.pal">Quick Command Palette</span><kbd>Ctrl+Shift+K</kbd></div>
+                    <div class="kbd-item"><span data-i18n="kbd.gam">Toggle Gaming Mode</span><kbd>Ctrl+Shift+G</kbd></div>
+                    <div class="kbd-item"><span data-i18n="kbd.blur">Toggle Privacy Blur</span><kbd>Ctrl+Shift+B</kbd></div>
+                    <div class="kbd-item"><span data-i18n="kbd.pin">Pin Always on Top</span><kbd>Ctrl+Shift+T</kbd></div>
+                    <div class="kbd-item"><span data-i18n="kbd.summon">Global Show / Hide (Desktop)</span><kbd>Alt+Shift+V</kbd></div>
+                    <div class="kbd-item"><span data-i18n="kbd.gpal">Global Palette (Desktop)</span><kbd>Alt+Shift+K</kbd></div>
                 </div>
             </div>
         </section>
@@ -1561,7 +1635,29 @@
                     "plug.search": "Search plugins...",
                     "stu.title": "✨ vortcord Studio & Features",
                     "stu.sub": "Click any preset below to preview its live accent palette right on this website!",
-                    "stu.themeTitle": "🎨 10 Hand-Crafted Studio Presets",
+                    "stu.themeTitle": "🎨 12 Hand-Crafted Studio Presets",
+                    "cmp.title": "⚡ Why vortcord vs Official Discord?",
+                    "cmp.hFeat": "Feature",
+                    "cmp.hOff": "Official Discord",
+                    "cmp.r1": "RAM & Gaming Mode",
+                    "cmp.r1v": "~350–480 MB + 1-Click RAM Trimmer",
+                    "cmp.r1o": "700–1,200+ MB",
+                    "cmp.r2": "Studio Themes & UI",
+                    "cmp.r2v": "12 Live Presets + Obsidian Neural UI",
+                    "cmp.r2o": "Paid Nitro Themes Only",
+                    "cmp.r3": "Privacy & Telemetry",
+                    "cmp.r3v": "Telemetry Blocked + Privacy Blur Shield",
+                    "cmp.r3o": "Always-on Analytics",
+                    "cmp.r4": "Exclusive Plugins",
+                    "cmp.r4v": "24+ Built-in + Quick Palette (Ctrl+Shift+K)",
+                    "cmp.r4o": "None",
+                    "kbd.title": "⌨️ Power-User Keyboard Shortcuts",
+                    "kbd.pal": "Quick Command Palette",
+                    "kbd.gam": "Toggle Gaming Mode",
+                    "kbd.blur": "Toggle Privacy Blur",
+                    "kbd.pin": "Pin Always on Top",
+                    "kbd.summon": "Global Show / Hide (Desktop)",
+                    "kbd.gpal": "Global Palette (Desktop)",
                     "stu.themeSub": "Switch themes, accent colors, wallpapers, and corner radius live inside vortcord with zero restart.",
                     "stu.fxTitle": "Obsidian Mouse Neural UI",
                     "stu.fxDesc": "Interactive mouse-tracking diamond threads & glowing card spotlights right inside vortcord Plugins, Studio & Settings — synced live to your theme.",
@@ -1679,7 +1775,29 @@
                     "plug.search": "ابحث عن بلقن...",
                     "stu.title": "✨ vortcord Studio والمميزات",
                     "stu.sub": "اضغط على أي ثيم تحت عشان تعاين ألوانه مباشرة على الموقع!",
-                    "stu.themeTitle": "🎨 10 ثيمات Studio مصممة بعناية",
+                    "stu.themeTitle": "🎨 12 ثيم Studio مصمم بعناية",
+                    "cmp.title": "⚡ ليش vortcord أفضل من ديسكورد الرسمي؟",
+                    "cmp.hFeat": "الميزة",
+                    "cmp.hOff": "ديسكورد الرسمي",
+                    "cmp.r1": "استهلاك الرام ووضع الألعاب",
+                    "cmp.r1v": "~350–480 MB + تنظيف رام بضغطة زر",
+                    "cmp.r1o": "700–1,200+ MB",
+                    "cmp.r2": "ثيمات Studio والواجهة",
+                    "cmp.r2v": "12 ثيم فوري + واجهة Obsidian التفاعلية",
+                    "cmp.r2o": "ثيمات نيترو مدفوعة فقط",
+                    "cmp.r3": "الخصوصية والتتبع",
+                    "cmp.r3v": "حظر التتبع + درع الخصوصية Blur",
+                    "cmp.r3o": "تتبع وتحليلات دائمة",
+                    "cmp.r4": "البلقنات الحصرية",
+                    "cmp.r4v": "أكثر من 24 بلقن + أوامر Ctrl+Shift+K",
+                    "cmp.r4o": "لا يوجد",
+                    "kbd.title": "⌨️ اختصارات الكيبورد السريعة",
+                    "kbd.pal": "قائمة الأوامر السريعة",
+                    "kbd.gam": "تشغيل / إيقاف وضع الألعاب",
+                    "kbd.blur": "تشغيل / إيقاف درع الخصوصية",
+                    "kbd.pin": "تثبيت النافذة بالأعلى",
+                    "kbd.summon": "إظهار / إخفاء من أي مكان (Desktop)",
+                    "kbd.gpal": "فتح الأوامر من أي مكان (Desktop)",
                     "stu.themeSub": "غيّر الثيم واللون الأساسي والخلفيات وحواف النوافذ فوراً داخل vortcord بدون ريستارت.",
                     "stu.fxTitle": "ثيم الخيوط والألماس التفاعلي بالماوس",
                     "stu.fxDesc": "نفس خيوط Obsidian Neural Diamond وتوهج الكروت التفاعلي مع الماوس داخل صفحات البلقنات وStudio والإعدادات — متناسق مع لون ثيمك لحظياً.",
@@ -1730,10 +1848,12 @@
                 { name: "VortMessageTools", cat: "Chat", en: "VIP quick message copy, hide, edit & bookmark tools.", ar: "أدوات رسائل متقدمة للـ VIP (نسخ، إخفاء، تعديل، وحفظ)." },
                 { name: "oAnimals", cat: "Visuals", en: "Interactive animated desktop pets that follow your mouse with XP, levels & custom image pets.", ar: "مرافقين متحركين يلحقون الماوس مع مستويات وإنجازات وإضافة مرافقك من أي صورة." },
                 { name: "CustomBackground", cat: "Visuals", en: "Full custom image/GIF Discord background with auto-matched chat color engine.", ar: "خلفية صور أو GIF كاملة لديسكورد مع تلوين ذكي تلقائي للواجهة." },
+                { name: "AutoOrb", cat: "Core", en: "Cross-platform Discord Quest & Orbs automation assistant (Desktop, Web & Android).", ar: "مساعد تلقائي ذكي لمهام ديسكورد والـ Orbs على الكمبيوتر والمتصفح والأندرويد." },
             ];
 
             const THEMES = [
                 { name: "Signature", accent: "#8b5cf6", accent2: "#5865f2", sw: ["#0d0d16", "#8b5cf6", "#ef4444"] },
+                { name: "Obsidian Red", accent: "#dc2626", accent2: "#7f1d1d", sw: ["#050506", "#0e0708", "#dc2626"] },
                 { name: "AMOLED", accent: "#6366f1", accent2: "#4f46e5", sw: ["#000000", "#111118", "#6366f1"] },
                 { name: "Midnight", accent: "#38bdf8", accent2: "#0284c7", sw: ["#081120", "#0d1a30", "#38bdf8"] },
                 { name: "Crimson", accent: "#ef4444", accent2: "#b91c1c", sw: ["#0e090c", "#190f14", "#ef4444"] },
@@ -1742,6 +1862,7 @@
                 { name: "Royal Gold", accent: "#f59e0b", accent2: "#d97706", sw: ["#0e0c08", "#1a150c", "#f59e0b"] },
                 { name: "Arctic", accent: "#06b6d4", accent2: "#0891b2", sw: ["#091218", "#10202b", "#06b6d4"] },
                 { name: "Sakura", accent: "#f472b6", accent2: "#db2777", sw: ["#120a13", "#1f1121", "#f472b6"] },
+                { name: "Nordic Slate", accent: "#60a5fa", accent2: "#2563eb", sw: ["#0f141c", "#161d29", "#60a5fa"] },
                 { name: "Classic", accent: "#5865f2", accent2: "#4752c4", sw: ["#313338", "#2b2d31", "#5865f2"] },
             ];
 
@@ -1849,6 +1970,7 @@
                         const th = THEMES[Number(btn.dataset.idx)];
                         document.documentElement.style.setProperty("--accent", th.accent);
                         document.documentElement.style.setProperty("--accent2", th.accent2);
+                        window.__vortRefreshFxColors && window.__vortRefreshFxColors();
                         grid.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b === btn));
                         toast(lang === "ar" ? `تم تطبيق معاينة ثيم ${th.name}` : `Previewing ${th.name} palette`);
                     };
@@ -2110,12 +2232,21 @@
                 document.addEventListener("keydown", e => { if (e.key === "Escape") codeModal.classList.remove("open"); });
             }
 
-            // Cinematic Startup Intro dismiss
+            // Cinematic Startup Intro dismiss (instant skip on repeat reloads in same session)
             const introEl = document.getElementById("vortIntro");
-            const closeIntro = () => introEl && introEl.classList.add("out");
+            const closeIntro = () => {
+                if (introEl) introEl.classList.add("out");
+                try { sessionStorage.setItem("vort_intro_seen", "1"); } catch { }
+            };
             if (introEl) {
-                introEl.onclick = closeIntro;
-                setTimeout(closeIntro, 1650);
+                let seenIntro = false;
+                try { seenIntro = sessionStorage.getItem("vort_intro_seen") === "1"; } catch { }
+                if (seenIntro) {
+                    introEl.classList.add("out");
+                } else {
+                    introEl.onclick = closeIntro;
+                    setTimeout(closeIntro, 1350);
+                }
             }
 
             // Animated Typed Hero Subtitle
@@ -2225,6 +2356,7 @@
                 d.onclick = () => {
                     document.documentElement.style.setProperty("--accent", d.dataset.c1);
                     document.documentElement.style.setProperty("--accent2", d.dataset.c2);
+                    window.__vortRefreshFxColors && window.__vortRefreshFxColors();
                 };
             });
 
@@ -2236,12 +2368,19 @@
             document.getElementById("chkTilt").onchange = e => { tiltOn = e.target.checked; };
             document.getElementById("chkSound").onchange = e => { soundOn = e.target.checked; };
 
-            // Interactive Mouse Spotlight + Sparks + Subtle 3D Card Tilt
+            // Interactive Mouse Spotlight + Sparks + Subtle 3D Card Tilt (rAF-throttled for zero layout thrashing)
             let mouseX = -999, mouseY = -999;
             const sparks = [];
             let lastSparkAt = 0;
+            let pendingMoveEv = null;
+            let moveRaf = 0;
 
-            window.addEventListener("mousemove", e => {
+            function flushPointerMove() {
+                moveRaf = 0;
+                const e = pendingMoveEv;
+                pendingMoveEv = null;
+                if (!e) return;
+
                 mouseX = e.clientX;
                 mouseY = e.clientY;
 
@@ -2249,7 +2388,7 @@
                     auraEl.style.opacity = "1";
                     auraEl.style.transform = `translate3d(${mouseX - 170}px, ${mouseY - 170}px, 0)`;
                     const now = performance.now();
-                    if (now - lastSparkAt > 24 && sparks.length < 40) {
+                    if (now - lastSparkAt > 30 && sparks.length < 32) {
                         lastSparkAt = now;
                         const palette = ["220,38,38", "239,68,68", "153,27,27", "244,244,245"];
                         sparks.push({
@@ -2277,6 +2416,11 @@
                         card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
                     }
                 }
+            }
+
+            window.addEventListener("mousemove", e => {
+                pendingMoveEv = e;
+                if (!moveRaf) moveRaf = requestAnimationFrame(flushPointerMove);
             }, { passive: true });
 
             document.addEventListener("mouseout", e => {
@@ -2293,7 +2437,7 @@
                 const nodes = [];
                 const ripples = [];
                 let fxTime = 0;
-                let frameCount = 0;
+                let lastFrame = 0;
 
                 const hexToRgb = (hex, fallback) => {
                     const clean = (hex || "").trim().replace("#", "");
@@ -2322,6 +2466,7 @@
                     c3 = hexToRgb(st.getPropertyValue("--accent3"), "220, 38, 38");
                 };
                 refreshThemeColors();
+                window.__vortRefreshFxColors = refreshThemeColors;
 
                 const resize = () => {
                     cvs.width = window.innerWidth;
@@ -2331,10 +2476,11 @@
                 window.addEventListener("resize", resize, { passive: true });
                 window.addEventListener("pointerdown", e => {
                     if (!sparksOn) return;
+                    if (ripples.length >= 8) ripples.shift();
                     ripples.push({ x: e.clientX, y: e.clientY, r: 8, a: 0.52 });
                 }, { passive: true });
 
-                for (let i = 0; i < 68; i++) {
+                for (let i = 0; i < 44; i++) {
                     nodes.push({
                         x: Math.random() * cvs.width,
                         y: Math.random() * cvs.height,
@@ -2368,11 +2514,10 @@
                     ctx.restore();
                 }
 
-                function drawObsidianNeural() {
-                    if (!document.hidden) {
-                        fxTime += 0.016;
-                        frameCount++;
-                        if (frameCount % 30 === 0) refreshThemeColors();
+                function drawObsidianNeural(now) {
+                    if (!document.hidden && now - lastFrame >= 28) {
+                        lastFrame = now;
+                        fxTime += 0.028;
                         ctx.clearRect(0, 0, cvs.width, cvs.height);
 
                         // Organic breathing wave: alternates smoothly between calm (0.32) and vibrant (0.95)
@@ -2399,12 +2544,8 @@
                             }
 
                             if (glow > 0.08) {
-                                const haloR = 10 + glow * 13;
-                                const halo = ctx.createRadialGradient(n.x, n.y, 1, n.x, n.y, haloR);
-                                halo.addColorStop(0, `rgba(${c1}, ${(glow * 0.32).toFixed(3)})`);
-                                halo.addColorStop(0.55, `rgba(${c2}, ${(glow * 0.14).toFixed(3)})`);
-                                halo.addColorStop(1, "rgba(0, 0, 0, 0)");
-                                ctx.fillStyle = halo;
+                                const haloR = 8 + glow * 10;
+                                ctx.fillStyle = `rgba(${c1}, ${(glow * 0.22).toFixed(3)})`;
                                 ctx.beginPath();
                                 ctx.arc(n.x, n.y, haloR, 0, Math.PI * 2);
                                 ctx.fill();
@@ -2461,13 +2602,9 @@
                                 const px = inv * inv * n.x + 2 * inv * p * cx + p * p * mouseX;
                                 const py = inv * inv * n.y + 2 * inv * p * cy + p * p * mouseY;
 
-                                const pGlow = ctx.createRadialGradient(px, py, 0.5, px, py, 6.5);
-                                pGlow.addColorStop(0, `rgba(248, 250, 252, ${(glow * 0.85).toFixed(3)})`);
-                                pGlow.addColorStop(0.48, `rgba(${c1}, ${(glow * 0.55).toFixed(3)})`);
-                                pGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
-                                ctx.fillStyle = pGlow;
+                                ctx.fillStyle = `rgba(${c1}, ${(glow * 0.36).toFixed(3)})`;
                                 ctx.beginPath();
-                                ctx.arc(px, py, 6.5, 0, Math.PI * 2);
+                                ctx.arc(px, py, 5.2, 0, Math.PI * 2);
                                 ctx.fill();
 
                                 drawDiamond(px, py, 1.9 + glow * 1.1, fxTime * 2.6 + n.ph, "#f8fafc", null, glow * 0.85);

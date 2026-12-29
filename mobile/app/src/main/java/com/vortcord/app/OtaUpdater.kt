@@ -13,7 +13,9 @@ class OtaUpdater(private val context: Context) {
         private const val PREFS_NAME = "vortcord_ota_prefs"
         private const val KEY_VERSION = "bundle_version"
         private const val VERSION_URL = "https://raw.githubusercontent.com/2gb1/vortcord/main/dist/version.json"
+        private const val VERSION_FALLBACK_URL = "https://2gb1.github.io/vortcord/dist/version.json"
         private const val BUNDLE_URL = "https://raw.githubusercontent.com/2gb1/vortcord/main/dist/vortcordMobile.js"
+        private const val BUNDLE_FALLBACK_URL = "https://2gb1.github.io/vortcord/dist/vortcordMobile.js"
     }
 
     private val client = OkHttpClient.Builder()
@@ -57,18 +59,47 @@ class OtaUpdater(private val context: Context) {
         return bytes
     }
 
+    private fun fetchStringWithFallback(primaryUrl: String, fallbackUrl: String): String? {
+        for (base in listOf(primaryUrl, fallbackUrl)) {
+            try {
+                val req = Request.Builder()
+                    .url("$base?t=${System.currentTimeMillis()}")
+                    .header("Cache-Control", "no-cache")
+                    .build()
+                client.newCall(req).execute().use { res ->
+                    if (res.isSuccessful) {
+                        val text = res.body?.string()
+                        if (!text.isNullOrBlank()) return text
+                    }
+                }
+            } catch (_: Throwable) { }
+        }
+        return null
+    }
+
+    private fun fetchBytesWithFallback(primaryUrl: String, fallbackUrl: String): ByteArray? {
+        for (base in listOf(primaryUrl, fallbackUrl)) {
+            try {
+                val req = Request.Builder()
+                    .url("$base?t=${System.currentTimeMillis()}")
+                    .header("Cache-Control", "no-cache")
+                    .build()
+                client.newCall(req).execute().use { res ->
+                    if (res.isSuccessful) {
+                        val bytes = res.body?.bytes()
+                        if (bytes != null && bytes.size >= 20_000) return bytes
+                    }
+                }
+            } catch (_: Throwable) { }
+        }
+        return null
+    }
+
     fun checkAndDownloadUpdate(): String {
         return try {
-            val verReq = Request.Builder()
-                .url("$VERSION_URL?t=${System.currentTimeMillis()}")
-                .header("Cache-Control", "no-cache")
-                .build()
-
-            val latestVersion = client.newCall(verReq).execute().use { res ->
-                if (!res.isSuccessful) return "Update check failed (${res.code})"
-                val body = res.body?.string() ?: return "Empty version response"
-                JSONObject(body).optString("version", "")
-            }
+            val verBody = fetchStringWithFallback(VERSION_URL, VERSION_FALLBACK_URL)
+                ?: return "Update check failed"
+            val latestVersion = JSONObject(verBody).optString("version", "")
 
             if (latestVersion.isBlank()) return "Already up to date"
 
@@ -78,19 +109,8 @@ class OtaUpdater(private val context: Context) {
                 return "vortcord is up to date"
             }
 
-            val jsReq = Request.Builder()
-                .url("$BUNDLE_URL?t=${System.currentTimeMillis()}")
-                .header("Cache-Control", "no-cache")
-                .build()
-
-            val downloaded = client.newCall(jsReq).execute().use { res ->
-                if (!res.isSuccessful) return "Bundle download failed (${res.code})"
-                res.body?.bytes() ?: return "Empty bundle"
-            }
-
-            if (downloaded.size < 20_000) {
-                return "Downloaded bundle invalid"
-            }
+            val downloaded = fetchBytesWithFallback(BUNDLE_URL, BUNDLE_FALLBACK_URL)
+                ?: return "Bundle download failed"
 
             val tmpFile = File(otaDir, "vortcordMobile.js.tmp")
             tmpFile.writeBytes(downloaded)

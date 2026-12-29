@@ -11,7 +11,7 @@ Complete vortcord Knowledge:
 1. Windows Standalone App (Best & Fastest, no official Discord needed):
    - Setup Installer: https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Setup.exe
    - Portable (no install): https://github.com/2gb1/vortcord/releases/latest/download/vortcord-Portable.exe
-   - Features: Low RAM, instant Alt-Tab, top Quick Command Bar (Studio, Plugins, Updates, Gaming Mode, Privacy Blur, RAM trimmer, Clock), 10 Studio themes, built-in arRPC game activity, native Discord-style Screen Share picker with audio.
+   - Features: Low RAM, instant Alt-Tab, top Quick Command Bar (Studio, Plugins, Updates, Gaming Mode, Privacy Blur, RAM trimmer, Clock), 12 Studio themes (including Obsidian Red & Nordic Slate), built-in arRPC game activity, native Discord-style Screen Share picker with audio.
    - If Windows SmartScreen appears: click "More info" -> "Run anyway".
 2. Official Discord Mod Installer (Windows):
    - Download vortcord-installer.bat from the site, fully close Discord (including system tray), then run it.
@@ -28,8 +28,8 @@ Complete vortcord Knowledge:
    - Tampermonkey 1-click Userscript (auto-updates): https://2gb1.github.io/vortcord/vortcord.user.js
    - iPhone (Safari): install free "Userscripts" app from App Store and add vortcord.user.js.
 5. Notable Features, Shortcuts & Plugins:
-   - vortcord Studio: 10 dark/AMOLED/neon themes, interactive Mouse-Reactive Obsidian Neural Diamond UI inside tabs, custom accent colors, custom wallpapers, compact chat.
-   - Keyboard Shortcuts: Ctrl+Shift+K (Quick Command Palette to search/toggle any plugin or theme), Ctrl+Shift+G (Gaming Mode), Ctrl+Shift+B (Privacy Blur).
+   - vortcord Studio: 12 dark/AMOLED/neon/Obsidian Red themes, interactive Mouse-Reactive Obsidian Neural Diamond UI inside tabs, custom accent colors, custom wallpapers, compact chat.
+   - Keyboard Shortcuts: Ctrl+Shift+K / Alt+Shift+K (Quick Command Palette to search/toggle any plugin or theme), Ctrl+Shift+G / Alt+Shift+G (Gaming Mode), Ctrl+Shift+B / Alt+Shift+B (Privacy Blur), Alt+Shift+V (Show/Hide Window).
    - One-Click Plugin Starter Packs (Essentials, Voice Pro, Visuals & Arabic) + System Health & Diagnostics inside vortcord Settings.
    - VortPrivacyBlur, VortVoiceRing, FollowUser, PullUser, TranslateButton, LiveVoiceTranslator, AIResponder, ArabicLanguage, FakeDeafen, DeleteMessage, StealthStream, BetterMicrophone, FontCustomizer, oAnimals, CustomBackground.
    - Updates: Click Updates -> Check for Updates -> Update inside vortcord.
@@ -40,6 +40,11 @@ const rateBuckets = new Map();
 
 function checkRateLimit(ip) {
     const now = Date.now();
+    if (rateBuckets.size > 400) {
+        for (const [key, b] of rateBuckets) {
+            if (now > b.resetAt) rateBuckets.delete(key);
+        }
+    }
     const bucket = rateBuckets.get(ip) || { count: 0, resetAt: now + 60_000 };
     if (now > bucket.resetAt) {
         bucket.count = 0;
@@ -109,6 +114,7 @@ async function getGroqChatModels(apiKey) {
 async function askGroq(apiKey, model, history) {
     const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
+        signal: AbortSignal.timeout(12_000),
         headers: {
             "Content-Type": "application/json",
             "Accept": "application/json",
@@ -139,6 +145,7 @@ async function askGemini(apiKey, history) {
         `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
         {
             method: "POST",
+            signal: AbortSignal.timeout(12_000),
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
                 system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },

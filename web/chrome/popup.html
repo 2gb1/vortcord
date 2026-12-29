@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>vortcord — Obsidian Glass</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            width: 320px;
+            background: radial-gradient(circle at 20% 0%, rgba(168, 85, 247, 0.2), transparent 55%), #07070c;
+            color: #f4f4f5;
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+            padding: 16px;
+        }
+        .head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .brand { display: flex; align-items: center; gap: 9px; }
+        .brand img { width: 28px; height: 28px; border-radius: 8px; }
+        .brand b { font-size: 15px; letter-spacing: 0.3px; }
+        .ver {
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(52, 211, 153, 0.14);
+            border: 1px solid rgba(52, 211, 153, 0.4);
+            color: #6ee7b7;
+        }
+        .status-card {
+            padding: 11px 12px;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            margin-bottom: 12px;
+            font-size: 12px;
+            color: #d4d4d8;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #34d399;
+            box-shadow: 0 0 8px #34d399;
+            margin-right: 6px;
+        }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+        .btn {
+            padding: 9px 10px;
+            border-radius: 11px;
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            background: rgba(255, 255, 255, 0.045);
+            color: #f4f4f5;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            transition: background 0.14s ease, border-color 0.14s ease;
+        }
+        .btn:hover { background: rgba(168, 85, 247, 0.22); border-color: rgba(168, 85, 247, 0.55); }
+        .btn.primary {
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            border-color: transparent;
+            color: #ffffff;
+        }
+        .hint {
+            font-size: 11px;
+            color: #71717a;
+            text-align: center;
+            line-height: 1.45;
+        }
+        kbd {
+            font-family: ui-monospace, monospace;
+            font-size: 10px;
+            padding: 1px 5px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #e4e4e7;
+        }
+    </style>
+</head>
+<body>
+    <div class="head">
+        <div class="brand">
+            <img src="icon.png" alt="vortcord" />
+            <div>
+                <b>vortcord</b>
+                <div style="font-size:10.5px;color:#a1a1aa">Obsidian Glass • Chrome MV3</div>
+            </div>
+        </div>
+        <span class="ver" id="verTag">v1.15.16</span>
+    </div>
+
+    <div class="status-card">
+        <span><i class="dot"></i><span id="syncText">Extension Active</span></span>
+        <span style="font-size:11px;color:#a1a1aa">Manifest V3</span>
+    </div>
+
+    <div class="grid">
+        <button class="btn" id="btnGaming" type="button">⚡ Gaming (Alt+G)</button>
+        <button class="btn" id="btnPrivacy" type="button">◉ Shield (Alt+P)</button>
+    </div>
+
+    <div class="grid">
+        <a class="btn primary" href="https://discord.com/app" target="_blank" rel="noopener">Open Discord Web</a>
+        <a class="btn" href="https://2gb1.github.io/vortcord/" target="_blank" rel="noopener">vortcord Website</a>
+    </div>
+
+    <div class="hint">
+        Inside Discord Web, press <kbd>Alt+V</kbd> for VortSpotlight or open Settings → <b>vortcord Hub</b>.
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>

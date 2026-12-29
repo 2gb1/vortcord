@@ -44,6 +44,15 @@ for %%D in (Discord DiscordPTB DiscordCanary) do (
 )
 
 echo.
+if exist "%APPDATA%\vortcord\dist" (
+    choice /c YN /m "Also remove cached vortcord mod files (%APPDATA%\vortcord\dist)"
+    if not errorlevel 2 (
+        rmdir /s /q "%APPDATA%\vortcord\dist"
+        echo [OK] Removed cached vortcord dist files.
+    )
+)
+
+echo.
 if "!found!"=="0" (
     echo [i] No modified Discord install was found.
 ) else (

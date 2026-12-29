@@ -5,6 +5,7 @@ import android.annotation.SuppressLint
 import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.net.Uri
@@ -21,6 +22,7 @@ import android.webkit.ConsoleMessage
 import android.webkit.CookieManager
 import android.webkit.JavascriptInterface
 import android.webkit.PermissionRequest
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -243,7 +245,8 @@ class MainActivity : AppCompatActivity() {
 
         // Clean Desktop Chrome UA so Discord enables full WebRTC Voice Channels (Discord blocks voice on Mobile UA)
         settings.userAgentString = CHROME_UA
-        WebView.setWebContentsDebuggingEnabled(true)
+        val isDebuggable = (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        WebView.setWebContentsDebuggingEnabled(isDebuggable)
 
         // Keep WebView renderer alive when switching to another app so vortcord does NOT restart on return!
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -348,6 +351,16 @@ class MainActivity : AppCompatActivity() {
                     view.evaluateJavascript(DOCUMENT_START_LOADER, null)
                 }
                 mainHandler.postDelayed({ hideSplash() }, 700)
+            }
+
+            override fun onRenderProcessGone(view: WebView?, detail: RenderProcessGoneDetail?): Boolean {
+                Log.w(TAG, "WebView render process gone (didCrash=${detail?.didCrash()}), reloading...")
+                mainHandler.post {
+                    try {
+                        webView.loadUrl(DISCORD_APP_URL)
+                    } catch (_: Throwable) { }
+                }
+                return true
             }
         }
 
@@ -515,6 +528,15 @@ class MainActivity : AppCompatActivity() {
             webView.onResume()
             webView.resumeTimers()
         } catch (_: Throwable) { }
+    }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (level >= TRIM_MEMORY_RUNNING_LOW) {
+            try {
+                webView.clearCache(false)
+            } catch (_: Throwable) { }
+        }
     }
 
     override fun onDestroy() {

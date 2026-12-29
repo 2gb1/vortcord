@@ -6,6 +6,13 @@
   "icons": {
     "128": "icon.png"
   },
+  "action": {
+    "default_title": "vortcord — Obsidian Glass",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "128": "icon.png"
+    }
+  },
   "permissions": [
     "declarativeNetRequest"
   ],

@@ -34,26 +34,38 @@ set "VEN_DIR=%APPDATA%\vortcord"
 set "DIST_DIR=%VEN_DIR%\dist"
 if not exist "%DIST_DIR%" mkdir "%DIST_DIR%"
 
-:: Copy local dist if present next to installer, otherwise download from GitHub
+:: Copy only the 4 required mod files if present next to installer, otherwise download from GitHub
 set "BASE_URL=https://raw.githubusercontent.com/2gb1/vortcord/main/dist"
 if exist "%~dp0dist\patcher.js" (
     echo [*] Copying local vortcord build files...
-    xcopy /s /y "%~dp0dist\*" "%DIST_DIR%\" >nul
-    if errorlevel 1 (
-        echo [ERR] Failed to copy local dist files.
-        pause
-        exit /b 1
+    for %%F in (patcher.js preload.js renderer.js renderer.css) do (
+        if exist "%~dp0dist\%%F" (
+            copy /y "%~dp0dist\%%F" "%DIST_DIR%\%%F" >nul
+            if errorlevel 1 (
+                echo [ERR] Failed to copy %%F.
+                pause
+                exit /b 1
+            )
+        )
     )
 ) else (
     echo [*] Downloading vortcord build files from GitHub...
     for %%F in (patcher.js preload.js renderer.js renderer.css) do (
         echo     - Downloading %%F...
-        curl -f -L -s "%BASE_URL%/%%F" -o "%DIST_DIR%\%%F"
+        curl -f -L -s --retry 3 --retry-delay 2 --connect-timeout 15 "%BASE_URL%/%%F" -o "%DIST_DIR%\%%F"
         if errorlevel 1 (
             echo [ERR] Failed to download %%F
             echo       Check your internet connection and try again.
             pause
             exit /b 1
+        )
+        for %%S in ("%DIST_DIR%\%%F") do (
+            if %%~zS LSS 200 (
+                echo [ERR] Downloaded %%F appears empty or corrupted.
+                del /f /q "%DIST_DIR%\%%F" >nul 2>&1
+                pause
+                exit /b 1
+            )
         )
     )
 )
@@ -84,8 +96,16 @@ if "!FOUND!"=="0" (
     exit /b 1
 )
 
-echo [+] vortcord Installed Successfully. You can now open Discord.
-pause
+echo [+] vortcord Installed Successfully.
+echo.
+choice /c YN /m "Launch Discord now"
+if not errorlevel 2 (
+    for %%D in (%TARGETS%) do (
+        if exist "%LOCALAPPDATA%\%%D\Update.exe" (
+            start "" "%LOCALAPPDATA%\%%D\Update.exe" --processStart %%D.exe
+        )
+    )
+)
 exit /b 0
 
 :patch_dir
