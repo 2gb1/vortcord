@@ -1,4 +1,4 @@
-// Vencord 7ee247b
+// Vencord 9068bab
 // Standalone: false
 // Platform: win32
 // Updater Disabled: false
