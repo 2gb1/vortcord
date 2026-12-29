@@ -1,4 +1,4 @@
-// Vencord 820e412
+// Vencord 12643de
 // Standalone: false
 // Platform: win32
 // Updater Disabled: false

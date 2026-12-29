@@ -1,7 +1,7 @@
 {
-  "version": "y8va349-1798558477641",
-  "hash": "y8va349",
+  "version": "y8vcy8k-1798558611284",
+  "hash": "y8vcy8k",
   "author": "2gb1",
-  "message": "Remote Ops (Maintenance, Force Update, Broadcast), Analytics/Export, and plugin user count badges",
-  "updatedAt": "2026-12-29T15:34:37.639Z"
+  "message": "Fix modal input typing inside Discord Settings focus-lock",
+  "updatedAt": "2026-12-29T15:36:51.283Z"
 }
