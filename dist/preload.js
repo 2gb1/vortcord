@@ -1,4 +1,4 @@
-// Vencord b5527ac
+// Vencord 8842343
 // Standalone: false
 // Platform: win32
 // Updater Disabled: false
