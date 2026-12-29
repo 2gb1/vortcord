@@ -1,7 +1,7 @@
 {
-  "version": "y8st4ua-1798554327490",
-  "hash": "y8st4ua",
+  "version": "y8sw5q9-1798554468609",
+  "hash": "y8sw5q9",
   "author": "2gb1",
-  "message": "Fix VortTelemetry check-in retry and default API fallback",
-  "updatedAt": "2026-12-29T14:25:27.488Z"
+  "message": "Guarantee VortTelemetry check-in on startup",
+  "updatedAt": "2026-12-29T14:27:48.608Z"
 }

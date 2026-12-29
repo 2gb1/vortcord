@@ -1,4 +1,4 @@
-// Vencord 13115d8
+// Vencord e5d175e
 // Standalone: false
 // Platform: win32
 // Updater Disabled: false
