@@ -1,4 +1,4 @@
-// Vencord cc0f8b8
+// Vencord 820e412
 // Standalone: false
 // Platform: win32
 // Updater Disabled: false
