@@ -1,7 +1,7 @@
 {
-  "version": "y8sofdu-1798554107874",
-  "hash": "y8sofdu",
+  "version": "y8st4ua-1798554327490",
+  "hash": "y8st4ua",
   "author": "2gb1",
-  "message": "Fix CSP for Cloudflare Worker API and auto-enable live user check-in",
-  "updatedAt": "2026-12-29T14:21:47.873Z"
+  "message": "Fix VortTelemetry check-in retry and default API fallback",
+  "updatedAt": "2026-12-29T14:25:27.488Z"
 }
