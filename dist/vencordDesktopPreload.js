@@ -1,4 +1,4 @@
-// Vencord 42e4193
+// Vencord 7ee247b
 // Standalone: false
 // Platform: win32
 // Updater Disabled: false
