@@ -1,7 +1,7 @@
 {
-  "version": "y8sl81p-1798553958397",
-  "hash": "y8sl81p",
+  "version": "y8sofdu-1798554107874",
+  "hash": "y8sofdu",
   "author": "2gb1",
-  "message": "Ship Obsidian Glass update with live telemetry and Owner Logs",
-  "updatedAt": "2026-12-29T14:19:18.396Z"
+  "message": "Fix CSP for Cloudflare Worker API and auto-enable live user check-in",
+  "updatedAt": "2026-12-29T14:21:47.873Z"
 }

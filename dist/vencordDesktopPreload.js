@@ -1,4 +1,4 @@
-// Vencord eba636e
+// Vencord 1d61492
 // Standalone: false
 // Platform: win32
 // Updater Disabled: false
