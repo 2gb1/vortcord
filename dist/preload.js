@@ -1,4 +1,4 @@
-// Vencord ec14202
+// Vencord b5527ac
 // Standalone: false
 // Platform: win32
 // Updater Disabled: false
