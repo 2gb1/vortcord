@@ -1,4 +1,4 @@
-// Vencord 8842343
+// Vencord 252d0b2
 // Standalone: false
 // Platform: win32
 // Updater Disabled: false
