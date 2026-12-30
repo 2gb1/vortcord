@@ -1,4 +1,4 @@
-// Vencord 5171c87
+// Vencord 3fe6f35
 // Standalone: false
 // Platform: win32
 // Updater Disabled: false
