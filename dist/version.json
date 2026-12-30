@@ -1,7 +1,7 @@
 {
-  "version": "y9gslky-1798594613314",
-  "hash": "y9gslky",
+  "version": "y9h99s7-1798595391176",
+  "hash": "y9h99s7",
   "author": "2gb1",
-  "message": "Fix AIResponder auto-activate, Gemini model auto-discovery, and RestAPI reply fallback",
-  "updatedAt": "2026-12-30T01:36:53.313Z"
+  "message": "Polish 4-room website, remove legacy Firebase & heavy animations across all rooms",
+  "updatedAt": "2026-12-30T01:49:51.174Z"
 }

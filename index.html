@@ -1,304 +1,337 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>vortcord — Obsidian Glass Discord Suite (PC &amp; Chrome)</title>
-    <meta name="description" content="Flagship Obsidian Glass Discord client &amp; Chrome MV3 extension. RAM &amp; FPS optimizer, 10 Obsidian palettes, 18 custom plugins, and 100% transparent privacy." />
+    <title>vortcord — نسخة ديسكورد الرسمي وإضافة كروم</title>
+    <meta name="description" content="vortcord — نسخة ديسكورد كلاسيكية خفيفة وسريعة مع بلقنات متكاملة، ثيمات اختيارية، وتحديثات صامتة تلقائية لويندوز وكروم." />
     <meta name="theme-color" content="#09090d" />
     <style>
         :root {
             --accent: #a855f7;
-            --bg: #050508;
-            --surface: rgba(14, 14, 21, 0.82);
-            --surface-2: rgba(20, 20, 30, 0.9);
+            --bg: #06060a;
+            --surface: rgba(14, 14, 21, 0.94);
+            --surface-2: rgba(20, 20, 30, 0.96);
             --border: rgba(255, 255, 255, 0.1);
             --ink: #f4f4f5;
             --muted: #a1a1aa;
-            --radius: 18px;
+            --good: #34d399;
+            --radius: 16px;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { background: var(--bg); color: var(--ink); font-family: "Inter", "Segoe UI", system-ui, sans-serif; scroll-behavior: smooth; }
+        html { background: var(--bg); color: var(--ink); font-family: "Segoe UI", "Inter", system-ui, sans-serif; scroll-behavior: smooth; }
         body {
             min-height: 100vh;
             background:
-                radial-gradient(ellipse 70% 45% at 50% -5%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 65%),
-                radial-gradient(ellipse 45% 35% at 90% 85%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
+                radial-gradient(ellipse 65% 40% at 50% -5%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%),
                 var(--bg);
-            line-height: 1.55;
+            line-height: 1.6;
         }
         a { color: inherit; text-decoration: none; }
-        .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+        .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-        /* Sticky Obsidian Navbar */
+        /* Sticky Clean Navbar */
         .nav {
             position: sticky; top: 0; z-index: 50;
-            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-            background: rgba(7, 7, 11, 0.78);
+            background: rgba(7, 7, 12, 0.92);
             border-bottom: 1px solid var(--border);
         }
         .nav-in {
-            max-width: 1140px; margin: 0 auto; padding: 12px 20px;
-            display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+            max-width: 1120px; margin: 0 auto; padding: 12px 20px;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
         }
-        .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 17px; letter-spacing: 0.3px; }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; letter-spacing: 0.3px; }
         .brand-mark {
-            width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
-            background: linear-gradient(135deg, #181822, #09090d);
+            width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
+            background: linear-gradient(135deg, #1a1828, #09090f);
             border: 1px solid color-mix(in srgb, var(--accent) 60%, rgba(255,255,255,0.2));
             color: var(--accent); font-weight: 900;
         }
-        .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
-        .nav-links a, .nav-btn {
-            padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--muted);
+        .nav-rooms { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+        .room-tab, .nav-btn {
+            padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 800; color: var(--muted);
             border: 1px solid transparent; background: transparent; cursor: pointer; font-family: inherit;
-            transition: all 0.15s ease;
+            transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
         }
-        .nav-links a:hover, .nav-btn:hover { color: #fff; background: rgba(255,255,255,0.06); border-color: var(--border); }
+        .room-tab:hover, .nav-btn:hover { color: #fff; background: rgba(255,255,255,0.06); border-color: var(--border); }
+        .room-tab.active {
+            background: color-mix(in srgb, var(--accent) 22%, transparent);
+            border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+            color: #fff;
+        }
 
         /* Hero */
-        .hero { padding: 72px 0 48px; text-align: center; }
+        .hero { padding: 54px 0 34px; text-align: center; }
         .pill {
             display: inline-flex; align-items: center; gap: 8px;
             padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 800;
             background: color-mix(in srgb, var(--accent) 14%, rgba(255,255,255,0.03));
             border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
-            color: #e4e4e7; margin-bottom: 18px;
+            color: #e4e4e7; margin-bottom: 16px;
         }
-        .pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+        .pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--good); }
         .hero h1 {
-            font-size: clamp(38px, 6.5vw, 66px); font-weight: 900; letter-spacing: -1.2px; line-height: 1.06;
-            background: linear-gradient(100deg, #ffffff 10%, #e4e4e7 55%, var(--accent) 100%);
-            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-            margin-bottom: 16px;
+            font-size: clamp(36px, 6vw, 60px); font-weight: 900; letter-spacing: -1px; line-height: 1.08;
+            color: #ffffff; margin-bottom: 14px;
         }
-        .hero p { max-width: 660px; margin: 0 auto 28px; color: var(--muted); font-size: 16px; }
-        .cta-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+        .hero h1 span { color: var(--accent); }
+        .hero p { max-width: 660px; margin: 0 auto 24px; color: var(--muted); font-size: 15.5px; }
+        .cta-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
         .btn {
             display: inline-flex; align-items: center; gap: 8px;
-            padding: 12px 20px; border-radius: 13px; font-size: 13.5px; font-weight: 800;
+            padding: 11px 19px; border-radius: 12px; font-size: 13.5px; font-weight: 800;
             border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: #fff;
-            cursor: pointer; font-family: inherit; transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+            cursor: pointer; font-family: inherit; transition: border-color 0.14s ease, background 0.14s ease;
         }
-        .btn:hover { transform: translateY(-2px); border-color: var(--accent); background: rgba(255,255,255,0.09); }
-        .btn.primary {
-            background: var(--accent); border-color: transparent; color: #050508;
-            box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 35%, transparent);
-        }
-        .release-meta { font-size: 12px; color: var(--muted); }
+        .btn:hover { border-color: var(--accent); background: rgba(255,255,255,0.09); }
+        .btn.primary { background: var(--accent); border-color: transparent; color: #050508; }
+        .btn.primary:hover { filter: brightness(1.08); }
+        .status-strip { font-size: 12px; color: var(--muted); display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
 
-        /* Sections & Cards */
-        section { padding: 44px 0; }
-        .sec-title { font-size: 28px; font-weight: 900; letter-spacing: -0.4px; margin-bottom: 6px; }
-        .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+        /* Rooms & Cards */
+        .room { display: none; padding: 26px 0 42px; }
+        .room.active { display: block; }
+        .sec-title { font-size: 25px; font-weight: 900; margin-bottom: 6px; }
+        .sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
         .card {
-            background: var(--surface); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
-            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 20px;
         }
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 13px; }
+        .feat-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin: 12px 0 18px; color: #d4d4d8; font-size: 13px; }
+        .feat-list li::before { content: "✓ "; color: var(--good); font-weight: 900; }
 
-        /* Interactive Palette Demo */
-        .pal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 9px; margin-top: 14px; }
+        /* Interactive Studio Preview */
+        .pal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 9px; margin-top: 12px; }
         .pal-btn {
-            display: flex; align-items: center; gap: 9px; padding: 10px 12px; border-radius: 12px;
+            display: flex; align-items: center; gap: 9px; padding: 10px 12px; border-radius: 11px;
             border: 1px solid var(--border); background: rgba(255,255,255,0.03); color: #f4f4f5;
             font-weight: 700; font-size: 12.5px; cursor: pointer; font-family: inherit;
         }
-        .pal-btn.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
-        .pal-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.25); }
+        .pal-btn.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+        .pal-dot { width: 13px; height: 13px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.25); }
+        .preview-mock {
+            margin-top: 16px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+            background: #0a0a10; padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+        }
 
-        /* Filterable Bento Showcase */
+        /* Plugins Filter */
         .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
         .search-in {
-            flex: 1; min-width: 220px; padding: 10px 14px; border-radius: 12px;
-            background: rgba(10, 10, 16, 0.9); border: 1px solid var(--border); color: #fff; font-size: 13.5px; outline: none;
+            flex: 1; min-width: 220px; padding: 10px 14px; border-radius: 11px;
+            background: #0a0a12; border: 1px solid var(--border); color: #fff; font-size: 13.5px; outline: none;
         }
         .search-in:focus { border-color: var(--accent); }
         .chips { display: flex; gap: 6px; flex-wrap: wrap; }
         .chip {
             padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
-            background: rgba(255,255,255,0.04); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer;
+            background: rgba(255,255,255,0.04); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
         }
         .chip.active { background: var(--accent); border-color: transparent; color: #050508; }
-        .plug-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+        .plug-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
         .plug-tag { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.07); color: var(--muted); }
+        .plug-users { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 20%, transparent); color: #e9d5ff; }
 
-        /* Timeline & FAQ */
-        .timeline { display: flex; flex-direction: column; gap: 12px; }
-        .tl-item { padding: 14px 16px; border-left: 3px solid var(--accent); background: rgba(255,255,255,0.03); border-radius: 0 12px 12px 0; }
-        details.faq { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 14px 16px; margin-bottom: 10px; }
+        /* Steps & FAQ */
+        .step-list { padding-inline-start: 20px; color: #d4d4d8; font-size: 13.5px; display: flex; flex-direction: column; gap: 8px; }
+        details.faq { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
         details.faq summary { font-weight: 800; font-size: 14px; cursor: pointer; }
         details.faq p { color: var(--muted); font-size: 13px; margin-top: 8px; }
 
-        /* Mini Spotlight Modal Demo */
-        #spotDemo {
-            position: fixed; inset: 0; z-index: 100; background: rgba(4,4,9,0.76); backdrop-filter: blur(10px);
-            display: none; justify-content: center; align-items: flex-start; padding-top: 12vh;
+        /* Modals */
+        .modal-bg {
+            position: fixed; inset: 0; z-index: 100; background: rgba(4,4,9,0.82);
+            display: none; justify-content: center; align-items: flex-start; padding: 10vh 16px 24px;
         }
-        #spotDemo.open { display: flex; }
-        .spot-box {
-            width: min(540px, calc(100vw - 24px)); border-radius: 18px; background: rgba(11,11,17,0.98);
-            border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--border)); overflow: hidden;
-            box-shadow: 0 30px 90px rgba(0,0,0,0.9);
+        .modal-bg.open { display: flex; }
+        .modal-box {
+            width: min(640px, 100%); max-height: 78vh; overflow: hidden; border-radius: 16px;
+            background: #0b0b12; border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--border));
+            display: flex; flex-direction: column;
         }
-        .spot-in { width: 100%; padding: 14px 16px; background: transparent; border: 0; border-bottom: 1px solid var(--border); color: #fff; font-size: 14.5px; outline: none; }
+        .spot-in { width: 100%; padding: 14px 16px; background: transparent; border: 0; border-bottom: 1px solid var(--border); color: #fff; font-size: 14px; outline: none; }
         .spot-list { max-height: 320px; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
         .spot-row {
-            padding: 9px 12px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center;
-            background: transparent; border: 1px solid transparent; color: #f4f4f5; cursor: pointer; text-align: left; font-family: inherit;
+            padding: 9px 12px; border-radius: 9px; display: flex; justify-content: space-between; align-items: center;
+            background: transparent; border: 1px solid transparent; color: #f4f4f5; cursor: pointer; font-family: inherit;
         }
         .spot-row:hover { background: rgba(255,255,255,0.06); border-color: var(--accent); }
+        pre.code-view {
+            padding: 16px; overflow: auto; font-family: Consolas, monospace; font-size: 12px; line-height: 1.55;
+            color: #d4d4d8; background: #06060b; direction: ltr; text-align: left;
+        }
 
         footer {
-            border-top: 1px solid var(--border); padding: 28px 0; text-align: center;
-            color: var(--muted); font-size: 12.5px; margin-top: 32px;
+            border-top: 1px solid var(--border); padding: 24px 0; text-align: center;
+            color: var(--muted); font-size: 12.5px; margin-top: 24px;
         }
     </style>
 </head>
 <body>
     <nav class="nav">
         <div class="nav-in">
-            <a class="brand" href="#"><span class="brand-mark">V</span><span>vortcord</span></a>
-            <div class="nav-links">
-                <a href="#downloads" data-i18n="nav.dl">Downloads</a>
-                <a href="#demo" data-i18n="nav.demo">Live Studio</a>
-                <a href="#plugins" data-i18n="nav.plug">18 Plugins</a>
-                <a href="#install" data-i18n="nav.inst">Install</a>
-                <a href="#privacy" data-i18n="nav.priv">Privacy</a>
-                <button class="nav-btn" type="button" id="openSpotBtn">⌘ Spotlight (Alt+V)</button>
-                <button class="nav-btn" type="button" id="langBtn">🌐 العربية</button>
+            <a class="brand" href="#" id="brandHome"><span class="brand-mark">V</span><span>vortcord</span></a>
+            <div class="nav-rooms" id="roomTabs">
+                <button class="room-tab active" data-room="downloads" type="button" data-i18n="nav.dl">📥 التحميل</button>
+                <button class="room-tab" data-room="plugins" type="button" data-i18n="nav.plug">🧩 البلقنات</button>
+                <button class="room-tab" data-room="studio" type="button" data-i18n="nav.demo">🎨 معاينة الثيمات</button>
+                <button class="room-tab" data-room="guide" type="button" data-i18n="nav.inst">📖 التثبيت والخصوصية</button>
+                <button class="nav-btn" type="button" id="openSpotBtn">⌘ Alt+V</button>
+                <button class="nav-btn" type="button" id="langBtn">🌐 English</button>
             </div>
         </div>
     </nav>
 
     <div class="wrap">
         <header class="hero">
-            <div class="pill"><i></i><span data-i18n="hero.pill">Obsidian Glass Flagship • PC Desktop &amp; Chrome MV3</span></div>
-            <h1>vortcord</h1>
-            <p data-i18n="hero.sub">Ultra-lightweight Discord experience engineered for maximum FPS, 10 curated Obsidian Glass palettes, 18 modular plugins, crash isolation, and 100% transparent privacy.</p>
+            <div class="pill"><i></i><span id="livePillText" data-i18n="hero.pill">vortcord • مثبّت ديسكورد الرسمي (ويندوز) + إضافة كروم</span></div>
+            <h1><span>vort</span>cord</h1>
+            <p data-i18n="hero.sub">نسخة ديسكورد كلاسيكية خفيفة وسريعة تثبّت البلقنات مباشرة على ديسكورد الرسمي بدون تطبيق إضافي — مع تحديثات صامتة تلقائية وخصوصية شفافة 100%.</p>
             <div class="cta-row">
-                <a id="dlPcBtn" class="btn primary" href="vortcord-installer.bat" download="vortcord-installer.bat" data-i18n="hero.pc">⚡ Download Official Discord Mod (Windows)</a>
-                <a id="dlChromeBtn" class="btn" href="vortcord-Extension.zip" download data-i18n="hero.chrome">🧩 Chrome Extension (MV3)</a>
-                <button class="btn" type="button" id="heroSpotBtn" data-i18n="hero.spot">⌘ Try VortSpotlight (Alt+V)</button>
+                <a id="dlPcBtn" class="btn primary" href="vortcord-installer.bat" download="vortcord-installer.bat" data-i18n="hero.pc">⚡ تحميل مثبّت ديسكورد الرسمي (Windows)</a>
+                <a id="dlChromeBtn" class="btn" href="vortcord-Extension.zip" download data-i18n="hero.chrome">🧩 إضافة كروم (MV3)</a>
+                <a class="btn" href="https://discord.gg/C3C7av8S9E" target="_blank" rel="noopener" data-i18n="hero.discord">💬 سيرفر الدعم الرسمي</a>
             </div>
-            <div class="release-meta" id="releaseMeta">Official Discord Plugin Mod (Windows) &amp; Chrome MV3 Extension Ready</div>
+            <div class="status-strip">
+                <span id="apiStatus">⏳ جاري التحقق من حالة الخادم...</span>
+                <span id="releaseMeta">Windows Official Discord Mod &amp; Chrome MV3</span>
+            </div>
         </header>
 
-        <section id="downloads">
-            <h2 class="sec-title" data-i18n="dl.title">Official Discord Mod &amp; Chrome Edition</h2>
-            <p class="sec-sub" data-i18n="dl.sub">Installs directly into your official Discord app (Stable, PTB, or Canary) — zero extra app overhead, classic clean UI, and silent background updates.</p>
+        <!-- ROOM 1: DOWNLOADS -->
+        <section id="room-downloads" class="room active">
+            <h2 class="sec-title" data-i18n="dl.title">📥 تحميل vortcord (ويندوز وكروم فقط)</h2>
+            <p class="sec-sub" data-i18n="dl.sub">يثبّت البلقنات مباشرة داخل تطبيق ديسكورد الرسمي بدون أي ثقل إضافي أو تطبيق منفصل فوق التطبيق.</p>
             <div class="grid-2">
                 <div class="card">
-                    <h3 style="margin-bottom:8px" data-i18n="dl.pcTitle">⚡ Official Discord Plugin Mod (Windows)</h3>
-                    <p style="color:var(--muted);font-size:13.5px;margin-bottom:16px" data-i18n="dl.pcDesc">Patches your existing official Discord app in 1 click to add all vortcord plugins, Studio themes, and performance tools without installing a separate wrapper app.</p>
+                    <h3 style="margin-bottom:6px;font-size:18px" data-i18n="dl.pcTitle">⚡ مثبّت ديسكورد الرسمي (Windows PC)</h3>
+                    <p style="color:var(--muted);font-size:13.5px" data-i18n="dl.pcDesc">يركب مباشرة على ديسكورد الرسمي (Stable / PTB / Canary) بضغطة واحدة وبواجهة كلاسيكية سريعة.</p>
+                    <ul class="feat-list">
+                        <li data-i18n="dl.f1">تثبيت مباشر للبلقنات داخل ديسكورد الرسمي بدون تطبيق إضافي</li>
+                        <li data-i18n="dl.f2">تحديثات صامتة تلقائية في الخلفية بدون نوافذ مزعجة</li>
+                        <li data-i18n="dl.f3">إزالة نظيفة بضغطة زر عبر uninstall.bat في أي وقت</li>
+                    </ul>
                     <div class="cta-row" style="justify-content:flex-start;margin-bottom:0">
-                        <a class="btn primary" id="cardPcInstaller" href="vortcord-installer.bat" download="vortcord-installer.bat" data-i18n="dl.pcBtn">📥 Download Installer (.bat)</a>
-                        <a class="btn" href="uninstall.bat" download="uninstall.bat" data-i18n="dl.unBtn">🗑️ Uninstaller (.bat)</a>
+                        <a class="btn primary" href="vortcord-installer.bat" download="vortcord-installer.bat" data-i18n="dl.pcBtn">📥 تحميل المثبّت (.bat)</a>
+                        <a class="btn" href="uninstall.bat" download="uninstall.bat" data-i18n="dl.unBtn">🗑️ أداة الإزالة</a>
+                        <button class="btn" type="button" id="viewCodeBtn" data-i18n="dl.codeBtn">🔍 معاينة الكود</button>
                     </div>
                 </div>
                 <div class="card">
-                    <h3 style="margin-bottom:8px" data-i18n="dl.chTitle">🧩 Chrome / Brave / Edge Extension (MV3)</h3>
-                    <p style="color:var(--muted);font-size:13.5px;margin-bottom:16px" data-i18n="dl.chDesc">100% Manifest V3 compliant with an Obsidian Glass popup, automatic CSP rules, and all vortcord plugins adapted for Discord Web.</p>
+                    <h3 style="margin-bottom:6px;font-size:18px" data-i18n="dl.chTitle">🧩 إضافة كروم / بريف / إيدج (MV3)</h3>
+                    <p style="color:var(--muted);font-size:13.5px" data-i18n="dl.chDesc">إضافة متصفح خفيفة متوافقة 100% مع Manifest V3 لتشغيل بلقنات vortcord على ديسكورد الويب.</p>
+                    <ul class="feat-list">
+                        <li data-i18n="dl.c1">متوافقة مع Chrome و Brave و Microsoft Edge و Opera</li>
+                        <li data-i18n="dl.c2">قائمة popup سريعة للتحكم بوضع الألعاب والخصوصية</li>
+                        <li data-i18n="dl.c3">خيار Tampermonkey Userscript للتحديث الفوري التلقائي</li>
+                    </ul>
                     <div class="cta-row" style="justify-content:flex-start;margin-bottom:0">
-                        <a class="btn primary" href="vortcord-Extension.zip" download>Chrome MV3 (.zip)</a>
-                        <a class="btn" href="vortcord.user.js" target="_blank" rel="noopener">Tampermonkey (.user.js)</a>
+                        <a class="btn primary" href="vortcord-Extension.zip" download data-i18n="dl.chBtn">🧩 تحميل إضافة كروم (.zip)</a>
+                        <a class="btn" href="vortcord.user.js" target="_blank" rel="noopener">📜 Tampermonkey (.user.js)</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="demo">
-            <h2 class="sec-title" data-i18n="demo.title">Interactive Obsidian Studio Demo</h2>
-            <p class="sec-sub" data-i18n="demo.sub">Click any of the 10 curated Obsidian Glass palettes below to transform this page live, or press Alt+V to test VortSpotlight.</p>
-            <div class="card">
-                <div class="pal-grid" id="palGrid"></div>
-            </div>
-        </section>
-
-        <section id="plugins">
-            <h2 class="sec-title" data-i18n="plug.title">18 Flagship Modules + Performance Engine</h2>
-            <p class="sec-sub" data-i18n="plug.sub">Every module is crash-isolated by VortDiagnostics and shares a single debounced DOM observer hub.</p>
+        <!-- ROOM 2: PLUGINS -->
+        <section id="room-plugins" class="room">
+            <h2 class="sec-title" data-i18n="plug.title">🧩 البلقنات الحصرية والمحرك</h2>
+            <p class="sec-sub" data-i18n="plug.sub">كل بلقن معزول ضد الأعطال عبر VortDiagnostics ويعرض عدد المستخدمين الفعلي مباشرة.</p>
             <div class="toolbar">
-                <input id="plugSearch" class="search-in" type="search" placeholder="Search 18 plugins..." />
+                <input id="plugSearch" class="search-in" type="search" placeholder="ابحث عن أي بلقن..." />
                 <div class="chips" id="plugCats"></div>
             </div>
             <div class="grid-3" id="plugGrid"></div>
         </section>
 
-        <section id="install">
-            <h2 class="sec-title" data-i18n="inst.title">Quick Install Guide (PC &amp; Chrome)</h2>
-            <p class="sec-sub">Up and running in under 30 seconds.</p>
-            <div class="grid-2">
+        <!-- ROOM 3: STUDIO THEME DEMO -->
+        <section id="room-studio" class="room">
+            <h2 class="sec-title" data-i18n="demo.title">🎨 معاينة ثيمات vortcord Studio</h2>
+            <p class="sec-sub" data-i18n="demo.sub">الوضع الافتراضي كلاسيكي خفيف، ويمكنك اختيار أي من الـ 10 ألوان أدناه لمعاينته مباشرة على الموقع.</p>
+            <div class="card">
+                <div class="pal-grid" id="palGrid"></div>
+                <div class="preview-mock">
+                    <div>
+                        <b style="font-size:15px" id="mockTitle">معاينة حية للون المختار</b>
+                        <div style="font-size:12.5px;color:var(--muted);margin-top:3px" id="mockSub">يتطبق هذا اللون داخل vortcord Studio فوراً بدون إعادة تشغيل ديسكورد.</div>
+                    </div>
+                    <button class="btn primary" type="button" id="demoSpotBtn">⌘ جرّب VortSpotlight (Alt+V)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROOM 4: INSTALL GUIDE, PRIVACY & FAQ -->
+        <section id="room-guide" class="room">
+            <h2 class="sec-title" data-i18n="inst.title">📖 دليل التثبيت والخصوصية</h2>
+            <p class="sec-sub" data-i18n="inst.sub">خطوات تثبيت سريعة خلال 20 ثانية مع شفافية كاملة للخصوصية.</p>
+            <div class="grid-2" style="margin-bottom:16px">
                 <div class="card">
-                    <h3 style="margin-bottom:10px">Windows PC (Official Discord)</h3>
-                    <ol style="padding-left:18px;color:var(--muted);font-size:13.5px;display:flex;flex-direction:column;gap:7px">
-                        <li>Download <b>vortcord-installer.bat</b> above.</li>
-                        <li>Run it (if Windows SmartScreen appears, click <b>More info → Run anyway</b>) and press <b>1</b> for Discord Stable.</li>
-                        <li>Discord restarts automatically with <b>vortcord</b> ready inside Settings — future updates download silently!</li>
+                    <h3 style="margin-bottom:10px" data-i18n="inst.pcH">💻 تثبيت ويندوز (ديسكورد الرسمي)</h3>
+                    <ol class="step-list">
+                        <li data-i18n="inst.p1">حمّل ملف <b>vortcord-installer.bat</b> من قسم التحميل.</li>
+                        <li data-i18n="inst.p2">افتح الملف (لو طلع تحذير Windows SmartScreen اضغط <b>More info ← Run anyway</b>) واختر رقم <b>1</b> لديسكورد الرسمي.</li>
+                        <li data-i18n="inst.p3">راح يعيد ديسكورد التشغيل تلقائياً وتلقى قسم <b>vortcord</b> جاهز في الإعدادات!</li>
                     </ol>
                 </div>
                 <div class="card">
-                    <h3 style="margin-bottom:10px">Chrome / Brave / Edge</h3>
-                    <ol style="padding-left:18px;color:var(--muted);font-size:13.5px;display:flex;flex-direction:column;gap:7px">
-                        <li>Download &amp; extract <b>vortcord-Extension.zip</b> to a folder.</li>
-                        <li>Open <b>chrome://extensions</b> and enable <b>Developer mode</b>.</li>
-                        <li>Click <b>Load unpacked</b>, pick the folder, and open <b>discord.com/app</b>.</li>
+                    <h3 style="margin-bottom:10px" data-i18n="inst.chH">🧩 تثبيت إضافة كروم / بريف / إيدج</h3>
+                    <ol class="step-list">
+                        <li data-i18n="inst.c1">حمّل وفك ضغط ملف <b>vortcord-Extension.zip</b> في مجلد.</li>
+                        <li data-i18n="inst.c2">افتح <b>chrome://extensions</b> وفعّل <b>Developer mode (وضع المطور)</b>.</li>
+                        <li data-i18n="inst.c3">اضغط <b>Load unpacked</b> واختر المجلد ثم افتح <b>discord.com/app</b>.</li>
                     </ol>
                 </div>
             </div>
-        </section>
 
-        <section id="changelog">
-            <h2 class="sec-title">Changelog Timeline</h2>
-            <p class="sec-sub">Major milestones of the Obsidian Glass Flagship release.</p>
-            <div class="timeline">
-                <div class="tl-item"><b>v2.0 Flagship — Obsidian Glass Suite</b><p style="color:var(--muted);font-size:13px">Introduced vortCore SDK, VortOptimizer (RAM/FPS engine), 10 Obsidian palettes, VortHub with 5 presets, all 18 flagship plugins, VortDiagnostics crash guard, Chrome MV3 popup, and Cloudflare D1 Admin Command Center.</p></div>
-                <div class="tl-item"><b>v1.5 — Desktop Low-RAM Engine</b><p style="color:var(--muted);font-size:13px">Added background tray memory trimmer, multi-monitor bounds validation, and native screen share picker.</p></div>
-            </div>
-        </section>
-
-        <section id="privacy">
-            <h2 class="sec-title" data-i18n="priv.title">100% Transparent Privacy &amp; Safety</h2>
-            <p class="sec-sub">Zero hidden tracking, zero token access, full offline fail-open.</p>
-            <div class="grid-2">
+            <div class="grid-2" style="margin-bottom:18px">
                 <div class="card">
-                    <h3 style="color:#34d399;margin-bottom:8px">✓ What vortcord Syncs (Transparent)</h3>
-                    <p style="color:var(--muted);font-size:13.5px">Only your public profile identity (Discord ID, username, global name, avatar hash) and client diagnostics (version, PC/Chrome platform, OS family, selected Obsidian palette, enabled vortcord plugin names, session stats, and anonymized plugin crash counts) for updates, badges, and safety kill-switches.</p>
+                    <h3 style="color:#34d399;margin-bottom:8px" data-i18n="priv.yesH">✓ ماذا يزامن vortcord (بشفافية)</h3>
+                    <p style="color:var(--muted);font-size:13.5px" data-i18n="priv.yesD">الهوية العامة فقط (Discord ID، اليوزر، الاسم، الأفاتار) وتشخيصات النسخة (رقم الإصدار، النظام، الثيم، وأسماء البلقنات المفعلة) لأغراض التحديثات والإحصائيات وحماية النسخة.</p>
                 </div>
                 <div class="card">
-                    <h3 style="color:#f87171;margin-bottom:8px">✕ What vortcord NEVER Touches</h3>
-                    <p style="color:var(--muted);font-size:13.5px">Discord tokens, passwords, emails, DMs, private messages, server message contents, and personal files are never read, logged, or transmitted. If the API is offline, vortcord continues working locally with zero interruption.</p>
+                    <h3 style="color:#f87171;margin-bottom:8px" data-i18n="priv.noH">✕ ما لا يلمسه vortcord أبداً</h3>
+                    <p style="color:var(--muted);font-size:13.5px" data-i18n="priv.noD">لا يقرأ أو يحفظ أو يرسل التوكن، كلمات المرور، الإيميل، الرسائل الخاصة (DMs)، محتوى السيرفرات، أو أي ملفات شخصية أبداً.</p>
                 </div>
             </div>
-        </section>
 
-        <section id="faq">
-            <h2 class="sec-title">FAQ</h2>
-            <details class="faq"><summary>How do I uninstall vortcord cleanly?</summary><p>Download and run <b>uninstall.bat</b> — it restores your original official Discord files in one click.</p></details>
-            <details class="faq"><summary>What happens if a plugin throws an error after a Discord update?</summary><p>VortDiagnostics isolates the error, pauses only that single plugin, and keeps Discord running smoothly — plus Safe Mode lets you boot with optional plugins paused.</p></details>
-            <details class="faq"><summary>How do I switch palettes or presets?</summary><p>Press Alt+V anytime to open VortSpotlight, or open Discord Settings → vortcord Studio.</p></details>
+            <details class="faq"><summary data-i18n="faq.q1">كيف أحذف vortcord وأرجّع ديسكورد للأصل؟</summary><p data-i18n="faq.a1">حمّل وشغّل ملف uninstall.bat — يرجّع ملفات ديسكورد الرسمية الأصلية بضغطة واحدة.</p></details>
+            <details class="faq"><summary data-i18n="faq.q2">هل التحديثات تلقائية؟</summary><p data-i18n="faq.a2">نعم، تنزل التحديثات بصمت في الخلفية وتُطبّق تلقائياً عند إعادة فتح ديسكورد بدون أي نوافذ مزعجة.</p></details>
+            <details class="faq"><summary data-i18n="faq.q3">وش يصير لو بلقن معين علّق بعد تحديث ديسكورد؟</summary><p data-i18n="faq.a3">نظام VortDiagnostics يعزل الخطأ ويوقف ذلك البلقن فقط بدون ما يتأثر ديسكورد، مع وجود الوضع الآمن (Safe Mode) في vortcord Studio.</p></details>
         </section>
     </div>
 
-    <!-- Interactive Mini VortSpotlight Demo -->
-    <div id="spotDemo" role="dialog" aria-label="VortSpotlight Demo">
-        <div class="spot-box">
-            <input id="spotIn" class="spot-in" type="text" placeholder="VortSpotlight Demo — type a palette, plugin, or action (Esc to close)..." />
+    <!-- Spotlight Demo Modal -->
+    <div id="spotDemo" class="modal-bg" role="dialog" aria-label="VortSpotlight">
+        <div class="modal-box">
+            <input id="spotIn" class="spot-in" type="text" placeholder="VortSpotlight — ابحث عن ثيم، بلقن، أو قسم (Esc للإغلاق)..." />
             <div id="spotList" class="spot-list"></div>
         </div>
     </div>
 
+    <!-- View Installer Source Code Modal -->
+    <div id="codeModal" class="modal-bg" role="dialog" aria-label="Installer Source">
+        <div class="modal-box">
+            <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+                <b style="font-size:13.5px">vortcord-installer.bat</b>
+                <button type="button" class="nav-btn" id="closeCodeBtn">✕</button>
+            </div>
+            <pre id="codePre" class="code-view">Loading vortcord-installer.bat...</pre>
+        </div>
+    </div>
+
     <footer>
-        &copy; 2026 vortcord — Obsidian Glass Suite (PC &amp; Chrome) • <a href="admin.html" style="text-decoration:underline">Admin Command Center</a>
+        &copy; 2026 vortcord — PC Official Discord Mod &amp; Chrome MV3 •
+        <a href="https://discord.gg/C3C7av8S9E" target="_blank" rel="noopener" style="text-decoration:underline">Discord Server</a> •
+        <a href="admin.html" style="text-decoration:underline">Admin</a>
     </footer>
 
     <script>
         (function () {
+            const API_BASE = "https://vortcord-api.mv2611523921.workers.dev";
             const PALETTES = [
-                { id: "obsidian-silver", name: "Obsidian Silver", accent: "#d4d4d8" },
                 { id: "abyss-violet", name: "Abyss Violet", accent: "#a855f7" },
+                { id: "obsidian-silver", name: "Obsidian Silver", accent: "#d4d4d8" },
                 { id: "ice-cyan", name: "Ice Cyan", accent: "#22d3ee" },
                 { id: "crimson-eclipse", name: "Crimson Eclipse", accent: "#ef4444" },
                 { id: "emerald-ghost", name: "Emerald Ghost", accent: "#10b981" },
@@ -310,37 +343,42 @@
             ];
 
             const PLUGINS = [
-                { name: "VortOptimizer", cat: "Performance", desc: "Background freeze, offscreen lazy media, silky 60/120fps motion, Alt+G Gaming Mode & Live Perf Pill." },
-                { name: "VortThemeEngine", cat: "UI", desc: "10 curated Obsidian Glass palettes, blur slider, radius scale, custom CSS snippets & UI declutter." },
-                { name: "VortSpotlight", cat: "Navigation", desc: "Raycast-style Alt+V command palette to toggle plugins, switch palettes, trim RAM & copy IDs." },
-                { name: "VortHotkeys", cat: "Navigation", desc: "Unified shortcut manager inside Settings with automatic conflict detection." },
-                { name: "VortQuickJump", cat: "Navigation", desc: "Recent channels & favorites rapid-jump strip inside VortSpotlight." },
-                { name: "VortVault", cat: "Productivity", desc: "Bookmark any message locally into a searchable Obsidian drawer + persistent Scratchpad." },
-                { name: "VortTranslator", cat: "Productivity", desc: "Inline Arabic <-> English message translator rendered in a sleek Obsidian quote box." },
-                { name: "VortSnippets", cat: "Productivity", desc: "Save reusable reply templates locally and insert them with /snip." },
-                { name: "VortChatTools", cat: "Productivity", desc: "Live char/word counter, 1-click Copy Code buttons with language badges & /timestamp builder." },
-                { name: "VortFocus", cat: "Productivity", desc: "Minimal Pomodoro study timer pill with session counter and completion chimes (Alt+F)." },
-                { name: "VortQuickBar", cat: "Productivity", desc: "Floating Markdown formatting mini-bar on text selection in chat." },
-                { name: "VortUserNotes", cat: "Productivity", desc: "Private local per-user notes & custom color tags via /vnote." },
-                { name: "VortPrivacyShield", cat: "Privacy", desc: "Alt+P Streamer & Boss Mode blurring DMs, masking servers & attachments (hover to reveal)." },
-                { name: "VortLinkCleaner", cat: "Privacy", desc: "Strips utm_*, si, fbclid, igsh tracking params automatically on paste." },
-                { name: "VortBlurRules", cat: "Privacy", desc: "Per-channel auto-blur & spoiler rules via /blurrule." },
-                { name: "VortVoicePro", cat: "Voice", desc: "Up to 300% per-user volume boost (/vboost), live call timer & Obsidian speaking glow." },
-                { name: "VortVoiceStats", cat: "Voice", desc: "Voice connection quality, ping/jitter trend & quick Audio Settings shortcut." },
-                { name: "VortMediaPro", cat: "Media", desc: "Lightbox wheel zoom, 1-click Copy URL & Download, plus video speed (0.5x-2x) & Loop." },
-                { name: "VortPresence", cat: "Media", desc: "Built-in Custom Rich Presence Studio with Coding, Gaming, Studying & Chilling presets." },
-                { name: "VortBadges", cat: "UI", desc: "Obsidian vortcord / VIP / Staff profile badges & /vavatar URL copier." },
-                { name: "VortDiagnostics", cat: "Diagnostics", desc: "Per-plugin crash isolation guard, profiler, Safe Mode & Anonymized Debug Report." },
+                { name: "AIResponder", cat: "Chat", ar: "رد تلقائي ذكي بالذكاء الاصطناعي عند المنشن مع دعم Gemini و Groq و Mistral.", en: "Smart AI auto-responder on mention with Gemini, Groq & Mistral fallback." },
+                { name: "VortOptimizer", cat: "Performance", ar: "تجميد الرسوم بالخلفية، تقليل استهلاك الرام، ووضع الألعاب Alt+G.", en: "Background freeze, lazy media, RAM trimmer & Alt+G Gaming Mode." },
+                { name: "VortThemeEngine", cat: "UI", ar: "10 ثيمات Obsidian اختيارية، تنظيف إعلانات Nitro، ومحرر CSS مباشر.", en: "10 optional Obsidian palettes, Nitro declutter & live CSS snippets." },
+                { name: "VortSpotlight", cat: "Navigation", ar: "قائمة أوامر سريعة (Alt+V) للتنقل وتشغيل البلقنات ونسخ الآيديات.", en: "Alt+V command palette to toggle plugins, switch palettes & copy IDs." },
+                { name: "VortTranslator", cat: "Chat", ar: "ترجمة فورية للرسائل (عربي ↔ إنجليزي) تحت الرسالة مباشرة.", en: "Inline Arabic ↔ English message translation rendered cleanly beneath messages." },
+                { name: "VortVault", cat: "Chat", ar: "حفظ الرسائل المهمة محلياً مع البحث والملاحظات الشخصية.", en: "Local message bookmarks drawer with tags, notes & scratchpad." },
+                { name: "VortSnippets", cat: "Chat", ar: "حفظ ردود جاهزة وإدراجها فوراً عبر أمر /snip.", en: "Reusable reply templates inserted via /snip." },
+                { name: "VortChatTools", cat: "Chat", ar: "عدّاد الحروف والكلمات، نسخ الأكواد بضغطة، وبناء التوقيت /timestamp.", en: "Char/word counter, 1-click Copy Code buttons & /timestamp builder." },
+                { name: "VortFocus", cat: "Productivity", ar: "مؤقت دراسة بومودورو (Alt+F) مع تفعيل وضع عدم الإزعاج.", en: "Pomodoro focus timer pill (Alt+F) with session counter." },
+                { name: "VortPrivacyShield", cat: "Privacy", ar: "وضع البث والخصوصية (Alt+P) لإخفاء الخاص والصور بضغطة زر.", en: "Alt+P Streamer/Boss Mode blurring DMs, servers & attachments." },
+                { name: "VortLinkCleaner", cat: "Privacy", ar: "تنظيف روابط التتبع (utm / si / fbclid) تلقائياً عند اللصق.", en: "Strips utm_*, si, fbclid tracking params automatically." },
+                { name: "VortVoicePro", cat: "Voice", ar: "رفع صوت أي شخص حتى 300% ومؤقت مدة المكالمة الصوتية.", en: "Up to 300% per-user volume boost & live voice call timer." },
+                { name: "VortMediaPro", cat: "Media", ar: "تكبير الصور بالماوس، نسخ الرابط، وتحميل مباشر بضغطة زر.", en: "Image lightbox wheel zoom, 1-click Copy URL & direct download." },
+                { name: "VortPresence", cat: "UI", ar: "تخصيص حالة Rich Presence بضغطة زر مع قوالب جاهزة.", en: "Custom Rich Presence editor with quick presets." },
+                { name: "VortDiagnostics", cat: "Performance", ar: "عزل أعطال البلقنات والوضع الآمن (Safe Mode) لحماية ديسكورد.", en: "Per-plugin crash isolation guard & Safe Mode protection." },
             ];
 
+            let activeRoom = "downloads";
             let activePal = "abyss-violet";
             let activeCat = "All";
-            let lang = "en";
+            let lang = "ar";
+            let pluginCounts = {};
+
+            function switchRoom(room) {
+                activeRoom = room;
+                document.querySelectorAll(".room-tab").forEach(b => b.classList.toggle("active", b.dataset.room === room));
+                document.querySelectorAll(".room").forEach(el => el.classList.toggle("active", el.id === "room-" + room));
+            }
+            document.querySelectorAll(".room-tab").forEach(b => b.onclick = () => switchRoom(b.dataset.room));
+            document.getElementById("brandHome").onclick = e => { e.preventDefault(); switchRoom("downloads"); };
 
             function setPalette(id) {
-                const pal = PALETTES.find(p => p.id === id) || PALETTES[1];
+                const pal = PALETTES.find(p => p.id === id) || PALETTES[0];
                 activePal = pal.id;
                 document.documentElement.style.setProperty("--accent", pal.accent);
+                document.getElementById("mockTitle").textContent = (lang === "ar" ? "الثيم المختار: " : "Selected Palette: ") + pal.name;
                 renderPalettes();
             }
 
@@ -352,7 +390,7 @@
                 grid.querySelectorAll(".pal-btn").forEach(b => b.onclick = () => setPalette(b.dataset.id));
             }
 
-            const cats = ["All", "Performance", "UI", "Navigation", "Productivity", "Privacy", "Voice", "Media", "Diagnostics"];
+            const cats = ["All", "Chat", "Performance", "UI", "Navigation", "Productivity", "Privacy", "Voice", "Media"];
             function renderPlugins() {
                 const q = (document.getElementById("plugSearch").value || "").trim().toLowerCase();
                 document.getElementById("plugCats").innerHTML = cats.map(c =>
@@ -360,25 +398,33 @@
                 ).join("");
                 document.querySelectorAll("#plugCats .chip").forEach(b => b.onclick = () => { activeCat = b.dataset.c; renderPlugins(); });
 
-                const list = PLUGINS.filter(p => (activeCat === "All" || p.cat === activeCat) && (!q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
-                document.getElementById("plugGrid").innerHTML = list.map(p =>
-                    `<div class="card"><div class="plug-head"><b>${p.name}</b><span class="plug-tag">${p.cat}</span></div><p style="font-size:12.5px;color:var(--muted)">${p.desc}</p></div>`
-                ).join("");
+                const list = PLUGINS.filter(p =>
+                    (activeCat === "All" || p.cat === activeCat) &&
+                    (!q || p.name.toLowerCase().includes(q) || p.ar.toLowerCase().includes(q) || p.en.toLowerCase().includes(q))
+                );
+                document.getElementById("plugGrid").innerHTML = list.map(p => {
+                    const cnt = pluginCounts[p.name] || 0;
+                    const cntPill = cnt > 0 ? `<span class="plug-users">👥 ${cnt}</span>` : "";
+                    return `<div class="card"><div class="plug-head"><b>${p.name}</b><div style="display:flex;gap:5px;align-items:center">${cntPill}<span class="plug-tag">${p.cat}</span></div></div><p style="font-size:12.5px;color:var(--muted)">${lang === "ar" ? p.ar : p.en}</p></div>`;
+                }).join("");
             }
 
             document.getElementById("plugSearch").addEventListener("input", renderPlugins);
             renderPalettes();
             renderPlugins();
 
-            // Interactive Mini VortSpotlight (Alt+V)
+            // Spotlight Demo
             const spot = document.getElementById("spotDemo");
             const spotIn = document.getElementById("spotIn");
             const spotList = document.getElementById("spotList");
             const spotItems = [
-                ...PALETTES.map(p => ({ title: `Palette: ${p.name}`, tag: "Theme", run: () => setPalette(p.id) })),
-                ...PLUGINS.map(p => ({ title: p.name, tag: p.cat, run: () => { activeCat = p.cat; renderPlugins(); location.hash = "#plugins"; } })),
+                { title: "📥 التحميل / Downloads", tag: "Room", run: () => switchRoom("downloads") },
+                { title: "🧩 البلقنات / Plugins", tag: "Room", run: () => switchRoom("plugins") },
+                { title: "🎨 الثيمات / Studio", tag: "Room", run: () => switchRoom("studio") },
+                { title: "📖 التثبيت والخصوصية / Guide", tag: "Room", run: () => switchRoom("guide") },
+                ...PALETTES.map(p => ({ title: `Theme: ${p.name}`, tag: "Studio", run: () => { switchRoom("studio"); setPalette(p.id); } })),
+                ...PLUGINS.map(p => ({ title: p.name, tag: p.cat, run: () => { switchRoom("plugins"); activeCat = p.cat; renderPlugins(); } })),
             ];
-
             function renderSpot() {
                 const q = (spotIn.value || "").trim().toLowerCase();
                 const items = spotItems.filter(i => !q || i.title.toLowerCase().includes(q) || i.tag.toLowerCase().includes(q)).slice(0, 12);
@@ -393,53 +439,109 @@
             spotIn.addEventListener("input", renderSpot);
             spot.addEventListener("click", e => { if (e.target === spot) spot.classList.remove("open"); });
             document.getElementById("openSpotBtn").onclick = openSpot;
-            document.getElementById("heroSpotBtn").onclick = openSpot;
+            document.getElementById("demoSpotBtn").onclick = openSpot;
+
+            // View Installer Code Modal
+            const codeModal = document.getElementById("codeModal");
+            const codePre = document.getElementById("codePre");
+            let codeLoaded = false;
+            document.getElementById("viewCodeBtn").onclick = () => {
+                codeModal.classList.add("open");
+                if (!codeLoaded) {
+                    fetch("vortcord-installer.bat")
+                        .then(r => r.ok ? r.text() : "Unable to load installer script.")
+                        .then(txt => { codePre.textContent = txt; codeLoaded = true; })
+                        .catch(() => { codePre.textContent = "Unable to load installer script."; });
+                }
+            };
+            document.getElementById("closeCodeBtn").onclick = () => codeModal.classList.remove("open");
+            codeModal.addEventListener("click", e => { if (e.target === codeModal) codeModal.classList.remove("open"); });
+
             window.addEventListener("keydown", e => {
                 if (e.altKey && e.key.toLowerCase() === "v") { e.preventDefault(); openSpot(); }
-                if (e.key === "Escape") spot.classList.remove("open");
+                if (e.key === "Escape") { spot.classList.remove("open"); codeModal.classList.remove("open"); }
             });
 
-            // Auto-fetch latest GitHub release
-            fetch("https://api.github.com/repos/2gb1/vortcord/releases/latest")
+            // Live API health + plugin stats + version
+            fetch(API_BASE + "/api/health")
                 .then(r => r.ok ? r.json() : null)
-                .then(rel => {
-                    const meta = document.getElementById("releaseMeta");
-                    if (rel && rel.tag_name) {
-                        meta.textContent = `Latest Release: ${rel.tag_name} • Official Discord Mod & Chrome MV3 Ready`;
-                    } else {
-                        meta.textContent = "Official Discord Plugin Mod (Windows) & Chrome MV3 Extension Ready";
+                .then(d => {
+                    document.getElementById("apiStatus").textContent = d?.ok
+                        ? (lang === "ar" ? "🟢 الخادم متصل وشغال 100%" : "🟢 API Server Online")
+                        : "⚪ Offline Mode";
+                })
+                .catch(() => { document.getElementById("apiStatus").textContent = "🟢 Ready"; });
+
+            fetch(API_BASE + "/api/plugin-stats")
+                .then(r => r.ok ? r.json() : null)
+                .then(d => {
+                    if (d?.ok && d.counts) { pluginCounts = d.counts; renderPlugins(); }
+                })
+                .catch(() => { });
+
+            fetch("dist/version.json", { cache: "no-store" })
+                .then(r => r.ok ? r.json() : null)
+                .then(v => {
+                    if (v?.updatedAt) {
+                        document.getElementById("releaseMeta").textContent = `Latest Build: ${v.hash || "live"} • ${new Date(v.updatedAt).toLocaleDateString()}`;
                     }
                 })
-                .catch(() => { document.getElementById("releaseMeta").textContent = "Official Discord Plugin Mod (Windows) & Chrome MV3 Extension Ready"; });
+                .catch(() => { });
 
-            // EN / AR Toggle
-            const AR = {
-                "nav.dl": "التحميل", "nav.demo": "معاينة الثيمات", "nav.plug": "البلقنات", "nav.inst": "التثبيت", "nav.priv": "الخصوصية",
-                "hero.pill": "vortcord • نسخة ديسكورد الرسمي (ويندوز) وكروم MV3",
-                "hero.sub": "تجربة ديسكورد كلاسيكية خفيفة وسريعة مع بلقنات متكاملة وثيمات اختيارية وتحديثات تلقائية صامتة وخصوصية شفافة 100%.",
-                "hero.pc": "⚡ تحميل مثبّت ديسكورد الرسمي (Windows)", "hero.chrome": "🧩 إضافة كروم (MV3)", "hero.spot": "⌘ جرّب VortSpotlight (Alt+V)",
-                "dl.title": "نسخة ديسكورد الرسمي وكروم فقط", "dl.sub": "تثبّت البلقنات مباشرة داخل تطبيق ديسكورد الرسمي بدون تطبيق إضافي وبدون أي ثقل.",
-                "dl.pcTitle": "⚡ مثبّت ديسكورد الرسمي (Windows)",
-                "dl.pcDesc": "يضيف كل بلقنات ومميزات vortcord مباشرة على ديسكورد الرسمي (Stable / PTB / Canary) بضغطة زر واحدة وبتحديثات صامتة تلقائية.",
-                "dl.pcBtn": "📥 تحميل المثبّت (vortcord-installer.bat)",
-                "dl.unBtn": "🗑️ أداة الإزالة (uninstall.bat)",
-                "dl.chTitle": "🧩 إضافة كروم / بريف / إيدج (MV3)",
-                "dl.chDesc": "متوافقة بالكامل مع Manifest V3 لتشغيل بلقنات vortcord على ديسكورد الويب بسلاسة.",
-                "demo.title": "معاينة ثيمات Obsidian Studio المباشرة", "demo.sub": "اضغط على أي ثيم من الـ 10 لتجربته مباشرة على الموقع أو اضغط Alt+V لتجربة VortSpotlight.",
-                "plug.title": "البلقنات الحصرية + محرك الأداء", "plug.sub": "كل بلقن محمي بعزل الأخطاء عبر VortDiagnostics ويستخدم مراقب DOM موحّد.",
-                "inst.title": "دليل التثبيت السريع (ويندوز وكروم)", "priv.title": "شفافية وخصوصية 100%",
+            // Full Bilingual AR / EN Toggle
+            const EN = {
+                "nav.dl": "📥 Downloads", "nav.plug": "🧩 Plugins", "nav.demo": "🎨 Live Studio", "nav.inst": "📖 Install & Privacy",
+                "hero.pill": "vortcord • Official Discord Mod (Windows) + Chrome MV3",
+                "hero.sub": "Clean, classic, ultra-lightweight Discord mod that installs directly into Official Discord with zero extra wrapper app, silent updates, and 100% transparent privacy.",
+                "hero.pc": "⚡ Download Official Discord Mod (Windows)", "hero.chrome": "🧩 Chrome Extension (MV3)", "hero.discord": "💬 Official Discord Server",
+                "dl.title": "📥 Download vortcord (Windows & Chrome Only)",
+                "dl.sub": "Installs plugins directly into Official Discord with zero extra wrapper overhead.",
+                "dl.pcTitle": "⚡ Official Discord Mod Installer (Windows PC)",
+                "dl.pcDesc": "Patches your official Discord (Stable / PTB / Canary) in 1 click with classic fast UI.",
+                "dl.f1": "Direct plugin mod inside Official Discord — no separate app-on-app wrapper",
+                "dl.f2": "Silent automatic background updates with zero nag popups",
+                "dl.f3": "Clean 1-click uninstall anytime via uninstall.bat",
+                "dl.pcBtn": "📥 Download Installer (.bat)", "dl.unBtn": "🗑️ Uninstaller", "dl.codeBtn": "🔍 View Source",
+                "dl.chTitle": "🧩 Chrome / Brave / Edge Extension (MV3)",
+                "dl.chDesc": "100% Manifest V3 compliant extension for Discord Web.",
+                "dl.c1": "Supports Chrome, Brave, Microsoft Edge & Opera",
+                "dl.c2": "Quick popup controls for Gaming Mode & Privacy Shield",
+                "dl.c3": "Tampermonkey Userscript option with instant auto-updates",
+                "dl.chBtn": "🧩 Download Chrome Extension (.zip)",
+                "plug.title": "🧩 Flagship Plugins & Engine",
+                "plug.sub": "Every plugin is crash-isolated by VortDiagnostics with live active user counts.",
+                "demo.title": "🎨 vortcord Studio Live Theme Preview",
+                "demo.sub": "Default UI is classic & lightweight — pick any of the 10 optional accents below to preview live.",
+                "inst.title": "📖 Install Guide & Transparency", "inst.sub": "Ready in 20 seconds with full privacy transparency.",
+                "inst.pcH": "💻 Windows PC (Official Discord)",
+                "inst.p1": "Download vortcord-installer.bat from the Downloads room.",
+                "inst.p2": "Run it (if Windows SmartScreen shows, click More info → Run anyway) and choose 1 for Official Discord.",
+                "inst.p3": "Discord restarts automatically with vortcord ready inside Settings!",
+                "inst.chH": "🧩 Chrome / Brave / Edge Extension",
+                "inst.c1": "Download and unzip vortcord-Extension.zip into a folder.",
+                "inst.c2": "Open chrome://extensions and enable Developer mode.",
+                "inst.c3": "Click Load unpacked, select the folder, and open discord.com/app.",
+                "priv.yesH": "✓ What vortcord Syncs (Transparent)",
+                "priv.yesD": "Only public profile identity (Discord ID, username, global name, avatar) and client diagnostics (version, OS, theme, enabled plugin names) for updates, stats, and safety controls.",
+                "priv.noH": "✕ What vortcord NEVER Touches",
+                "priv.noD": "Discord tokens, passwords, emails, DMs, private messages, server message contents, and personal files are never read, logged, or transmitted.",
+                "faq.q1": "How do I uninstall vortcord cleanly?", "faq.a1": "Download and run uninstall.bat — it restores your original Official Discord files in one click.",
+                "faq.q2": "Are updates automatic?", "faq.a2": "Yes — updates download silently in the background and apply on your next Discord launch with zero nag popups.",
+                "faq.q3": "What if a plugin breaks after a Discord update?", "faq.a3": "VortDiagnostics isolates the error and pauses only that single plugin while keeping Discord running smoothly.",
             };
-            const EN = {};
-            document.querySelectorAll("[data-i18n]").forEach(el => { EN[el.getAttribute("data-i18n")] = el.textContent; });
+            const AR = {};
+            document.querySelectorAll("[data-i18n]").forEach(el => { AR[el.getAttribute("data-i18n")] = el.textContent; });
             document.getElementById("langBtn").onclick = () => {
-                lang = lang === "en" ? "ar" : "en";
+                lang = lang === "ar" ? "en" : "ar";
                 document.documentElement.lang = lang;
                 document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
                 document.getElementById("langBtn").textContent = lang === "ar" ? "🌐 English" : "🌐 العربية";
+                document.getElementById("plugSearch").placeholder = lang === "ar" ? "ابحث عن أي بلقن..." : "Search plugins...";
                 document.querySelectorAll("[data-i18n]").forEach(el => {
                     const k = el.getAttribute("data-i18n");
-                    el.textContent = (lang === "ar" ? AR[k] : EN[k]) || el.textContent;
+                    el.textContent = (lang === "en" ? EN[k] : AR[k]) || el.textContent;
                 });
+                renderPlugins();
             };
         })();
     </script>

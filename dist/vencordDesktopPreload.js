@@ -1,4 +1,4 @@
-// Vencord cfce174
+// Vencord 1982f2a
 // Standalone: false
 // Platform: win32
 // Updater Disabled: false

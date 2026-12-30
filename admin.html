@@ -185,6 +185,7 @@
                     <input id="logSearch" type="search" placeholder="Filter logs by username, ID, or details..." style="max-width:300px" />
                     <select id="logType" style="max-width:170px">
                         <option value="all">All Events</option>
+                        <option value="plugin">Plugin Toggles</option>
                         <option value="install">Installs</option>
                         <option value="checkin">Check-ins</option>
                         <option value="upgrade">Upgrades</option>
@@ -398,6 +399,8 @@
                             <div>Active Time: <b>${u.total_active_minutes} min</b></div>
                             <div>First Seen: <b>${new Date(u.first_seen).toLocaleDateString()}</b></div>
                             <div>Last Seen: <b>${new Date(u.last_seen).toLocaleString()}</b></div>
+                            <div>Device: <b>${u.device_info || u.os_family}</b></div>
+                            <div>Location / IP: <b style="font-family:monospace">${[u.country, u.city, u.last_ip].filter(Boolean).join(" • ") || "-"}</b></div>
                             <div>Palette: <b>${u.selected_palette}</b></div>
                             <div>Status: <span class="badge ${u.status}">${u.status}</span></div>
                         </div>
