@@ -1,4 +1,4 @@
-// Vencord 3fe6f35
+// Vencord cb0d3c1
 // Standalone: false
 // Platform: win32
 // Updater Disabled: false
