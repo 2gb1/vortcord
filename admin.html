@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>vortcord — Admin Command Center</title>
+    <style>
+        :root {
+            --accent: #a855f7;
+            --bg: #050508;
+            --surface: rgba(13, 13, 20, 0.9);
+            --border: rgba(255, 255, 255, 0.1);
+            --ink: #f4f4f5;
+            --muted: #a1a1aa;
+            --good: #34d399;
+            --warn: #fbbf24;
+            --bad: #f87171;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(168, 85, 247, 0.16), transparent 60%), var(--bg);
+            color: var(--ink);
+            font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+            font-size: 13.5px;
+        }
+        .hidden { display: none !important; }
+        .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+        .login-card {
+            width: min(440px, 100%); padding: 28px; border-radius: 20px;
+            background: var(--surface); border: 1px solid var(--border); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+        }
+        .field { margin-bottom: 14px; }
+        .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+        input, select, textarea {
+            width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
+            background: rgba(5, 5, 10, 0.92); color: #fff; font-family: inherit; font-size: 13px; outline: none;
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+        .btn {
+            padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.06); color: #fff; font-weight: 700; font-size: 12.5px;
+            cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn:hover { border-color: var(--accent); background: rgba(168, 85, 247, 0.2); }
+        .btn.primary { background: var(--accent); border-color: transparent; color: #050508; }
+        .btn.danger { background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+        .btn.good { background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+
+        /* Shell */
+        .topbar {
+            position: sticky; top: 0; z-index: 40; padding: 12px 22px;
+            background: rgba(7, 7, 12, 0.88); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+        }
+        .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+        .tab-btn {
+            padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border);
+            background: transparent; color: var(--muted); font-weight: 700; font-size: 12.5px; cursor: pointer;
+        }
+        .tab-btn.active { background: var(--accent); border-color: transparent; color: #050508; }
+        .main { max-width: 1320px; margin: 0 auto; padding: 22px; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+        .kpi b { display: block; font-size: 26px; font-weight: 900; margin-top: 4px; }
+        .kpi span { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+        .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+        .bar-row { margin: 8px 0; }
+        .bar-meta { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+        .bar-track { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #7c3aed, #a855f7); }
+
+        /* Table */
+        .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+        table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+        th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; }
+        tr.clickable:hover { background: rgba(255, 255, 255, 0.04); cursor: pointer; }
+        .badge {
+            display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+            background: rgba(255, 255, 255, 0.08); color: #e4e4e7;
+        }
+        .badge.active { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; }
+        .badge.banned, .badge.suspended { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+        .badge.vip { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; }
+        .badge.staff { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
+        .online-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; background: #52525b; }
+        .online-dot.on { background: #34d399; box-shadow: 0 0 8px #34d399; }
+
+        /* Inspector Drawer */
+        #drawerBg {
+            position: fixed; inset: 0; z-index: 80; background: rgba(3, 3, 7, 0.72); backdrop-filter: blur(8px);
+            display: none; justify-content: flex-end;
+        }
+        #drawerBg.open { display: flex; }
+        .drawer {
+            width: min(520px, 100vw); height: 100vh; overflow-y: auto; padding: 22px;
+            background: #0a0a10; border-left: 1px solid var(--border); display: flex; flex-direction: column; gap: 14px;
+        }
+        .kill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-top: 10px; }
+        .kill-item {
+            display: flex; justify-content: space-between; align-items: center; padding: 9px 11px;
+            border-radius: 10px; background: rgba(255, 255, 255, 0.035); border: 1px solid var(--border);
+        }
+        #toast {
+            position: fixed; right: 18px; bottom: 18px; z-index: 120; padding: 10px 15px; border-radius: 12px;
+            background: rgba(12, 12, 18, 0.96); border: 1px solid var(--accent); color: #fff; font-weight: 700; display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Gate (sessionStorage ONLY, zero hardcoded secrets) -->
+    <div id="loginView" class="login-wrap">
+        <div class="login-card">
+            <h2 style="font-size:21px;font-weight:900;margin-bottom:6px">◆ vortcord Admin Command Center</h2>
+            <p style="color:var(--muted);font-size:12.5px;margin-bottom:18px">Credentials are stored exclusively in browser <code>sessionStorage</code> for this tab and never hardcoded.</p>
+            <div class="field">
+                <label>Cloudflare Worker API URL</label>
+                <input id="inApiUrl" type="url" value="https://vortcord-api.mv2611523921.workers.dev" placeholder="https://vortcord-api.YOUR-SUBDOMAIN.workers.dev" />
+            </div>
+            <div class="field">
+                <label>ADMIN_SECRET</label>
+                <input id="inSecret" type="password" placeholder="Enter your Wrangler ADMIN_SECRET" />
+            </div>
+            <button id="btnLogin" class="btn primary" style="width:100%;justify-content:center" type="button">Connect to Command Center</button>
+            <div id="loginErr" style="color:#f87171;font-size:12px;margin-top:10px"></div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="appView" class="hidden">
+        <header class="topbar">
+            <div style="display:flex;align-items:center;gap:12px">
+                <b style="font-size:16px">◆ vortcord Admin</b>
+                <div class="tabs" id="navTabs">
+                    <button class="tab-btn active" data-tab="overview" type="button">Overview</button>
+                    <button class="tab-btn" data-tab="users" type="button">Users</button>
+                    <button class="tab-btn" data-tab="logs" type="button">Live Logs</button>
+                    <button class="tab-btn" data-tab="crashes" type="button">Crash Monitor</button>
+                    <button class="tab-btn" data-tab="remote" type="button">Remote Ops &amp; Flags</button>
+                </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+                <button class="btn" id="btnRefreshAll" type="button">↻ Refresh</button>
+                <button class="btn danger" id="btnLogout" type="button">Logout</button>
+            </div>
+        </header>
+
+        <main class="main">
+            <!-- TAB 1: OVERVIEW -->
+            <section id="tab-overview">
+                <div class="kpi-grid" id="kpiGrid"></div>
+                <div class="charts-grid" id="chartsGrid"></div>
+            </section>
+
+            <!-- TAB 2: USERS -->
+            <section id="tab-users" class="hidden">
+                <div class="toolbar">
+                    <input id="userSearch" type="search" placeholder="Search username, global name, or Discord ID..." style="max-width:340px" />
+                    <div class="tabs" id="userFilters">
+                        <button class="tab-btn active" data-f="all" type="button">All</button>
+                        <button class="tab-btn" data-f="online" type="button">Online</button>
+                        <button class="tab-btn" data-f="active" type="button">Active</button>
+                        <button class="tab-btn" data-f="banned" type="button">Banned</button>
+                        <button class="tab-btn" data-f="vip" type="button">VIP</button>
+                        <button class="tab-btn" data-f="pc" type="button">PC</button>
+                        <button class="tab-btn" data-f="chrome" type="button">Chrome</button>
+                    </div>
+                </div>
+                <div class="card" style="overflow-x:auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User</th><th>ID</th><th>Platform / OS</th><th>Version</th><th>Sessions / Time</th><th>Status</th><th>Badge</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB 3: LIVE LOGS -->
+            <section id="tab-logs" class="hidden">
+                <div class="toolbar">
+                    <input id="logSearch" type="search" placeholder="Filter logs by username, ID, or details..." style="max-width:300px" />
+                    <select id="logType" style="max-width:170px">
+                        <option value="all">All Events</option>
+                        <option value="install">Installs</option>
+                        <option value="checkin">Check-ins</option>
+                        <option value="upgrade">Upgrades</option>
+                        <option value="blocked">Blocked</option>
+                        <option value="crash">Crashes</option>
+                        <option value="ban">Bans</option>
+                        <option value="unban">Unbans</option>
+                        <option value="warn">Warnings</option>
+                        <option value="flags">Remote Ops</option>
+                    </select>
+                    <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)">
+                        <input id="autoRefreshLogs" type="checkbox" style="width:auto" /> Auto-refresh (10s)
+                    </label>
+                    <button class="btn" id="btnExportCsv" type="button">⬇ Export CSV</button>
+                    <button class="btn" id="btnExportJson" type="button">⬇ Export JSON</button>
+                </div>
+                <div class="card" style="overflow-x:auto">
+                    <table>
+                        <thead><tr><th>Time</th><th>Event</th><th>User</th><th>Details</th></tr></thead>
+                        <tbody id="logsTbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB 4: CRASH MONITOR -->
+            <section id="tab-crashes" class="hidden">
+                <div class="card" style="overflow-x:auto">
+                    <h3 style="margin-bottom:10px">Grouped Plugin Crash Reports</h3>
+                    <table>
+                        <thead><tr><th>Plugin</th><th>Version</th><th>Platform</th><th>Count</th><th>Last Seen</th><th>Error Summary</th></tr></thead>
+                        <tbody id="crashesTbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB 5: REMOTE OPS & FLAGS -->
+            <section id="tab-remote" class="hidden">
+                <div class="charts-grid">
+                    <div class="card">
+                        <h3 style="margin-bottom:10px">📢 Global Announcement Composer</h3>
+                        <div class="field"><label>Title</label><input id="annTitle" placeholder="Update Notice" /></div>
+                        <div class="field"><label>Message</label><textarea id="annMsg" rows="3" placeholder="Write live announcement..."></textarea></div>
+                        <div class="field">
+                            <label>Kind</label>
+                            <select id="annKind"><option value="info">Info</option><option value="update">Update</option><option value="warning">Warning</option></select>
+                        </div>
+                        <div style="display:flex;gap:8px">
+                            <button class="btn primary" id="btnSaveAnn" type="button">Publish Announcement</button>
+                            <button class="btn danger" id="btnClearAnn" type="button">Clear</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="margin-bottom:10px">🚀 Version &amp; Maintenance Control</h3>
+                        <div class="field"><label>Latest Version</label><input id="cfgVer" /></div>
+                        <div class="field"><label>PC Download URL</label><input id="cfgPcUrl" /></div>
+                        <div class="field"><label>Chrome Extension URL</label><input id="cfgChromeUrl" /></div>
+                        <div class="field"><label>Changelog Summary</label><input id="cfgChangelog" /></div>
+                        <div class="field" style="display:flex;align-items:center;gap:8px">
+                            <input id="cfgMaintOn" type="checkbox" style="width:auto" />
+                            <label style="margin:0">Enable Global Maintenance Mode</label>
+                        </div>
+                        <div class="field"><label>Maintenance Banner Message</label><input id="cfgMaintMsg" placeholder="Scheduled maintenance..." /></div>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap">
+                            <button class="btn primary" id="btnSaveConfig" type="button">Save Remote Config</button>
+                            <button class="btn good" id="btnTestWebhook" type="button">🔔 Test Discord Webhook</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top:16px">
+                    <h3>⚡ Remote Plugin Kill-Switch Grid (18 Flagship Modules)</h3>
+                    <p style="color:var(--muted);font-size:12px;margin-top:4px">Toggle any plugin OFF globally to pause it remotely across all connected clients.</p>
+                    <div class="kill-grid" id="killGrid"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Full User Inspector Drawer -->
+    <div id="drawerBg">
+        <div class="drawer" id="drawerContent"></div>
+    </div>
+    <div id="toast"></div>
+
+    <script>
+        (function () {
+            const FLAGSHIP_NAMES = [
+                "VortOptimizer", "VortThemeEngine", "VortSpotlight", "VortHotkeys", "VortQuickJump",
+                "VortVault", "VortTranslator", "VortSnippets", "VortChatTools", "VortFocus",
+                "VortQuickBar", "VortUserNotes", "VortPrivacyShield", "VortLinkCleaner", "VortBlurRules",
+                "VortVoicePro", "VortVoiceStats", "VortMediaPro", "VortPresence", "VortBadges"
+            ];
+
+            let apiUrl = sessionStorage.getItem("vort_admin_api") || "";
+            let secret = sessionStorage.getItem("vort_admin_secret") || "";
+            let allUsers = [];
+            let allLogs = [];
+            let currentUserFilter = "all";
+            let remoteCfg = { featureFlags: {}, maintenance: { enabled: false, message: "" }, announcement: {} };
+            let logTimer = null;
+
+            const toastEl = document.getElementById("toast");
+            function toast(msg) {
+                toastEl.textContent = msg;
+                toastEl.style.display = "block";
+                clearTimeout(toastEl._t);
+                toastEl._t = setTimeout(() => { toastEl.style.display = "none"; }, 2600);
+            }
+
+            async function api(path, opts = {}) {
+                const res = await fetch(apiUrl.replace(/\/+$/, "") + path, {
+                    ...opts,
+                    headers: { "Content-Type": "application/json", "X-Admin-Secret": secret, ...(opts.headers || {}) },
+                });
+                const data = await res.json().catch(() => ({ ok: false }));
+                if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+                return data;
+            }
+
+            function renderBarChart(title, mapObj) {
+                const entries = Object.entries(mapObj || {}).sort((a, b) => b[1] - a[1]).slice(0, 8);
+                const max = Math.max(1, ...entries.map(e => e[1]));
+                return `<div class="card"><b style="display:block;margin-bottom:8px">${title}</b>${
+                    entries.length ? entries.map(([k, v]) => `
+                        <div class="bar-row">
+                            <div class="bar-meta"><span>${k}</span><b>${v}</b></div>
+                            <div class="bar-track"><div class="bar-fill" style="width:${Math.round((v / max) * 100)}%"></div></div>
+                        </div>`).join("") : `<div style="color:var(--muted);font-size:12px">No data yet</div>`
+                }</div>`;
+            }
+
+            async function loadOverview() {
+                const d = await api("/api/admin/overview");
+                const k = d.kpis || {};
+                const cards = [
+                    ["Total Users", k.totalUsers], ["Online Now", k.onlineNow], ["Active 24h", k.active24h],
+                    ["Active 7d", k.active7d], ["New Today", k.newToday], ["Banned", k.banned], ["Total Crashes", k.totalCrashes]
+                ];
+                document.getElementById("kpiGrid").innerHTML = cards.map(([l, v]) => `<div class="card kpi"><span>${l}</span><b>${v ?? 0}</b></div>`).join("");
+                const dist = d.distributions || {};
+                document.getElementById("chartsGrid").innerHTML = [
+                    renderBarChart("PC vs Chrome Split", dist.platforms),
+                    renderBarChart("OS Distribution", dist.os),
+                    renderBarChart("Version Adoption", dist.versions),
+                    renderBarChart("Most Popular Obsidian Palettes", dist.palettes),
+                    renderBarChart("Top Enabled Plugins", dist.plugins),
+                ].join("");
+            }
+
+            function renderUsersTable() {
+                const q = (document.getElementById("userSearch").value || "").trim().toLowerCase();
+                const now = Date.now();
+                const filtered = allUsers.filter(u => {
+                    const isOnline = now - u.last_seen <= 25 * 60_000;
+                    if (currentUserFilter === "online" && !isOnline) return false;
+                    if (currentUserFilter === "active" && u.status !== "active") return false;
+                    if (currentUserFilter === "banned" && u.status === "active") return false;
+                    if (currentUserFilter === "vip" && u.badge_tier !== "vip" && u.badge_tier !== "staff") return false;
+                    if (currentUserFilter === "pc" && u.platform !== "pc") return false;
+                    if (currentUserFilter === "chrome" && u.platform !== "chrome") return false;
+                    if (!q) return true;
+                    return (u.username || "").toLowerCase().includes(q) || (u.global_name || "").toLowerCase().includes(q) || (u.user_id || "").includes(q);
+                });
+
+                document.getElementById("usersTbody").innerHTML = filtered.map(u => {
+                    const isOnline = now - u.last_seen <= 25 * 60_000;
+                    return `<tr class="clickable" data-uid="${u.user_id}">
+                        <td><span class="online-dot ${isOnline ? "on" : ""}"></span><b>${u.global_name || u.username || "Unknown"}</b> <span style="color:var(--muted)">@${u.username}</span></td>
+                        <td><code>${u.user_id}</code></td>
+                        <td>${(u.platform || "pc").toUpperCase()} • ${u.os_family || "Win"}</td>
+                        <td>${u.current_version || "-"}</td>
+                        <td>${u.sessions_count || 0} / ${u.total_active_minutes || 0}m</td>
+                        <td><span class="badge ${u.status}">${u.status}</span></td>
+                        <td><span class="badge ${u.badge_tier}">${u.badge_tier}</span></td>
+                    </tr>`;
+                }).join("");
+
+                document.querySelectorAll("#usersTbody tr.clickable").forEach(tr => {
+                    tr.onclick = () => openUserInspector(tr.dataset.uid);
+                });
+            }
+
+            async function loadUsers() {
+                const d = await api("/api/admin/users");
+                allUsers = d.users || [];
+                renderUsersTable();
+            }
+
+            async function openUserInspector(uid) {
+                const bg = document.getElementById("drawerBg");
+                const box = document.getElementById("drawerContent");
+                bg.classList.add("open");
+                box.innerHTML = "<div style='color:var(--muted)'>Loading user inspector...</div>";
+                try {
+                    const d = await api(`/api/admin/users/${uid}`);
+                    const u = d.user;
+                    const plugs = JSON.parse(u.enabled_plugins_json || "[]");
+                    box.innerHTML = `
+                        <div style="display:flex;justify-content:space-between;align-items:center">
+                            <div>
+                                <h3 style="font-size:18px">${u.global_name || u.username}</h3>
+                                <div style="color:var(--muted);font-size:12px">@${u.username} • <code>${u.user_id}</code></div>
+                            </div>
+                            <button class="btn" id="closeDrawerBtn" type="button">✕ Close</button>
+                        </div>
+                        <div class="card" style="font-size:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                            <div>Platform: <b>${u.platform.toUpperCase()} (${u.os_family})</b></div>
+                            <div>Version: <b>${u.current_version}</b></div>
+                            <div>Sessions: <b>${u.sessions_count}</b></div>
+                            <div>Active Time: <b>${u.total_active_minutes} min</b></div>
+                            <div>First Seen: <b>${new Date(u.first_seen).toLocaleDateString()}</b></div>
+                            <div>Last Seen: <b>${new Date(u.last_seen).toLocaleString()}</b></div>
+                            <div>Palette: <b>${u.selected_palette}</b></div>
+                            <div>Status: <span class="badge ${u.status}">${u.status}</span></div>
+                        </div>
+                        <div class="card">
+                            <b style="font-size:12px;display:block;margin-bottom:6px">Enabled vortcord Plugins (${plugs.length})</b>
+                            <div style="display:flex;flex-wrap:wrap;gap:5px">${plugs.map(p => `<span class="badge">${p}</span>`).join("") || "<span style='color:var(--muted)'>None</span>"}</div>
+                        </div>
+                        <div class="card">
+                            <b style="font-size:12px;display:block;margin-bottom:8px">Moderation &amp; Badge Controls</b>
+                            <div class="field"><label>Reason / Direct Warning Text</label><input id="modReason" placeholder="Reason or warning message..." /></div>
+                            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+                                <button class="btn danger" id="actBan" type="button">Permanent Ban</button>
+                                <button class="btn danger" id="actTemp24" type="button">Suspend 24h</button>
+                                <button class="btn good" id="actUnban" type="button">Unban</button>
+                                <button class="btn" id="actWarn" type="button">Send Warning</button>
+                            </div>
+                            <div style="display:flex;gap:6px;flex-wrap:wrap">
+                                <button class="btn" id="actBadgeUser" type="button">Badge: User</button>
+                                <button class="btn" id="actBadgeVip" type="button">Badge: VIP</button>
+                                <button class="btn" id="actBadgeStaff" type="button">Badge: Staff</button>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <b style="font-size:12px;display:block;margin-bottom:6px">Private Admin Notes</b>
+                            <textarea id="adminNoteIn" rows="3">${u.admin_note || ""}</textarea>
+                            <button class="btn primary" id="actSaveNote" style="margin-top:8px" type="button">Save Note</button>
+                        </div>
+                        <div class="card">
+                            <b style="font-size:12px;display:block;margin-bottom:6px">Recent Sessions (${(d.sessions || []).length}) &amp; Crashes (${(d.crashes || []).length})</b>
+                            <div style="font-size:11.5px;color:var(--muted)">${(d.crashes || []).slice(0, 5).map(c => `<div>• <b>${c.plugin_name}</b>: ${c.error_summary}</div>`).join("") || "No crashes recorded."}</div>
+                        </div>
+                    `;
+
+                    document.getElementById("closeDrawerBtn").onclick = () => bg.classList.remove("open");
+                    const reasonVal = () => document.getElementById("modReason").value.trim();
+                    document.getElementById("actBan").onclick = async () => { await api(`/api/admin/users/${uid}/ban`, { method: "POST", body: JSON.stringify({ reason: reasonVal() || "Banned by admin" }) }); toast("User banned"); await loadUsers(); openUserInspector(uid); };
+                    document.getElementById("actTemp24").onclick = async () => { await api(`/api/admin/users/${uid}/ban`, { method: "POST", body: JSON.stringify({ reason: reasonVal() || "Suspended 24h", durationHours: 24 }) }); toast("Suspended 24h"); await loadUsers(); openUserInspector(uid); };
+                    document.getElementById("actUnban").onclick = async () => { await api(`/api/admin/users/${uid}/unban`, { method: "POST", body: "{}" }); toast("User unbanned"); await loadUsers(); openUserInspector(uid); };
+                    document.getElementById("actWarn").onclick = async () => { const m = reasonVal(); if (!m) return toast("Enter warning text first"); await api(`/api/admin/users/${uid}/warn`, { method: "POST", body: JSON.stringify({ message: m }) }); toast("Warning sent"); };
+                    document.getElementById("actBadgeUser").onclick = async () => { await api(`/api/admin/users/${uid}/badge`, { method: "POST", body: JSON.stringify({ badgeTier: "user" }) }); toast("Badge -> User"); loadUsers(); };
+                    document.getElementById("actBadgeVip").onclick = async () => { await api(`/api/admin/users/${uid}/badge`, { method: "POST", body: JSON.stringify({ badgeTier: "vip" }) }); toast("Badge -> VIP"); loadUsers(); };
+                    document.getElementById("actBadgeStaff").onclick = async () => { await api(`/api/admin/users/${uid}/badge`, { method: "POST", body: JSON.stringify({ badgeTier: "staff" }) }); toast("Badge -> Staff"); loadUsers(); };
+                    document.getElementById("actSaveNote").onclick = async () => { await api(`/api/admin/users/${uid}/note`, { method: "POST", body: JSON.stringify({ note: document.getElementById("adminNoteIn").value }) }); toast("Admin note saved"); };
+                } catch (err) {
+                    box.innerHTML = `<div style="color:#f87171">Failed: ${err.message}</div>`;
+                }
+            }
+
+            async function loadLogs() {
+                const type = document.getElementById("logType").value;
+                const d = await api(`/api/admin/logs?type=${encodeURIComponent(type)}`);
+                allLogs = d.logs || [];
+                renderLogs();
+            }
+
+            function renderLogs() {
+                const q = (document.getElementById("logSearch").value || "").trim().toLowerCase();
+                const list = allLogs.filter(l => !q || (l.username || "").toLowerCase().includes(q) || (l.user_id || "").includes(q) || (l.details_json || "").toLowerCase().includes(q));
+                document.getElementById("logsTbody").innerHTML = list.map(l => `
+                    <tr>
+                        <td style="white-space:nowrap;color:var(--muted)">${new Date(l.created_at).toLocaleString()}</td>
+                        <td><span class="badge">${l.event_type}</span></td>
+                        <td>${l.username || l.user_id || "-"}</td>
+                        <td style="font-family:monospace;font-size:11.5px;color:var(--muted)">${(l.details_json || "{}").slice(0, 120)}</td>
+                    </tr>`).join("");
+            }
+
+            async function loadCrashes() {
+                const d = await api("/api/admin/crashes");
+                document.getElementById("crashesTbody").innerHTML = (d.crashes || []).map(c => `
+                    <tr>
+                        <td><b>${c.plugin_name}</b></td><td>${c.version}</td><td>${(c.platform || "pc").toUpperCase()}</td>
+                        <td><span class="badge banned">${c.count}</span></td>
+                        <td style="color:var(--muted)">${new Date(c.last_seen).toLocaleString()}</td>
+                        <td style="font-family:monospace;font-size:11.5px">${c.error_summary}</td>
+                    </tr>`).join("") || "<tr><td colspan='6' style='color:var(--muted)'>Zero crashes recorded.</td></tr>";
+            }
+
+            async function loadRemoteConfig() {
+                const d = await api("/api/config");
+                remoteCfg = d;
+                document.getElementById("cfgVer").value = d.latestVersion || "";
+                document.getElementById("cfgPcUrl").value = d.downloadUrlPc || "";
+                document.getElementById("cfgChromeUrl").value = d.downloadUrlChrome || "";
+                document.getElementById("cfgChangelog").value = d.changelogSummary || "";
+                document.getElementById("cfgMaintOn").checked = Boolean(d.maintenance?.enabled);
+                document.getElementById("cfgMaintMsg").value = d.maintenance?.message || "";
+                document.getElementById("annTitle").value = d.announcement?.title || "";
+                document.getElementById("annMsg").value = d.announcement?.message || "";
+                document.getElementById("annKind").value = d.announcement?.kind || "info";
+                renderKillGrid();
+            }
+
+            function renderKillGrid() {
+                const flags = remoteCfg.featureFlags || {};
+                document.getElementById("killGrid").innerHTML = FLAGSHIP_NAMES.map(name => {
+                    const enabled = flags[name] !== false;
+                    return `<div class="kill-item">
+                        <b style="font-size:12px">${name}</b>
+                        <button type="button" class="btn ${enabled ? "good" : "danger"}" data-plug="${name}">${enabled ? "ON" : "KILLED"}</button>
+                    </div>`;
+                }).join("");
+                document.querySelectorAll("#killGrid button").forEach(btn => {
+                    btn.onclick = async () => {
+                        const name = btn.dataset.plug;
+                        const next = { ...(remoteCfg.featureFlags || {}), [name]: remoteCfg.featureFlags?.[name] === false };
+                        await api("/api/admin/config", { method: "POST", body: JSON.stringify({ featureFlags: next }) });
+                        remoteCfg.featureFlags = next;
+                        renderKillGrid();
+                        toast(`${name} -> ${next[name] ? "ON" : "KILLED"}`);
+                    };
+                });
+            }
+
+            async function refreshAll() {
+                await Promise.all([loadOverview(), loadUsers(), loadLogs(), loadCrashes(), loadRemoteConfig()]);
+                toast("Dashboard synced ✓");
+            }
+
+            function showApp() {
+                document.getElementById("loginView").classList.add("hidden");
+                document.getElementById("appView").classList.remove("hidden");
+                refreshAll().catch(err => toast(err.message));
+            }
+
+            document.getElementById("btnLogin").onclick = async () => {
+                apiUrl = document.getElementById("inApiUrl").value.trim().replace(/\/+$/, "");
+                secret = document.getElementById("inSecret").value.trim();
+                document.getElementById("loginErr").textContent = "";
+                try {
+                    await api("/api/admin/overview");
+                    sessionStorage.setItem("vort_admin_api", apiUrl);
+                    sessionStorage.setItem("vort_admin_secret", secret);
+                    showApp();
+                } catch (err) {
+                    document.getElementById("loginErr").textContent = "Authentication failed: " + err.message;
+                }
+            };
+
+            document.getElementById("btnLogout").onclick = () => {
+                sessionStorage.removeItem("vort_admin_api");
+                sessionStorage.removeItem("vort_admin_secret");
+                location.reload();
+            };
+
+            document.getElementById("btnRefreshAll").onclick = () => refreshAll();
+            document.getElementById("drawerBg").onclick = e => { if (e.target.id === "drawerBg") e.target.classList.remove("open"); };
+            document.getElementById("userSearch").oninput = renderUsersTable;
+            document.getElementById("logSearch").oninput = renderLogs;
+            document.getElementById("logType").onchange = loadLogs;
+
+            document.querySelectorAll("#navTabs .tab-btn").forEach(btn => {
+                btn.onclick = () => {
+                    document.querySelectorAll("#navTabs .tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+                    ["overview", "users", "logs", "crashes", "remote"].forEach(id => {
+                        document.getElementById("tab-" + id).classList.toggle("hidden", id !== btn.dataset.tab);
+                    });
+                };
+            });
+
+            document.querySelectorAll("#userFilters .tab-btn").forEach(btn => {
+                btn.onclick = () => {
+                    currentUserFilter = btn.dataset.f;
+                    document.querySelectorAll("#userFilters .tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+                    renderUsersTable();
+                };
+            });
+
+            document.getElementById("autoRefreshLogs").onchange = e => {
+                clearInterval(logTimer);
+                if (e.target.checked) logTimer = setInterval(loadLogs, 10_000);
+            };
+
+            document.getElementById("btnExportJson").onclick = () => {
+                const blob = new Blob([JSON.stringify(allLogs, null, 2)], { type: "application/json" });
+                const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "vortcord-logs.json"; a.click();
+            };
+            document.getElementById("btnExportCsv").onclick = () => {
+                const rows = ["id,created_at,event_type,user_id,username,details", ...allLogs.map(l => `${l.id},${l.created_at},${l.event_type},${l.user_id},"${(l.username || "").replace(/"/g, '""')}","${(l.details_json || "").replace(/"/g, '""')}"`)];
+                const blob = new Blob([rows.join("\n")], { type: "text/csv" });
+                const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "vortcord-logs.csv"; a.click();
+            };
+
+            document.getElementById("btnSaveAnn").onclick = async () => {
+                const ann = { id: Date.now().toString(36), title: document.getElementById("annTitle").value.trim(), message: document.getElementById("annMsg").value.trim(), kind: document.getElementById("annKind").value };
+                await api("/api/admin/config", { method: "POST", body: JSON.stringify({ announcement: ann }) });
+                toast("Announcement published ✓");
+            };
+            document.getElementById("btnClearAnn").onclick = async () => {
+                await api("/api/admin/config", { method: "POST", body: JSON.stringify({ announcement: {} }) });
+                document.getElementById("annMsg").value = "";
+                toast("Announcement cleared");
+            };
+            document.getElementById("btnSaveConfig").onclick = async () => {
+                await api("/api/admin/config", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        latestVersion: document.getElementById("cfgVer").value.trim(),
+                        downloadUrlPc: document.getElementById("cfgPcUrl").value.trim(),
+                        downloadUrlChrome: document.getElementById("cfgChromeUrl").value.trim(),
+                        changelogSummary: document.getElementById("cfgChangelog").value.trim(),
+                        maintenance: { enabled: document.getElementById("cfgMaintOn").checked, message: document.getElementById("cfgMaintMsg").value.trim() },
+                    }),
+                });
+                toast("Remote config saved ✓");
+            };
+            document.getElementById("btnTestWebhook").onclick = async () => {
+                try {
+                    await api("/api/admin/test-webhook", { method: "POST", body: "{}" });
+                    toast("Discord Webhook sent ✓");
+                } catch (err) {
+                    toast("Webhook error: " + err.message);
+                }
+            };
+
+            if (apiUrl && secret) showApp();
+        })();
+    </script>
+</body>
+</html>
