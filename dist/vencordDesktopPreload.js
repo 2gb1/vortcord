@@ -1,4 +1,4 @@
-// Vencord dcbc52b
+// Vencord 7f56f7d
 // Standalone: false
 // Platform: win32
 // Updater Disabled: false
