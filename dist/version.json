@@ -1,7 +1,7 @@
 {
-  "version": "y9h99s7-1798595391176",
-  "hash": "y9h99s7",
+  "version": "yak8qgk-1798660871156",
+  "hash": "yak8qgk",
   "author": "2gb1",
-  "message": "Polish 4-room website, remove legacy Firebase & heavy animations across all rooms",
-  "updatedAt": "2026-12-30T01:49:51.174Z"
+  "message": "Restore original site (PC & Web only), remove hardware specs (keep IP), show owner actions in Logs",
+  "updatedAt": "2026-12-30T20:01:11.151Z"
 }

@@ -1,4 +1,4 @@
-// Vencord 1982f2a
+// Vencord 5171c87
 // Standalone: false
 // Platform: win32
 // Updater Disabled: false
