@@ -1,4 +1,4 @@
-// Vencord 066ad76
+// Vencord b3d155c
 // Standalone: false
 // Platform: win32
 // Updater Disabled: false
