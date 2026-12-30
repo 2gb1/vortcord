@@ -1,4 +1,4 @@
-// Vencord 7faf36e
+// Vencord cfce174
 // Standalone: false
 // Platform: win32
 // Updater Disabled: false

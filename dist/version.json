@@ -1,7 +1,7 @@
 {
-  "version": "y9goe1r-1798594416927",
-  "hash": "y9goe1r",
+  "version": "y9gslky-1798594613314",
+  "hash": "y9gslky",
   "author": "2gb1",
-  "message": "Fix AIResponder CSP, Gemini thought-part filtering, and shared DOM observer",
-  "updatedAt": "2026-12-30T01:33:36.924Z"
+  "message": "Fix AIResponder auto-activate, Gemini model auto-discovery, and RestAPI reply fallback",
+  "updatedAt": "2026-12-30T01:36:53.313Z"
 }
