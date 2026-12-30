@@ -1,4 +1,4 @@
-// Vencord 5c01366
+// Vencord 066ad76
 // Standalone: false
 // Platform: win32
 // Updater Disabled: false
