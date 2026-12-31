@@ -1,4 +1,4 @@
-// Vencord b3d155c
+// Vencord 6767961
 // Standalone: false
 // Platform: win32
 // Updater Disabled: false
