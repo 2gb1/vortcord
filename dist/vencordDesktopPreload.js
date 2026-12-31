@@ -1,4 +1,4 @@
-// Vencord 9945bfc
+// Vencord 0dfcc93
 // Standalone: false
 // Platform: win32
 // Updater Disabled: false
