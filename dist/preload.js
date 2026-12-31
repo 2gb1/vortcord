@@ -1,4 +1,4 @@
-// Vencord 6767961
+// Vencord cb8e118
 // Standalone: false
 // Platform: win32
 // Updater Disabled: false
